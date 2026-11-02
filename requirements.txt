@@ -1,0 +1,13 @@
+# Pinned via `pip freeze` inside a fresh venv (python3 -m venv .venv), so
+# `pip install -r requirements.txt` reproduces the exact resolved set,
+# including sub-dependencies (texttable, igraph's own pure-Python
+# compatibility shim) -- not just the two packages we import directly.
+#
+# System Python on Debian/Ubuntu is externally-managed (PEP 668) and
+# refuses `pip install` outside a venv; create one first:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+igraph==1.0.0
+leidenalg==0.12.0
+python-igraph==1.0.0
+texttable==1.7.2
