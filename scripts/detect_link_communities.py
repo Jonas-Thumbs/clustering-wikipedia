@@ -1,8 +1,22 @@
 """Link-side preprocessing + community detection for all 5 corpora: turn
-each corpus's directed induced-subgraph edges (data/derived/links/
-{corpus}.edges.tsv, from build_link_graph.py) into an undirected graph
+each corpus's directed induced-subgraph edges into an undirected graph
 (lib/link_graph.py: symmetrized, self-loops dropped, isolated articles
 kept as zero-degree vertices) and partition it with Leiden.
+
+--source {both,body,nav} (default: both) selects which edge file to run
+on, per split_link_sources.py's three variants of data/derived/links/
+{corpus}.edges*.tsv:
+  - both: {corpus}.edges.tsv (build_link_graph.py's raw pagelinks-derived
+    output -- every rendered link, including template/navbox-contributed
+    ones)
+  - body: {corpus}.edges.body.tsv (literal wikilinks only, parsed from
+    each article's own wikitext)
+  - nav:  {corpus}.edges.nav.tsv (both minus body -- template/navbox-
+    contributed links, by elimination)
+Each source is its own complete, independent run over all 5 corpora;
+outputs are named after the source (see below) so running all three never
+overwrites another's results, and nothing here merges across sources --
+comparing them is a downstream analysis question, not this script's job.
 
 This is the link track half of the pipeline (Content Draft, section 4.1):
     E2[Link pipeline] --> H[Body-text link graph, symmetrize]
@@ -32,17 +46,18 @@ partition returned, is reproducible across runs/devices -- Leiden is
 deterministic given a seed, but not across different seeds/runs.
 
 Writes, per corpus, to data/derived/links/:
-  - {corpus}.communities.tsv: one row per page_id (including isolated
-    ones), with degree, betweenness (both resolution-independent, so
-    computed once per corpus), and one community_res<R> column per swept
-    resolution.
-  - community_sweep_summary.tsv (one file, all corpora/resolutions): for
-    each (corpus, resolution), modularity, community-count, singleton
-    count, largest-community share, and the corpus's graph density /
-    isolated-node count -- the latter two are resolution-independent but
-    repeated per row so the summary is self-contained without a join.
-    Density and isolated-node counts are exactly what the project's own
-    risk table calls for reporting under "sparse link graphs."
+  - {corpus}.communities.{source}.tsv: one row per page_id (including
+    isolated ones), with degree, betweenness (both resolution-
+    independent, so computed once per corpus), and one community_res<R>
+    column per swept resolution.
+  - community_sweep_summary.{source}.tsv (one file per source, all
+    corpora/resolutions): for each (corpus, resolution), modularity,
+    community-count, singleton count, largest-community share, and the
+    corpus's graph density/isolated-node count -- the latter two are
+    resolution-independent but repeated per row so the summary is self-
+    contained without a join. Density and isolated-node counts are
+    exactly what the project's own risk table calls for reporting under
+    "sparse link graphs."
 
 Participation coefficient (the third baseline measure named in the plan,
 alongside degree and betweenness) is deliberately NOT computed here: it's
@@ -53,10 +68,13 @@ divergence-index step once a single working resolution has actually been
 chosen, not in this preprocessing/sweep stage.
 
 No wikitext/API access -- reads only data/processed/*.page_ids.txt and
-data/derived/links/{corpus}.edges.tsv, both already local.
+the already-local data/derived/links/{corpus}.edges*.tsv files (the
+"body"/"nav" variants additionally require split_link_sources.py to have
+already been run).
 """
 from __future__ import annotations
 
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -75,6 +93,11 @@ SEED = 5722  # CS472/572, link-community stage -- arbitrary but fixed
 
 RESOLUTIONS = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
 
+# source name -> the edges*.tsv suffix split_link_sources.py / build_link_graph.py
+# write it under (build_link_graph.py writes "both" as plain {corpus}.edges.tsv,
+# with no ".both" in the name, since it predates the split).
+EDGE_FILE_SUFFIX = {"both": "", "body": ".body", "nav": ".nav"}
+
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -84,9 +107,10 @@ def res_label(r: float) -> str:
     return f"community_res{r}"
 
 
-def process_corpus(name: str, filename: str) -> None:
+def process_corpus(name: str, filename: str, source: str) -> list[dict]:
     page_ids = sorted(int(x) for x in (PROCESSED / filename).read_text().split())
-    edge_pairs = read_edges_tsv(LINKS_DIR / f"{name}.edges.tsv")
+    edges_path = LINKS_DIR / f"{name}.edges{EDGE_FILE_SUFFIX[source]}.tsv"
+    edge_pairs = read_edges_tsv(edges_path)
     g = build_symmetrized_graph(page_ids, edge_pairs)
 
     n_nodes = g.vcount()
@@ -95,11 +119,11 @@ def process_corpus(name: str, filename: str) -> None:
     degrees = g.degree()
     n_isolated = sum(1 for d in degrees if d == 0)
     log(
-        f"{name}: {n_nodes:,} nodes, {n_edges:,} edges (symmetrized, loop-free), "
-        f"density={density:.5f}, {n_isolated:,} isolated nodes"
+        f"{name} [{source}]: {n_nodes:,} nodes, {n_edges:,} edges (symmetrized, "
+        f"loop-free), density={density:.5f}, {n_isolated:,} isolated nodes"
     )
 
-    log(f"{name}: computing betweenness ({n_nodes:,} nodes)")
+    log(f"{name} [{source}]: computing betweenness ({n_nodes:,} nodes)")
     betweenness = g.betweenness()
 
     partitions: dict[float, list[int]] = {}
@@ -121,6 +145,7 @@ def process_corpus(name: str, filename: str) -> None:
         summary_rows.append(
             {
                 "corpus": name,
+                "source": source,
                 "resolution": r,
                 "n_nodes": n_nodes,
                 "n_edges": n_edges,
@@ -133,12 +158,12 @@ def process_corpus(name: str, filename: str) -> None:
             }
         )
         log(
-            f"{name}: resolution={r} -> {len(sizes):,} communities "
+            f"{name} [{source}]: resolution={r} -> {len(sizes):,} communities "
             f"({n_singletons:,} singletons), largest={largest_frac:.3f} of graph, "
             f"modularity={modularity:.4f}"
         )
 
-    out_path = LINKS_DIR / f"{name}.communities.tsv"
+    out_path = LINKS_DIR / f"{name}.communities.{source}.tsv"
     columns = ["page_id", "degree", "betweenness"] + [res_label(r) for r in RESOLUTIONS]
     with out_path.open("w", encoding="utf-8") as f:
         f.write("\t".join(columns) + "\n")
@@ -146,22 +171,30 @@ def process_corpus(name: str, filename: str) -> None:
             row = [str(pid), str(degrees[i]), repr(betweenness[i])]
             row += [str(partitions[r][i]) for r in RESOLUTIONS]
             f.write("\t".join(row) + "\n")
-    log(f"{name}: wrote {n_nodes:,} rows -> {out_path}")
+    log(f"{name} [{source}]: wrote {n_nodes:,} rows -> {out_path}")
 
     return summary_rows
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(
+        "--source", choices=["both", "body", "nav"], default="both",
+        help="which edge variant to run Leiden on (default: both)",
+    )
+    args = ap.parse_args()
+    source = args.source
+
     LINKS_DIR.mkdir(parents=True, exist_ok=True)
     all_summary_rows: list[dict] = []
     for name, filename in CORPUS_FILES.items():
-        all_summary_rows.extend(process_corpus(name, filename))
+        all_summary_rows.extend(process_corpus(name, filename, source))
 
-    summary_path = LINKS_DIR / "community_sweep_summary.tsv"
+    summary_path = LINKS_DIR / f"community_sweep_summary.{source}.tsv"
     columns = [
-        "corpus", "resolution", "n_nodes", "n_edges", "density", "n_isolated",
-        "n_communities", "n_singleton_communities", "largest_community_frac",
-        "modularity",
+        "corpus", "source", "resolution", "n_nodes", "n_edges", "density",
+        "n_isolated", "n_communities", "n_singleton_communities",
+        "largest_community_frac", "modularity",
     ]
     with summary_path.open("w", encoding="utf-8") as f:
         f.write("\t".join(columns) + "\n")
