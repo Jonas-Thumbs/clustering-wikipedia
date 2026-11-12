@@ -21,3 +21,9 @@ __pycache__/
 # requirements.txt) -- never committed, platform-specific binaries live
 # inside it.
 .venv/
+venv/
+env/
+
+pyrefly.toml
+.cache/
+.vscode/
