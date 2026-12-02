@@ -48,15 +48,23 @@ Writes, per corpus, to data/derived/links/:
     contributed links, by elimination)
   {corpus}.edges.tsv (build_link_graph.py's output, "both"/unsplit) is
   read but never modified.
+  - split_summary.tsv         -- per-corpus edge and mismatch counts
+  - split_mismatches.tsv      -- every wikitext edge missing from "both"
+  - resolvable_titles.tsv     -- the title -> page_id map used here, so
+    audit_link_split.py can reuse it without rescanning the dumps
 
 No randomness, no seed needed.
 """
 from __future__ import annotations
 
+import argparse
+import html
 import json
+import re
 import sys
 import time
 from pathlib import Path
+from urllib.parse import unquote
 
 import wikitextparser as wtp
 
@@ -71,13 +79,18 @@ LINKS_DIR = Path(__file__).parent.parent / "data" / "derived" / "links"
 DUMP_DATE = "20260901"
 
 
+_SPACES = re.compile(r"[\s_\u00a0\u200e\u200f]+")
+
+
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
 def normalize_title(raw_title: str) -> str:
     """Mirrors MediaWiki's own link-target normalization closely enough
-    for our purposes: trims whitespace, drops a leading escape colon
+    for our purposes: decodes HTML entities and percent encoding
+    ([[World War&nbsp;II]]), drops any #section, collapses runs of spaces
+    and underscores, trims whitespace, drops a leading escape colon
     ([[:Category:Foo]], used to turn a categorization/interwiki marker
     into a real visible link), replaces spaces with underscores (the
     dump's own title format), and capitalizes only the FIRST character --
@@ -85,16 +98,25 @@ def normalize_title(raw_title: str) -> str:
     every word, so a mid-title lowercase letter is left exactly as typed
     and simply won't resolve unless that's genuinely how the real title
     is cased (same as it wouldn't resolve on-wiki either)."""
-    t = raw_title.strip().lstrip(":").strip().replace(" ", "_")
+    t = unquote(html.unescape(raw_title)).split("#")[0]
+    t = _SPACES.sub("_", t).strip("_").lstrip(":").strip("_")
     if not t:
         return t
     return t[0].upper() + t[1:]
 
 
+def read_resolvable_titles(path: Path) -> dict[str, int]:
+    lines = path.read_text(encoding="utf-8").split("\n")
+    assert lines[0] == "title\tpage_id", f"{path}: unexpected header {lines[0]!r}"
+    return {t: int(p) for t, p in (line.split("\t") for line in lines[1:] if line)}
+
+
 def extract_body_links(wikitext: str, resolvable: dict[str, int]) -> set[int]:
     targets: set[int] = set()
     for wl in wtp.parse(wikitext).wikilinks:
-        page_id = resolvable.get(normalize_title(wl.title))
+        # .target, not .title: .title cuts at the first "#", which would
+        # also cut an entity such as &#32;
+        page_id = resolvable.get(normalize_title(wl.target))
         if page_id is not None:
             targets.add(page_id)
     return targets
@@ -122,7 +144,7 @@ def write_edges(path: Path, edges: set[tuple[int, int]]) -> None:
             f.write(f"{a}\t{b}\n")
 
 
-def split() -> None:
+def split(cached_titles: bool = False) -> None:
     corpora: dict[str, set[int]] = {}
     all_ids: set[int] = set()
     for name, filename in CORPUS_FILES.items():
@@ -131,14 +153,31 @@ def split() -> None:
         all_ids |= ids
     log(f"union across all corpora: {len(all_ids):,} distinct page_ids")
 
-    log("resolving titles (page.sql.gz x2 + redirect.sql.gz, shared across all corpora)")
-    resolvable = build_resolvable_title_map(
-        all_ids,
-        RAW / f"enwiki-{DUMP_DATE}-page.sql.gz",
-        RAW / f"enwiki-{DUMP_DATE}-redirect.sql.gz",
-        log,
-    )
+    titles_path = LINKS_DIR / "resolvable_titles.tsv"
+    if cached_titles:
+        # only valid while the corpora and DUMP_DATE are unchanged
+        resolvable = read_resolvable_titles(titles_path)
+        if not all_ids <= set(resolvable.values()):
+            raise SystemExit(f"{titles_path} does not cover the current corpora; "
+                             "run without --cached-titles")
+    else:
+        log("resolving titles (page.sql.gz x2 + redirect.sql.gz, shared across all corpora)")
+        resolvable = build_resolvable_title_map(
+            all_ids,
+            RAW / f"enwiki-{DUMP_DATE}-page.sql.gz",
+            RAW / f"enwiki-{DUMP_DATE}-redirect.sql.gz",
+            log,
+        )
     log(f"combined resolvable titles (direct + one-hop redirect): {len(resolvable):,}")
+
+    LINKS_DIR.mkdir(parents=True, exist_ok=True)
+    with titles_path.open("w", encoding="utf-8") as f:
+        f.write("title\tpage_id\n")
+        for title, page_id in sorted(resolvable.items()):
+            f.write(f"{title}\t{page_id}\n")
+
+    summary = ["corpus\tboth\tbody\tnav\tmismatches"]
+    mismatch_rows = ["corpus\tfrom_page_id\tto_page_id"]
 
     for name, page_ids in corpora.items():
         articles_path = TEXT_DIR / f"{name}.articles.jsonl"
@@ -170,7 +209,21 @@ def split() -> None:
         write_edges(LINKS_DIR / f"{name}.edges.body.tsv", body_edges)
         write_edges(LINKS_DIR / f"{name}.edges.nav.tsv", nav_edges)
         log(f"{name}: wrote {name}.edges.body.tsv and {name}.edges.nav.tsv")
+        summary.append(
+            f"{name}\t{len(both_edges)}\t{len(body_edges)}\t{len(nav_edges)}\t{len(mismatches)}"
+        )
+        mismatch_rows.extend(f"{name}\t{a}\t{b}" for a, b in sorted(mismatches))
+
+    (LINKS_DIR / "split_summary.tsv").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    (LINKS_DIR / "split_mismatches.tsv").write_text(
+        "\n".join(mismatch_rows) + "\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
-    split()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(
+        "--cached-titles", action="store_true",
+        help="reuse resolvable_titles.tsv instead of rescanning the dumps (~30 min)",
+    )
+    split(ap.parse_args().cached_titles)

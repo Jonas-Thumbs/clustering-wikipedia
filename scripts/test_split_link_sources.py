@@ -14,6 +14,9 @@ cases = [
     ("arizona state university", "Arizona_state_university"),  # only first letter capitalized
     (":Category:Foo", "Category:Foo"),           # escape colon dropped
     ("Already_Fine", "Already_Fine"),
+    ("World War&nbsp;II", "World_War_II"),         # HTML entity
+    ("Tempe,&#32;Arizona#History", "Tempe,_Arizona"),  # numeric entity + section
+    ("Glen%20Canyon  Dam", "Glen_Canyon_Dam"),     # percent encoding, double space
     ("", ""),
 ]
 for raw, expected in cases:
@@ -43,6 +46,8 @@ got = extract_body_links(wikitext, resolvable)
 expected = {100, 101, 102, 103}
 assert got == expected, f"extract_body_links: got {got}, expected {expected}"
 print("extract_body_links:", got)
+
+assert extract_body_links("[[Tempe,&#32;Arizona|x]] [[Glen&nbsp;Canyon Dam]]", resolvable) == {102, 103}
 
 # a bare template transclusion contributes no body link even if its name
 # happens to collide with a resolvable title
