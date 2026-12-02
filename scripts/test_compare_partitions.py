@@ -10,13 +10,11 @@ def main() -> None:
     labels = {1: 0, 2: 0, 3: 1, 4: 1, 5: 0, 6: 1}
     text = {p: {m: lab for m in TEXT_METHODS} for p, lab in labels.items()}
     text[6]["hdbscan_svd"] = -1
-    links = {p: {"degree": 2, "1.0": 7 if lab == 0 else 3} for p, lab in labels.items()}
-    links[5] = {"degree": 0, "1.0": 9}
+    links = {p: {"degree": 2, "1.0": [7 if lab == 0 else 3] * 2} for p, lab in labels.items()}
+    links[5] = {"degree": 0, "1.0": [9, 9]}
 
-    rows = {
-        (r["text_method"], r["eval_set"]): r
-        for r in score_corpus("toy", "body", text, links, ["1.0"])
-    }
+    out, summary = score_corpus("toy", "body", text, links, ["1.0"])
+    rows = {(r["text_method"], r["eval_set"]): r for r in out}
 
     # isolated article is dropped everywhere
     assert rows[("kmeans_svd", "linked")]["n_scored"] == 5
@@ -30,9 +28,20 @@ def main() -> None:
     print("isolated and noise handling: OK")
 
     # a single link community leaves nothing to score
-    one = {p: {"degree": 1, "1.0": 0} for p in labels}
-    assert all(r["ari"] == "" for r in score_corpus("toy", "body", text, one, ["1.0"]))
+    one = {p: {"degree": 1, "1.0": [0]} for p in labels}
+    blank, _ = score_corpus("toy", "body", text, one, ["1.0"])
+    assert all(r["ari"] == "" and r["n_seeds_scored"] == 0 for r in blank)
     print("degenerate partition left blank: OK")
+
+    # seeds that disagree give a range, and the mean sits inside it
+    mixed = {p: dict(v) for p, v in links.items()}
+    for p, v in mixed.items():
+        v["1.0"] = [v["1.0"][0], p % 2]
+    spread, spread_summary = score_corpus("toy", "body", text, mixed, ["1.0"])
+    for r in spread + spread_summary:
+        assert float(r["ari_min"]) < float(r["ari"]) < float(r["ari_max"]) == 1.0, r
+    assert all(r["ari_min"] == "1.0000" for r in summary)
+    print("range over seeds: OK")
 
     # mismatched article sets must fail loudly
     try:
