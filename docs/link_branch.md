@@ -55,6 +55,7 @@ python scripts/split_link_sources.py --cached-titles    #   same, reusing the ti
 python scripts/audit_link_split.py                      # what is in "nav"
 python scripts/detect_link_communities.py --source body # also: both, nav
 python scripts/leiden_stability.py                      # 20 seeds, graph stats, participation
+python scripts/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
 python scripts/compare_partitions.py                    # text vs link agreement
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
 python scripts/divergence_sensitivity.py                # how the rankings move with settings
@@ -66,7 +67,8 @@ features and clusters (`scripts/text_based_clustering/`). Outputs live under
 `data/derived/` (not committed).
 
 Tests: `scripts/lib/test_sql_dump.py`, `scripts/test_split_link_sources.py`,
-`scripts/test_link_analysis.py`, `scripts/test_compare_partitions.py`.
+`scripts/test_link_analysis.py`, `scripts/test_link_communities.py`,
+`scripts/test_compare_partitions.py`.
 
 ### Graph construction
 
@@ -169,6 +171,63 @@ Body links, resolution 1.0:
 - Raw community counts include every isolated article as its own community;
   quote the 5+ count.
 - At resolution 0.25 the Vital graphs collapse to essentially one community.
+
+### 5.1 Random-graph test, consensus communities and resolution
+
+`link_community_analysis.py`, body links. It reads only the link graphs.
+
+- **Random-graph test:** modularity of the giant component against 50
+  rewirings that keep every article's degree, one Leiden run per value on both
+  sides.
+- **Consensus partition** (Lancichinetti & Fortunato 2012): 50 Leiden runs,
+  pairs together in under half of them dropped, the co-assignment matrix
+  reclustered until all runs agree. Built twice from independent seeds. An
+  article's *stability* is how often the original runs put it with the other
+  members of its consensus community.
+- **Resolution rule:** among resolutions that beat the random graphs (p ≤ 0.05)
+  and reach 90% of the corpus's largest margin over them, take the one where
+  single runs agree most. The 90% is a judgement call.
+
+At the selected resolution:
+
+| Corpus | Resolution | Communities with 5+ articles | Modularity: observed / random | AMI between single runs | AMI between two consensus builds | Median article stability | Articles below 0.5 |
+| :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
+| arizona | 1.0 | 11 | 0.48 / 0.31 | 0.85 | 0.99 | 0.91 | 1% |
+| computer_science | 0.75 | 10 | 0.70 / 0.45 | 0.94 | 1.00 | 0.98 | 0% |
+| literature | 1.25 | 18 | 0.53 / 0.35 | 0.79 | 0.97 | 0.88 | 11% |
+| vital_level_3 | 1.0 | 4 | 0.33 / 0.11 | 0.68 | 0.96 | 0.84 | 7% |
+| vital_level_4 | 1.25 | 10 | 0.38 / 0.19 | 0.58 | 0.89 | 0.62 | 26% |
+
+- **The structure is real:** at every resolution that yields more than one
+  community, the observed modularity beats all 50 random graphs (p = 1/51, the
+  smallest possible).
+- **Raw modularity overstates it.** Random graphs with the same degrees reach
+  about half to two thirds of the observed value in four corpora, and a third
+  in Level 3. Level 3 has the lowest raw modularity but the second-largest
+  margin over random.
+- **Consensus fixes most of the seed problem** at no cost in modularity: at
+  these resolutions it scores slightly above the single-run mean (by under
+  0.002).
+- **Resolution:** the choice is the same with an 80% or 95% share in Arizona,
+  computer science and Level 3. It is not in literature (2.0 / 1.0) or, at
+  80%, in Level 4 (2.0), where single-run agreement is nearly flat or the
+  margin curve is broad. Report those two across resolutions.
+- **Consensus threshold:** with 0.3 or 0.7 in place of 0.5, AMI with the
+  default partition is 0.97–1.00 (Arizona), 0.99 (computer science), 0.91–0.94
+  (literature), 0.83–0.97 (Level 3) and 0.84–0.85 (Level 4).
+- **Level 4 has no single clean partition,** even after consensus: a quarter of
+  its articles are unstable and the threshold changes the result.
+
+Limits: the random graphs control for degree only, so beating them does not
+show what the communities are about. Margins at different resolutions come from
+different objective functions, so the resolution rule is a selection heuristic.
+
+Sections 6 and 7 still use the 20-seed partitions, mostly at resolution 1.0,
+not these consensus partitions.
+
+Outputs: `data/derived/links/{corpus}.consensus.body.tsv` (community and
+stability per article; `community` and `stability` are the selected
+resolution), `resolution_selection.body.tsv`, `consensus_threshold.body.tsv`.
 
 ---
 
@@ -372,6 +431,9 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ## 8. Not yet done
 
+- Link communities: robustness to removing links, comparison with a second
+  method (Infomap), and the effect of navbox links on communities and roles.
+- Moving the agreement and divergence analyses onto the consensus partitions.
 - Text vectors that use the full article with SBERT (chunked), to settle the
   lead-versus-full-text dependence in 7.2.
 - Text-side seed variation (UMAP, k-means) in the agreement ranges.
