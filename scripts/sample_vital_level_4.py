@@ -14,6 +14,13 @@ section with ~2x the articles keeps ~2x the representation in
 expectation), so no explicit stratified-by-section sampling is needed to
 get that -- it falls out of uniform sampling for free.
 
+Level 3 articles are NOT excluded. Level 4 contains Level 3, and the sample
+is drawn from the whole Level 4 list, so 154 of the 1,500 sampled articles
+are also in the Level 3 corpus. The initial project overview said Level 3
+would be excluded; the project kept this sample and documents the overlap
+instead (docs/link_branch.md). Treat the two Vital corpora as overlapping,
+not independent.
+
 Seeded with its own hardcoded constant, per project convention (each
 pipeline stage gets its own fixed seed; no central config needed).
 

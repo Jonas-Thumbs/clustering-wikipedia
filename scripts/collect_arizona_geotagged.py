@@ -3,6 +3,12 @@
 to be combined with the category-based Arizona corpus already built by
 grow_category_corpus.py ("Arizona" category tree).
 
+NOT USED BY THE PIPELINE: the project kept the category-traversal list
+(arizona.page_ids.txt) as its Arizona corpus, so the union written here
+(arizona_combined.page_ids.txt) feeds no later stage. See
+docs/link_branch.md, section 1.2. The reasoning below is why the union was
+considered.
+
 Why combine the two: the category tree (Category:Arizona and its subcats)
 captures institutions/culture/people topically linked to Arizona, but can
 miss geographic features/landmarks that are geotagged in Arizona without

@@ -13,7 +13,7 @@ Here is a concise, slide-ready briefing of the progress, concrete numbers, and t
   * `vital_level_3` (**999** articles): Broad foundational world knowledge.
   * `computer_science` (**1,597** articles): Specialized technical topic hierarchy.
   * `literature` (**1,424** articles): Authors, genres, and literary works.
-  * `arizona` (**1,455** articles): Geotagged geographic and regional entities.
+  * `arizona` (**1,455** articles): Arizona category traversal (regional topics).
 * **Corpus Diversity:** Evaluates clustering performance across distinct domain densities, from broad universal concepts to narrow technical taxonomies and regional geography.
 * **Dual-Branch Vision:** 
   * **Text branch** (semantic representations $\rightarrow$ topic clusters).

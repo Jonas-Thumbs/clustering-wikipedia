@@ -9,7 +9,7 @@ This document describes the architecture, implementation, outputs, and validatio
 The text branch extracts semantic representations from cleaned Wikipedia articles across four target corpora and performs unsupervised clustering to uncover topical groupings.
 
 ### Evaluated Corpora
-- **`arizona`**: 1,455 articles (geotagged & regional entities)
+- **`arizona`**: 1,455 articles (category traversal; regional topics)
 - **`computer_science`**: 1,597 articles (technical domain ontology)
 - **`literature`**: 1,424 articles (authors, works, genres)
 - **`vital_level_3`**: 999 articles (broad foundational human knowledge)

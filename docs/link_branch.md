@@ -1,0 +1,245 @@
+# Link Branch: Graphs, Communities, Agreement and Divergence
+
+How the link side of the project is built, what it currently shows, and where
+it differs from the initial project overview. All numbers come from the
+enwiki 2026-09-01 dump (Vital Articles lists were read from the live API).
+
+---
+
+## 1. Corpora, and two differences from the project overview
+
+| Corpus | Articles | Built from |
+| :--- | ---: | :--- |
+| `arizona` | 1,455 | category traversal only (see 1.2) |
+| `computer_science` | 1,597 | category traversal |
+| `literature` | 1,424 | category traversal |
+| `vital_level_3` | 999 | Vital Articles Level 3 |
+| `vital_level_4` | 1,500 | uniform random sample of Vital Articles Level 4 (see 1.1) |
+
+### 1.1 Level 4 includes Level 3 articles
+
+The overview says the Level 4 sample excludes Level 3 articles. It does not:
+`sample_vital_level_4.py` samples the whole Level 4 list, and **154 of the
+1,500** sampled articles are also in `vital_level_3`. The sample is being kept.
+Consequences:
+
+- The two Vital corpora are not independent. Do not count agreement between
+  their results as two separate pieces of evidence.
+- Wording such as "Level 4 with Level 3 excluded" must be corrected wherever
+  it is reused.
+
+### 1.2 Arizona is a category-traversal corpus
+
+The overview describes Arizona as geotagged articles unioned with a category
+traversal. The corpus every stage uses, `data/processed/arizona.page_ids.txt`,
+does not include that union:
+
+- only **137** of its 1,455 articles are in the geotagged list
+- `collect_arizona_geotagged.py` writes the union to a separate file,
+  `arizona_combined.page_ids.txt` (2,842 articles before filtering), which no
+  later stage reads (`lib/corpora.py` points at `arizona.page_ids.txt`)
+- 1,335 of the 1,472 geotagged articles are therefore missing
+
+**Decision:** keep the current corpus and describe `arizona` as a
+**category-traversal corpus**. Do not describe it as geotagged. The geotag
+union is not used.
+
+---
+
+## 2. Pipeline
+
+```
+python scripts/build_link_graph.py                      # pagelinks -> {corpus}.edges.tsv   (~2 h)
+python scripts/split_link_sources.py                    # body / nav split                  (~35 min)
+python scripts/split_link_sources.py --cached-titles    #   same, reusing the title map     (~5 min)
+python scripts/audit_link_split.py                      # what is in "nav"
+python scripts/detect_link_communities.py --source body # also: both, nav
+python scripts/leiden_stability.py                      # 20 seeds, graph stats, participation
+python scripts/compare_partitions.py                    # text vs link agreement
+python scripts/divergence_index.py                      # Arizona; --source, --corpus
+```
+
+`compare_partitions.py` and `divergence_index.py` need the text pipeline's
+features and clusters (`scripts/text_based_clustering/`). Outputs live under
+`data/derived/` (not committed).
+
+Tests: `scripts/lib/test_sql_dump.py`, `scripts/test_split_link_sources.py`,
+`scripts/test_link_analysis.py`, `scripts/test_compare_partitions.py`.
+
+### Graph construction
+
+- Edges are the rendered page links (`pagelinks` + `linktarget`), restricted to
+  pairs inside the same corpus, with one level of redirects resolved.
+- **body**: the subset written as literal `[[...]]` links in the article's own
+  wikitext. This is the main analysis.
+- **nav**: everything else in the rendered set.
+- **both**: all rendered links; with **nav**, the sensitivity check.
+- Graphs are symmetrized, self-loops dropped, edges unweighted, and isolated
+  articles kept as vertices.
+
+---
+
+## 3. Checking the body / nav split
+
+Directed edge counts, including self-links:
+
+| Corpus | both | body | nav | wikitext links not in `pagelinks` |
+| :--- | ---: | ---: | ---: | ---: |
+| arizona | 15,813 | 5,341 | 10,472 | 9 |
+| computer_science | 6,814 | 4,214 | 2,600 | 12 |
+| literature | 16,431 | 3,968 | 12,463 | 5 |
+| vital_level_3 | 49,349 | 33,334 | 16,015 | 51 |
+| vital_level_4 | 23,119 | 14,308 | 8,811 | 39 |
+
+Of the 116 wikitext links missing from `pagelinks` (all excluded), 85 are
+self-links. The cause of the other 31 has not been established.
+
+`audit_link_split.py` looks for each nav edge's target in the source article's
+wikitext (self-links excluded):
+
+| Corpus | nav edges | literal link missed | in a hatnote template | other template argument | no trace |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| arizona | 10,428 | 0 | 37 | 94 | 10,297 |
+| computer_science | 2,564 | 0 | 34 | 29 | 2,501 |
+| literature | 12,424 | 0 | 129 | 51 | 12,244 |
+| vital_level_3 | 15,887 | 4 | 256 | 618 | 15,009 |
+| vital_level_4 | 8,637 | 0 | 50 | 251 | 8,336 |
+
+- 96.9% of nav edges have no trace in the article's own text, consistent with
+  navbox and other template transclusion.
+- About 3% are targets the editors named in a template (`{{Main}}`,
+  `{{See also}}`, infobox values and so on). They count as nav here. "Body"
+  means "written as a link", which is slightly stricter than "chosen by the
+  article's editors".
+- The audit found links written with HTML entities (`[[World War&nbsp;II]]`)
+  being counted as nav. Title normalization was fixed; this moved a few edges
+  into body in the two Vital corpora. Four misses remain in `vital_level_3`
+  (two are inside `<timeline>` blocks).
+- `data/derived/links/nav_audit_sample.tsv` holds a random sample of each class
+  for reading by hand. A full hand check has not been done.
+
+---
+
+## 4. Graph statistics
+
+| Corpus | Source | Edges | Density | Isolated | Largest component | Mean / median degree |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| arizona | body | 4,565 | 0.0043 | 18.6% | 80.6% | 6.3 / 2 |
+| computer_science | body | 3,444 | 0.0027 | 16.6% | 82.5% | 4.3 / 2 |
+| literature | body | 3,411 | 0.0034 | 25.1% | 73.0% | 4.8 / 2 |
+| vital_level_3 | body | 28,679 | 0.0575 | 0.0% | 100.0% | 57.4 / 50 |
+| vital_level_4 | body | 12,425 | 0.0111 | 0.3% | 99.7% | 16.6 / 12 |
+| arizona | both | 11,341 | 0.0107 | 14.0% | 83.8% | 15.6 / 4 |
+| computer_science | both | 5,101 | 0.0040 | 13.4% | 85.8% | 6.4 / 3 |
+| literature | both | 11,770 | 0.0116 | 19.1% | 77.9% | 16.5 / 3 |
+| vital_level_3 | both | 38,392 | 0.0770 | 0.0% | 100.0% | 76.9 / 67 |
+| vital_level_4 | both | 18,078 | 0.0161 | 0.1% | 99.9% | 24.1 / 18 |
+| arizona | nav | 7,377 | 0.0070 | 56.8% | 33.9% | 10.1 / 0 |
+| computer_science | nav | 1,845 | 0.0014 | 66.3% | 29.1% | 2.3 / 0 |
+| literature | nav | 8,907 | 0.0088 | 53.7% | 38.7% | 12.5 / 0 |
+| vital_level_3 | nav | 12,623 | 0.0253 | 1.8% | 98.2% | 25.3 / 18 |
+| vital_level_4 | nav | 6,612 | 0.0059 | 9.9% | 88.5% | 8.8 / 6 |
+
+The three category corpora are far sparser than the Vital corpora (median body
+degree 2), so density is a covariate in every cross-corpus comparison.
+
+---
+
+## 5. Communities and their stability
+
+Leiden (`leidenalg`, `RBConfigurationVertexPartition`), resolutions 0.25 to 2,
+run to convergence. `detect_link_communities.py` stores the seed-5722
+partition; `leiden_stability.py` repeats each setting over 20 seeds.
+
+Body links, resolution 1.0:
+
+| Corpus | Modularity (mean) | Communities with 5+ articles | AMI between seeds, mean (worst pair) |
+| :--- | ---: | ---: | ---: |
+| arizona | 0.48 | 11–12 | 0.84 (0.75) |
+| computer_science | 0.67 | 10–16 | 0.86 (0.73) |
+| literature | 0.56 | 14–17 | 0.78 (0.69) |
+| vital_level_3 | 0.33 | 4–6 | 0.71 (0.58) |
+| vital_level_4 | 0.41 | 6–10 | 0.56 (0.45) |
+
+- Modularity barely moves between seeds while the partitions do: very
+  different partitions score about equally well, most of all in the Vital
+  corpora. **Never report a result from one seed.**
+- Raw community counts include every isolated article as its own community;
+  quote the 5+ count.
+- At resolution 0.25 the Vital graphs collapse to essentially one community.
+
+---
+
+## 6. Agreement with the text clusters
+
+AMI between text clusters and link communities, averaged over the four text
+methods; mean over 20 Leiden seeds with the seed range. Body links,
+resolution 1.0.
+
+| Corpus | Same articles for all methods | coverage | Each method's maximum set |
+| :--- | :--- | ---: | :--- |
+| literature | 0.56 (0.55–0.58) | 33% | 0.46 (0.45–0.47) |
+| computer_science | 0.53 (0.52–0.54) | 37% | 0.47 (0.46–0.48) |
+| vital_level_3 | 0.48 (0.45–0.54) | 62% | 0.43 (0.40–0.47) |
+| vital_level_4 | 0.40 (0.37–0.43) | 63% | 0.36 (0.34–0.39) |
+| arizona | 0.38 (0.36–0.39) | 43% | 0.31 (0.29–0.32) |
+
+What can be said:
+
+- At resolution 1.0, literature and computer science agree more than Arizona
+  and Level 4; their seed ranges do not overlap. Level 3's wide range overlaps
+  computer science.
+- **The ordering depends on resolution.** At 2.0, Level 3 reaches 0.63
+  (0.60–0.66), above literature (0.56).
+- **It depends on the link source.** With all links, literature falls to 0.47
+  and Level 3 (0.50) and Level 4 (0.47) rise.
+- Scored articles exclude isolated ones and HDBSCAN noise, so they are the
+  easier part of each corpus. Always quote coverage.
+- The ranges cover Leiden's seed only. The text side uses one UMAP and k-means
+  seed, so true uncertainty is wider.
+
+Full results for every method, resolution, source, NMI and ARI:
+`data/derived/agreement/agreement.tsv` and `agreement_summary.tsv`.
+
+---
+
+## 7. Arizona divergence index (first version)
+
+`divergence_index.py` computes three definitions (see its docstring). Body
+links, 1,185 linked articles, ranking the 460 with degree 5 or more.
+
+| Index | Spearman with degree | with betweenness | with participation | rank R² on all three |
+| :--- | ---: | ---: | ---: | ---: |
+| `ndi_neighbors` | −0.25 | −0.18 | 0.11 | 0.09 |
+| `ndi_partition` | 0.04 | 0.09 | 0.34 | 0.12 |
+| `ndi_percentile` | 0.22 | 0.38 | 0.34 | 0.22 |
+
+- None of the three is mostly a re-ranking of degree, betweenness and
+  participation. That is necessary, but does not show they measure something
+  meaningful; only reading the articles can.
+- **They disagree with each other** (Spearman 0.23–0.35), and only two
+  articles are in all three top 50s. The choice of definition largely decides
+  which articles look divergent.
+- `ndi_neighbors` saturates: 79 of the 460 score exactly 1.0, so its top 50 is
+  an arbitrary subset of those ties. It is not usable for ranking as it stands.
+- `ndi_percentile` has no such ties and a chance level that does not depend on
+  degree, so it is the suggested primary index. List pages are
+  over-represented near its top (10 of the top 50, against 48 of 460 overall),
+  and the very high-degree `Arizona` article ranks 15th.
+- Open decisions: which index is primary, whether list pages stay in, and the
+  degree threshold.
+- The hand typology is not started. `arizona.top_divergent.body.tsv` has empty
+  `type` and `notes` columns for it.
+
+These results describe the category-traversal Arizona corpus (1.2).
+
+---
+
+## 8. Not yet done
+
+- Hand check of the nav sample and typology of divergent articles.
+- Text-side seed variation (UMAP, k-means) in the agreement ranges.
+- Sensitivity of the divergence ranking to resolution, link source and degree
+  threshold (`--source both` is generated, not yet analysed).
+- The overview's optional items: taxonomy audit, Level 4 resampling, Wiki-CS
+  check.
