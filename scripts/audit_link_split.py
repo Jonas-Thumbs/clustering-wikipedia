@@ -23,7 +23,7 @@ split_link_sources.py), {corpus}.edges.nav.tsv and the article wikitext.
 Writes to data/derived/links/:
   - nav_audit.tsv          counts per corpus and class
   - nav_audit_sample.tsv   a seeded random sample of edges per corpus and
-                           class, with titles, for reading by hand
+                           class, with titles, for inspection
 """
 from __future__ import annotations
 

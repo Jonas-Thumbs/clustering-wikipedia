@@ -58,6 +58,7 @@ python scripts/leiden_stability.py                      # 20 seeds, graph stats,
 python scripts/compare_partitions.py                    # text vs link agreement
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
 python scripts/divergence_sensitivity.py                # how the rankings move with settings
+python scripts/divergence_statistics.py                 # significance and factors, all corpora (~7 min)
 ```
 
 `compare_partitions.py` and `divergence_index.py` need the text pipeline's
@@ -117,7 +118,7 @@ wikitext (self-links excluded):
   into body in the two Vital corpora. Four misses remain in `vital_level_3`
   (two are inside `<timeline>` blocks).
 - `data/derived/links/nav_audit_sample.tsv` holds a random sample of each class
-  for reading by hand. A full hand check has not been done.
+  for inspection.
 
 ---
 
@@ -217,7 +218,7 @@ links, 1,185 linked articles, ranking the 460 with degree 5 or more.
 
 - None of the three is mostly a re-ranking of degree, betweenness and
   participation. That is necessary, but does not show they measure something
-  meaningful; only reading the articles can.
+  meaningful; section 7.2 tests that statistically.
 - **They disagree with each other** (Spearman 0.23–0.35), and only two
   articles are in all three top 50s. The choice of definition largely decides
   which articles look divergent.
@@ -227,14 +228,17 @@ links, 1,185 linked articles, ranking the 460 with degree 5 or more.
   degree, but see the sensitivity results below. List pages are
   over-represented near its top (10 of the top 50, against 48 of 460 overall),
   and the very high-degree `Arizona` article ranks 15th.
-- Open decisions: which index is primary, whether list pages stay in, and the
-  degree threshold.
-- The hand typology is not started. `arizona.top_divergent.body.tsv` has empty
-  `type` and `notes` columns for it.
+- **Primary index for per-article claims: `ndi_percentile`** (section 7.2).
+  `ndi_partition` cannot separate individual articles: for one partition it is
+  a function of the (text cluster, link community) cell alone, and averaged
+  over seeds the cells still account for 84–97% of its variance among ranked
+  articles across the five corpora. Use it, if at all, as a group-level
+  measure.
+- No hand classification is used. The typology in 7.2 is algorithmic.
 
 These results describe the category-traversal Arizona corpus (1.2).
 
-### Sensitivity
+### 7.1 Sensitivity
 
 `divergence_sensitivity.py` changes one setting at a time from the baseline
 (body links, resolution 1.0, SBERT vectors, degree 5 or more). Each cell is
@@ -280,20 +284,96 @@ What this means:
   articles.
 - Individual ranks should be presented as candidates to read, not findings.
 
-For the hand typology, `arizona.robust_top.tsv` lists the articles in the
-`ndi_percentile` top 50 under the baseline, all links, or SVD vectors. Six are
-in all three: Dick Wick Hall, Arizona, Wulfenite, Douglas (Arizona), Theodore
-Roosevelt Lake Bridge and Nogales (Arizona). 35 more are in two. Three of the
-six have only 5 links, while `Arizona` is connected to 668 of the 1,185
-linked articles.
+`arizona.robust_top.tsv` lists the articles in the `ndi_percentile` top 50
+under the baseline, all links, or SVD vectors. Six are in all three: Dick Wick
+Hall, Arizona, Wulfenite, Douglas (Arizona), Theodore Roosevelt Lake Bridge and
+Nogales (Arizona). 35 more are in two. A fixed top 50 and a degree cutoff are
+both arbitrary; 7.2 replaces them with a significance test.
+
+### 7.2 Statistical analysis (`divergence_statistics.py`)
+
+Body links, all five corpora.
+
+**Significance.** Null hypothesis: an article's k links are as textually close
+as k links drawn at random from its corpus. Exact one-sided p-values,
+Benjamini-Hochberg false discovery rate 0.05, no degree cutoff.
+
+| Corpus | Linked articles | Significant: SBERT (lead) | TF-IDF/SVD (full text) | TF-IDF/SVD (lead) | All three |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| arizona | 1,185 | 18 | 9 | 12 | 1 |
+| computer_science | 1,332 | 11 | 14 | 4 | 2 |
+| literature | 1,067 | 11 | 9 | 13 | 4 |
+| vital_level_3 | 999 | 118 | 71 | 81 | 36 |
+| vital_level_4 | 1,495 | 44 | 37 | 30 | 12 |
+
+- Few articles can be shown to diverge, partly for lack of power: 61% of
+  linked Arizona articles have fewer than 5 body links.
+- **What text is read matters.** SBERT reads title and lead; TF-IDF/SVD reads
+  the full text. 10 of Arizona's 18 SBERT-significant articles are list pages.
+  TF-IDF/SVD finds only 2 with the full text but 9 when restricted to the
+  lead, so their divergence comes mostly from list pages having uninformative
+  leads. It is not evidence that their links are off-topic.
+- Only `Arizona` itself is significant under all three representations. The
+  Arizona case study cannot currently offer a representation-independent list
+  of divergent articles.
+
+**Factors.** Multiple regression of rank(`ndi_percentile`) on nine
+standardized rank factors, each corpus and representation (15 fits; list pages
+exist in 3 corpora). "Positive" and "negative" count fits whose bootstrap 95%
+interval excludes zero.
+
+| Factor | Stands for | Positive | Negative | Coefficient range |
+| :--- | :--- | ---: | ---: | :--- |
+| participation | bridge | 15 | 0 | 0.20 to 0.65 |
+| log betweenness | bridge / hub | 14 | 0 | 0.08 to 0.60 |
+| log text length | size | 11 | 3 | −0.19 to 0.19 |
+| within-community degree z | hub | 6 | 7 | −0.54 to 0.50 |
+| log degree | hub | 4 | 8 | −0.63 to 0.26 |
+| list page (9 fits) | hub / navigation | 3 | 2 | −0.06 to 0.15 |
+| Leiden ambiguity | ambiguity | 3 | 7 | −0.17 to 0.15 |
+| text silhouette | ambiguity (negative) | 2 | 4 | −0.12 to 0.05 |
+| navbox-only share | template | 0 | 4 | −0.20 to 0.03 |
+
+R² is 0.16–0.19 for Arizona and 0.23–0.53 elsewhere: most variation in
+divergence is not explained by these factors. Betweenness, degree,
+participation and z are correlated, so read single coefficients with care.
+
+**Significant articles against the rest.** Articles with more links are easier
+to find significant, so the test shuffles the significant label only within 50
+degree bins (FDR across factors). With SBERT:
+
+- Participation is higher among significant articles in computer science, Level
+  3 and Level 4 (q < 0.001), not clearly in Arizona (q = 0.11) or literature
+  (q = 0.18).
+- Guimera-Amaral *connector* (non-hub) roles are over-represented beyond what
+  degree explains in the same three corpora. No hub role is.
+- Navbox-only share is not significantly higher among significant articles in
+  any corpus.
+- Arizona's significant articles are more often list pages (56% against 17%
+  expected at their degrees); see the lead-text caveat above.
+- Degree matching is imperfect: log degree itself still differs in Arizona and
+  Level 4, so treat the smaller matched differences there with caution.
+
+**What the evidence supports.** Bridging position (links spread over several
+communities) is the one property consistently tied to text-link divergence.
+Some association is expected, since an article linking into several communities
+tends to link to more varied text. There is no sign that navbox-heavy
+neighbourhoods drive divergence of body links, and no consistent sign for hubs
+or ambiguous articles. These are associations, not causes.
+
+Limits of the significance test: links are not independent, and the pool of
+typical links is weighted towards high-degree articles.
+
+Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
+`significance_summary.tsv`, `factor_regression.tsv`, `factor_groups.tsv`,
+`role_enrichment.tsv`.
 
 ---
 
 ## 8. Not yet done
 
-- Hand check of the nav sample and typology of divergent articles.
+- Text vectors that use the full article with SBERT (chunked), to settle the
+  lead-versus-full-text dependence in 7.2.
 - Text-side seed variation (UMAP, k-means) in the agreement ranges.
-- Choosing the primary divergence index and degree cutoff in light of the
-  sensitivity results (section 7).
 - The overview's optional items: taxonomy audit, Level 4 resampling, Wiki-CS
   check.

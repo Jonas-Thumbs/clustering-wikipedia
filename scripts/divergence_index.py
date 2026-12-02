@@ -29,8 +29,7 @@ Writes to data/derived/divergence/:
   - {corpus}.baselines.{source}.tsv    per index: Spearman correlation with
         each baseline, the R^2 of a linear fit of its ranks on all three, and
         the overlap of its top 50 with each baseline's top 50
-  - {corpus}.top_divergent.{source}.tsv  top articles per index, with empty
-        columns for the hand-assigned type and notes
+  - {corpus}.top_divergent.{source}.tsv  top articles per index
 Only articles with k >= --min-degree are ranked; with one or two links the
 Jaccard-based indices can only take a few extreme values.
 """
@@ -199,7 +198,7 @@ def main() -> None:
     write_tsv(OUT_DIR / f"{corpus}.top_divergent.{source}.tsv", [
         {"index": name, "rank": r + 1, "page_id": ids[i], "title": titles[rows_of[ids[i]]],
          "score": f"{values[name][i]:.4f}", "degree": int(values["degree"][i]),
-         "participation": f"{values['participation'][i]:.3f}", "type": "", "notes": ""}
+         "participation": f"{values['participation'][i]:.3f}"}
         for name in INDICES for r, i in enumerate(top[name])
     ])
 

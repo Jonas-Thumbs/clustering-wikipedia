@@ -240,8 +240,7 @@ def main() -> None:
     robust = [
         {"page_id": p, "title": corpus.titles[corpus.row[p]], "degree": base["degree"][p],
          "n_settings_in_top": sum(p in t for t in tops.values()),
-         **{f"rank_{name}": positions[name][p] for name in variants},
-         "type": "", "notes": ""}
+         **{f"rank_{name}": positions[name][p] for name in variants}}
         for p in set().union(*tops.values())
     ]
     robust.sort(key=lambda r: (-r["n_settings_in_top"], sum(r[f"rank_{n}"] for n in variants)))

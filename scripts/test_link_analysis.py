@@ -2,17 +2,23 @@
 audit_link_split.py on small hand-built inputs."""
 from __future__ import annotations
 
+import itertools
 import sys
 from pathlib import Path
 
 import igraph as ig
 import numpy as np
+from scipy.stats import false_discovery_control
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from graph_metrics import count_communities, graph_statistics, participation_coefficient
 from audit_link_split import classify, loose_title
 from divergence_index import neighbor_divergence, partition_divergence
 from divergence_sensitivity import compare, split_half_reliability, top_weights
+from divergence_statistics import (
+    community_ambiguity, degree_strata, exact_sum_p, matched_permutation, participation,
+    rank_regression, role, within_community_z,
+)
 
 
 def main() -> None:
@@ -57,6 +63,52 @@ def main() -> None:
     noise = [rng.random(6) for _ in range(300)]
     assert abs(split_half_reliability(noise, rng)[0]) < 0.1
     print("sensitivity helpers: OK")
+
+    # exact p-values agree with brute-force enumeration
+    pool = np.array([0, 0, 1, 3, 7])
+    sums = np.array([sum(c) for c in itertools.product(pool, repeat=3)])
+    totals = np.array([0, 4, 10, 21, 22])
+    exact = exact_sum_p(pool, totals, np.full(5, 3))
+    assert np.allclose(exact, [max((sums >= x).mean(), 1e-15) for x in totals]), exact
+    # calibrated when nothing diverges, finds a planted case
+    rng = np.random.default_rng(1)
+    values = rng.integers(0, 1000, (400, 8))
+    k = np.full(400, 8)
+    null_p = exact_sum_p(values.ravel(), values.sum(axis=1), k)
+    assert 0.02 < (null_p <= 0.05).mean() < 0.09, (null_p <= 0.05).mean()
+    assert false_discovery_control(null_p).min() > 0.05
+    values[0] = 990
+    planted = exact_sum_p(values.ravel(), values.sum(axis=1), k)
+    assert false_discovery_control(planted)[0] <= 0.05
+    # two links as extreme are weaker evidence than eight
+    few, many = exact_sum_p(values.ravel(), np.array([1800, 7200]), np.array([2, 8]))
+    assert few > many
+    print("significance test: OK")
+
+    # node 0 has all three links in its community; 4 splits them
+    nb = [[1, 2, 3], [0], [0], [0, 4], [3, 5], [4]]
+    z = within_community_z(nb, [0, 0, 0, 0, 1, 1])
+    assert z[0] == max(z) and z[4] == 0
+    assert participation(nb, [0, 0, 0, 0, 1, 1])[4] == 0.5
+    assert role(0.0, 0.0) == "R1" and role(0.0, 0.7) == "R3" and role(3.0, 0.5) == "R6"
+    steady = community_ambiguity([[0, 0, 1, 1], [5, 5, 2, 2]])
+    assert np.allclose(steady, 0), steady
+    assert (community_ambiguity([[0, 0, 1, 1], [0, 1, 0, 1]]) > 0.4).all()
+    x = rng.random((200, 2))
+    coef, low, high, r2 = rank_regression(x[:, 0] + 0.05 * rng.random(200), x, rng)
+    assert coef[0] > 0.9 and low[0] > 0 and low[1] < 0 < high[1] and r2 > 0.9, (coef, low, high)
+    print("roles, ambiguity and regression: OK")
+
+    # a property that only tracks degree disappears once degree is matched
+    degree = np.repeat(np.arange(1, 21), 50)
+    strata = degree_strata(degree, 20)  # one bin per degree
+    flagged = (degree >= 15) & (rng.random(1000) < 0.3)
+    _, p_degree = matched_permutation(degree.astype(float), flagged, strata, rng, 2_000)
+    assert p_degree > 0.05, p_degree
+    planted = flagged.astype(float) + rng.random(1000)
+    expected, p_real = matched_permutation(planted, flagged, strata, rng, 2_000)
+    assert p_real < 0.01 and planted[flagged].mean() > expected + 0.5
+    print("degree-matched permutation: OK")
 
     resolvable = {"Tempe,_Arizona": 1, "Mesa,_Arizona": 2, "Yuma": 3, "Page": 4, "Sedona": 5}
     wikitext = (
