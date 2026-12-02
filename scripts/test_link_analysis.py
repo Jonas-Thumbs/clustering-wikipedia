@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from graph_metrics import count_communities, graph_statistics, participation_coefficient
 from audit_link_split import classify, loose_title
 from divergence_index import neighbor_divergence, partition_divergence
+from divergence_sensitivity import compare, split_half_reliability, top_weights
 
 
 def main() -> None:
@@ -44,6 +45,18 @@ def main() -> None:
     half = partition_divergence(text, [[5, 5, 5, 9, 9, 9], [0, 1, 2, 0, 1, 2]])
     assert np.allclose(half, 0.5), half
     print("partition divergence: OK")
+
+    # ties at the top-n boundary share the remaining places
+    assert np.allclose(top_weights(np.array([3.0, 1.0, 1.0, 1.0]), 2), [1, 1 / 3, 1 / 3, 1 / 3])
+    same = compare({p: p / 100 for p in range(100)}, {p: p / 100 for p in range(100)})
+    assert same["spearman"] == "1.000" and same["top_shared"] == "50.0"
+    assert same["top_shared_by_chance"] == "25.0"
+    rng = np.random.default_rng(0)
+    steady = [np.full(6, i / 20) for i in range(20)]
+    assert split_half_reliability(steady, rng)[1] > 0.999
+    noise = [rng.random(6) for _ in range(300)]
+    assert abs(split_half_reliability(noise, rng)[0]) < 0.1
+    print("sensitivity helpers: OK")
 
     resolvable = {"Tempe,_Arizona": 1, "Mesa,_Arizona": 2, "Yuma": 3, "Page": 4, "Sedona": 5}
     wikitext = (

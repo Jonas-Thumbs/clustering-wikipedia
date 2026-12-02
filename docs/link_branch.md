@@ -57,6 +57,7 @@ python scripts/detect_link_communities.py --source body # also: both, nav
 python scripts/leiden_stability.py                      # 20 seeds, graph stats, participation
 python scripts/compare_partitions.py                    # text vs link agreement
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
+python scripts/divergence_sensitivity.py                # how the rankings move with settings
 ```
 
 `compare_partitions.py` and `divergence_index.py` need the text pipeline's
@@ -223,7 +224,7 @@ links, 1,185 linked articles, ranking the 460 with degree 5 or more.
 - `ndi_neighbors` saturates: 79 of the 460 score exactly 1.0, so its top 50 is
   an arbitrary subset of those ties. It is not usable for ranking as it stands.
 - `ndi_percentile` has no such ties and a chance level that does not depend on
-  degree, so it is the suggested primary index. List pages are
+  degree, but see the sensitivity results below. List pages are
   over-represented near its top (10 of the top 50, against 48 of 460 overall),
   and the very high-degree `Arizona` article ranks 15th.
 - Open decisions: which index is primary, whether list pages stay in, and the
@@ -233,13 +234,66 @@ links, 1,185 linked articles, ranking the 460 with degree 5 or more.
 
 These results describe the category-traversal Arizona corpus (1.2).
 
+### Sensitivity
+
+`divergence_sensitivity.py` changes one setting at a time from the baseline
+(body links, resolution 1.0, SBERT vectors, degree 5 or more). Each cell is
+how many of the baseline's top 50 stay in the top 50; Spearman correlation of
+all scores in parentheses. Chance is about 5 of 50 unless noted.
+
+| Change | `ndi_neighbors` | `ndi_partition` | `ndi_percentile` |
+| :--- | ---: | ---: | ---: |
+| all links instead of body | 31 (0.74) | 13 (0.54) | 37 (0.72) |
+| nav links only (chance 10) | 16 (0.18) | 15 (0.28) | 6 (0.05) |
+| TF-IDF/SVD vectors instead of SBERT | 19 (0.53) | 22 (0.63) | 8 (0.48) |
+| minimum degree 3 (chance 3) | 11 | 18 | 26 |
+| minimum degree 10 | 4 | 20 | 23 |
+| minimum degree 20 | 0 | 8 | 12 |
+| resolution 0.5 | n/a | 24 (0.66) | n/a |
+| resolution 0.75 to 2.0 | n/a | 31–41 (0.85–0.98) | n/a |
+| first 10 Leiden seeds against last 10 | n/a | 42 (0.99) | n/a |
+
+Top-50 counts allow for ties, so they can be fractional in the output file and
+are rounded here. For minimum degree, scores do not change, only which
+articles compete.
+
+Split-half reliability of `ndi_percentile` (links of each article split at
+random into halves, Spearman-Brown corrected):
+
+| Minimum degree | Articles ranked | Reliability |
+| ---: | ---: | ---: |
+| 3 | 726 | 0.44 |
+| 5 | 460 | 0.53 |
+| 10 | 216 | 0.69 |
+| 20 | 91 | 0.74 |
+
+What this means:
+
+- **No index gives a top 50 that survives every reasonable choice.**
+- `ndi_percentile` holds up when navbox links are added (37 of 50) but barely
+  beats chance when the text vectors change (8 of 50).
+- `ndi_partition` is steady across seeds and resolutions 0.75 to 2.0, and less
+  sensitive to the text vectors, but only 13 of 50 survive adding navbox
+  links.
+- With 5 links an article's percentile score is noisy (reliability 0.53).
+  Raising the cutoff to 10 helps (0.69) but drops more than half the ranked
+  articles.
+- Individual ranks should be presented as candidates to read, not findings.
+
+For the hand typology, `arizona.robust_top.tsv` lists the articles in the
+`ndi_percentile` top 50 under the baseline, all links, or SVD vectors. Six are
+in all three: Dick Wick Hall, Arizona, Wulfenite, Douglas (Arizona), Theodore
+Roosevelt Lake Bridge and Nogales (Arizona). 35 more are in two. Three of the
+six have only 5 links, while `Arizona` is connected to 668 of the 1,185
+linked articles.
+
 ---
 
 ## 8. Not yet done
 
 - Hand check of the nav sample and typology of divergent articles.
 - Text-side seed variation (UMAP, k-means) in the agreement ranges.
-- Sensitivity of the divergence ranking to resolution, link source and degree
-  threshold (`--source both` is generated, not yet analysed).
+- Choosing the primary divergence index and degree cutoff in light of the
+  sensitivity results (section 7).
 - The overview's optional items: taxonomy audit, Level 4 resampling, Wiki-CS
   check.
