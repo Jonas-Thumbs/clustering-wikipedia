@@ -20,7 +20,7 @@ import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 CLEANED_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "cleaned"
 OUT_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "features"
 

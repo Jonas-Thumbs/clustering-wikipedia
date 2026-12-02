@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 PROJECTIONS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "projections"
 CLUSTERS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "clusters"
 FIG_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "figures"

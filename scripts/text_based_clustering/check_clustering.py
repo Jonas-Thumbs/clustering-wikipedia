@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 FEATURES_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "features"
 CLUSTERS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "clusters"
 

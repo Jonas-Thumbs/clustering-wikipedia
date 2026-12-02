@@ -29,7 +29,7 @@ os.environ["MPLCONFIGDIR"] = str(cache_dir)
 
 import matplotlib.pyplot as plt
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 ROOT_DIR = Path(__file__).parent.parent.parent
 FEATURES_DIR = ROOT_DIR / "data" / "derived" / "features"
 PROJECTIONS_DIR = ROOT_DIR / "data" / "derived" / "projections"
@@ -41,6 +41,7 @@ K_VALUES = {
     "computer_science": 15,
     "literature": 15,
     "vital_level_3": 12,
+    "vital_level_4": 15,
 }
 
 # HDBSCAN parameters for high-dimensional feature space

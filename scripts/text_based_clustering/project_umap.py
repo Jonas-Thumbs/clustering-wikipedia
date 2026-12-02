@@ -35,7 +35,7 @@ import numpy as np
 import umap
 from sklearn.preprocessing import normalize
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 ROOT_DIR = Path(__file__).parent.parent.parent
 FEATURES_DIR = ROOT_DIR / "data" / "derived" / "features"
 OUT_DIR = ROOT_DIR / "data" / "derived" / "projections"

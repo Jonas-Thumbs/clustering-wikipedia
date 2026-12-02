@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from text_cleaning import clean_wikitext
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 IN_DIR = Path(__file__).parent.parent / "data" / "derived" / "text"
 OUT_DIR = Path(__file__).parent.parent / "data" / "derived" / "cleaned"
 
