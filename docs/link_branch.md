@@ -56,6 +56,8 @@ python scripts/audit_link_split.py                      # what is in "nav"
 python scripts/detect_link_communities.py --source body # also: both, nav
 python scripts/leiden_stability.py                      # 20 seeds, graph stats, participation
 python scripts/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
+python scripts/link_robustness.py                       # link removal, Infomap (~85 min)
+python scripts/navbox_effect.py                         # what navbox links change (~30 min)
 python scripts/compare_partitions.py                    # text vs link agreement
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
 python scripts/divergence_sensitivity.py                # how the rankings move with settings
@@ -228,6 +230,99 @@ not these consensus partitions.
 Outputs: `data/derived/links/{corpus}.consensus.body.tsv` (community and
 stability per article; `community` and `stability` are the selected
 resolution), `resolution_selection.body.tsv`, `consensus_threshold.body.tsv`.
+
+### 5.2 Robustness: removing links, and a second method
+
+`link_robustness.py`, body links, at each corpus's selected resolution.
+
+**Removing links.** A random share of links is deleted and the consensus
+rebuilt, five times per share. AMI with the original partition, on articles that
+keep a link (mean of five):
+
+| Corpus | 0% (new seeds) | 5% | 10% | 20% | 40% |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| arizona | 0.99 | 0.90 | 0.82 | 0.73 | 0.57 |
+| computer_science | 0.99 | 0.95 | 0.90 | 0.84 | 0.67 |
+| literature | 0.96 | 0.86 | 0.83 | 0.75 | 0.63 |
+| vital_level_3 | 0.95 | 0.86 | 0.87 | 0.78 | 0.71 |
+| vital_level_4 | 0.87 | 0.79 | 0.70 | 0.65 | 0.51 |
+
+Original communities (5+ articles) that stay stable, meaning a mean best
+Jaccard overlap of 0.75 or more (Hennig 2007; 0.5 or less is dissolved):
+
+| Corpus | Communities | Stable at 0% | at 10% | at 20% | Dissolved at 20% |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| arizona | 11 | 11 | 9 | 6 | 0 |
+| computer_science | 10 | 9 | 9 | 10 | 0 |
+| literature | 18 | 17 | 11 | 9 | 4 |
+| vital_level_3 | 4 | 4 | 4 | 4 | 0 |
+| vital_level_4 | 10 | 5 | 4 | 1 | 3 |
+
+- Agreement falls gradually; no corpus collapses at a small loss of links.
+- Computer science and Level 3 hold up well (Level 3's four communities stay
+  stable even at 40%), Arizona reasonably, literature unevenly. **Quote
+  results community by community** (`community_survival.body.tsv`).
+- In Level 4 half the communities are not stable even with no links removed.
+- The three category corpora have a median body degree of 2, so removing links
+  quickly leaves articles hanging by one.
+
+**Infomap** (random-walk flow instead of modularity), combined into a consensus
+the same way:
+
+| Corpus | Communities 5+: Leiden / Infomap | Infomap rebuild AMI | AMI with Leiden: selected / best resolution | Nesting: observed / shuffled |
+| :--- | :--- | ---: | :--- | :--- |
+| arizona | 11 / 58 | 0.96 | 0.63 / 0.70 (2.0) | 0.91 / 0.25 |
+| computer_science | 10 / 69 | 0.98 | 0.55 / 0.73 (2.0) | 0.94 / 0.36 |
+| literature | 18 / 52 | 0.97 | 0.72 / 0.77 (2.0) | 0.95 / 0.24 |
+| vital_level_3 | 4 / 3 | 0.99 | 0.31 / 0.41 (0.75) | 0.47 / 0.30 |
+| vital_level_4 | 10 / 26 | 0.84 | 0.50 / 0.55 (2.0) | 0.59 / 0.19 |
+
+*Nesting* is the share of articles whose Leiden community is the most common
+one in their Infomap community.
+
+- In the category corpora Infomap finds a **finer version of the same
+  structure**: over 90% nesting.
+- It **does not confirm the Vital partitions** as well. In Level 3 it puts 81%
+  of articles in one community; in Level 4, 45%.
+- Where the best match is at 2.0, the edge of the grid, a finer Leiden
+  resolution might match better.
+
+Outputs: `removal.body.tsv`, `community_survival.body.tsv` (with each
+community's best-linked articles as a label), `method_comparison.body.tsv`,
+`{corpus}.infomap.body.tsv`.
+
+### 5.3 What navbox links change
+
+`navbox_effect.py`, at the body graph's selected resolution. Navbox links are
+all links minus body links. The control rewires them at random, each article
+keeping its number of them, and is averaged over five rewirings.
+
+| Corpus | Body / navbox links | Navbox links inside a body community: real / rewired | AMI of body partition with body + navbox / body + control | Same role: navbox / control | Body hubs retained: navbox / control |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| arizona | 4,565 / 6,776 | 26% / 17% | 0.40 / 0.51 | 71% / 66% | 17 / 25 of 37 |
+| computer_science | 3,444 / 1,657 | 65% / 21% | 0.63 / 0.63 | 78% / 70% | 24 / 21 of 26 |
+| literature | 3,411 / 8,359 | 33% / 14% | 0.51 / 0.58 | 65% / 47% | 14 / 25 of 32 |
+| vital_level_3 | 28,679 / 9,713 | 55% / 27% | 0.61 / 0.80 | 79% / 72% | 11 / 19 of 22 |
+| vital_level_4 | 12,425 / 5,653 | 52% / 11% | 0.51 / 0.65 | 64% / 48% | 21 / 32 of 42 |
+
+- Navbox links are **not random**: they fall inside body communities far more
+  often than rewired ones (p ≤ 0.001 everywhere), though less often than body
+  links themselves (52–84%, measured on the links the communities were fitted
+  to).
+- Yet adding them **moves the partition more than random links would** in four
+  corpora (outside the range of all five controls). They impose a grouping of
+  their own. Computer science, with the fewest, is the exception.
+- Between 21% and 36% of articles change network role, fewer than under random
+  links, but **hubs** are lost more often than under random links in the same
+  four corpora.
+- With navbox links the modularity margin over random rises in every corpus
+  (Arizona 0.17 to 0.28, literature 0.18 to 0.34), so on all links the
+  communities look stronger.
+- Conclusion: all-link and body-link graphs give materially different
+  communities and hubs. This supports keeping body links as the primary graph
+  and reporting the source with every result.
+
+Outputs: `navbox_effect.tsv`, `{corpus}.roles.body_vs_both.tsv`.
 
 ---
 
@@ -431,8 +526,6 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ## 8. Not yet done
 
-- Link communities: robustness to removing links, comparison with a second
-  method (Infomap), and the effect of navbox links on communities and roles.
 - Moving the agreement and divergence analyses onto the consensus partitions.
 - Text vectors that use the full article with SBERT (chunked), to settle the
   lead-versus-full-text dependence in 7.2.

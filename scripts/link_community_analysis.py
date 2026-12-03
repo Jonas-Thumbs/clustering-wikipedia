@@ -120,9 +120,11 @@ def canonical(membership: list[int]) -> tuple[int, ...]:
 
 
 def consensus(
-    matrix: np.ndarray, resolution: float, seed: int, n_runs: int, threshold: float = THRESHOLD
+    matrix: np.ndarray, resolution: float, seed: int, n_runs: int, threshold: float = THRESHOLD,
+    cluster=leiden,
 ) -> tuple[list[int], int, bool]:
-    """(membership, rounds, converged) from a co-assignment matrix."""
+    """(membership, rounds, converged) from a co-assignment matrix. cluster
+    is called like leiden(graph, resolution, seed, weights)."""
     n = len(matrix)
     for round_ in range(1, MAX_ROUNDS + 1):
         kept = np.where(matrix >= threshold, matrix, 0.0)
@@ -136,7 +138,7 @@ def consensus(
         rows, cols = np.nonzero(np.triu(kept, 1))
         g = ig.Graph(n=n, edges=np.column_stack([rows, cols]).tolist())
         weights = kept[rows, cols].tolist()
-        runs = [leiden(g, resolution, seed + round_ * n_runs + i, weights) for i in range(n_runs)]
+        runs = [cluster(g, resolution, seed + round_ * n_runs + i, weights) for i in range(n_runs)]
         if len({canonical(m) for m in runs}) == 1:
             return list(canonical(runs[0])), round_, True
         matrix = co_assignment(runs)

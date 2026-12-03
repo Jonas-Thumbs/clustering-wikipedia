@@ -1,4 +1,5 @@
-"""Checks for link_community_analysis.py on graphs whose answer is known."""
+"""Checks for link_community_analysis.py, link_robustness.py and
+navbox_effect.py on graphs whose answer is known."""
 from __future__ import annotations
 
 import random
@@ -14,6 +15,8 @@ from link_community_analysis import (
     canonical, co_assignment, consensus, leiden, node_stability, null_test, rewired,
     select_resolution,
 )
+from link_robustness import best_jaccard, consensus_partition, infomap, nesting, remove_links
+from navbox_effect import added_links, cartography, compare_roles, placement, union
 
 
 def main() -> None:
@@ -61,6 +64,33 @@ def main() -> None:
     assert select_resolution(rows, 0.9) == 1.5 and select_resolution(rows, 0.95) == 1.0
     assert select_resolution(rows, 0.3) == 0.5 and select_resolution(rows[:1], 0.9) is None
     print("resolution rule: OK")
+
+    h, kept = remove_links(planted, 0.2, np.random.default_rng(0))
+    assert h.ecount() == planted.ecount() - round(0.2 * planted.ecount()) and min(h.degree()) > 0
+    after, _ = consensus_partition(h, 1.0, 7, 10)
+    assert min(best_jaccard([block[i] for i in kept], after).values()) > 0.9
+    overlap = best_jaccard([0, 0, 0, 0, 1, 1], [0, 0, 1, 1, 2, 2])
+    assert overlap[0] == 0.5 and overlap[1] == 1.0
+    print("link removal: OK")
+
+    found, converged = consensus_partition(planted, 1.0, 11, 10, cluster=infomap)
+    assert converged and canonical(found) == canonical(block), found
+    assert nesting([0, 0, 1, 1], [5, 5, 6, 6]) == 1.0 and nesting([0, 0, 0, 0], [1, 1, 2, 2]) == 0.5
+    print("infomap consensus and nesting: OK")
+
+    body = ig.Graph(n=4, edges=[(0, 1), (2, 3)])
+    both = ig.Graph(n=4, edges=[(1, 0), (2, 3), (1, 2)])
+    assert added_links(body, both).get_edgelist() == [(1, 2)]
+    assert union(body, ig.Graph(n=4, edges=[(0, 1), (1, 3)])).ecount() == 3
+    # extra links drawn inside the blocks must be recognised as such
+    inside = ig.Graph(n=120, edges=[(i, i + 1) for i in range(119) if block[i] == block[i + 1]])
+    share, chance, p = placement(inside, block, 1, 99)
+    assert share == 1.0 and chance < 0.5 and p <= 0.01, (share, chance, p)
+    linked = list(range(120))
+    same = cartography(planted, block, linked)
+    unchanged = compare_roles(same, same)
+    assert unchanged["same_role"] == 1.0 and unchanged["hubs_body"] == unchanged["hubs_retained"]
+    print("navbox helpers: OK")
 
     print("ALL OK")
 
