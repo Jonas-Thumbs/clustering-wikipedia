@@ -58,11 +58,12 @@ python scripts/leiden_stability.py                      # 20 seeds, graph stats,
 python scripts/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
 python scripts/link_robustness.py                       # link removal, Infomap (~85 min)
 python scripts/navbox_effect.py                         # what navbox links change (~30 min)
+python scripts/consensus_builds.py                      # five consensus builds per corpus and source (~35 min)
 python scripts/compare_partitions.py                    # text vs link agreement, single Leiden runs
-python scripts/consensus_agreement.py                   # the same on consensus partitions (~40 min)
+python scripts/consensus_agreement.py                   # the same on consensus partitions (~5 min)
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
 python scripts/divergence_sensitivity.py                # how the rankings move with settings
-python scripts/divergence_statistics.py                 # significance and factors, all corpora (~7 min)
+python scripts/divergence_statistics.py                 # significance and factors, all corpora (~15 min)
 ```
 
 `compare_partitions.py`, `consensus_agreement.py` and `divergence_index.py` need
@@ -225,8 +226,9 @@ Limits: the random graphs control for degree only, so beating them does not
 show what the communities are about. Margins at different resolutions come from
 different objective functions, so the resolution rule is a selection heuristic.
 
-Section 6 uses these consensus partitions. Section 7 still uses the 20-seed
-partitions, mostly at resolution 1.0.
+Sections 6 and 7 use these consensus partitions. For comparisons they use five
+independent builds per corpus and link source at the selected resolution
+(`consensus_builds.py`, `{corpus}.consensus_builds.{source}.tsv`).
 
 Outputs: `data/derived/links/{corpus}.consensus.body.tsv` (community and
 stability per article; `community` and `stability` are the selected
@@ -415,18 +417,19 @@ and `agreement_summary.tsv`).
 ## 7. Arizona divergence index (first version)
 
 `divergence_index.py` computes three definitions (see its docstring). Body
-links, 1,185 linked articles, ranking the 460 with degree 5 or more.
+links, consensus builds at resolution 1.0, 1,185 linked articles, ranking the
+460 with degree 5 or more.
 
 | Index | Spearman with degree | with betweenness | with participation | rank R² on all three |
 | :--- | ---: | ---: | ---: | ---: |
-| `ndi_neighbors` | −0.25 | −0.18 | 0.11 | 0.09 |
-| `ndi_partition` | 0.04 | 0.09 | 0.34 | 0.12 |
-| `ndi_percentile` | 0.22 | 0.38 | 0.34 | 0.22 |
+| `ndi_neighbors` | −0.25 | −0.18 | 0.12 | 0.09 |
+| `ndi_partition` | 0.04 | 0.09 | 0.27 | 0.07 |
+| `ndi_percentile` | 0.22 | 0.38 | 0.32 | 0.21 |
 
 - None of the three is mostly a re-ranking of degree, betweenness and
   participation. That is necessary, but does not show they measure something
   meaningful; section 7.2 tests that statistically.
-- **They disagree with each other** (Spearman 0.23–0.35), and only two
+- **They disagree with each other** (Spearman 0.21–0.35), and only two
   articles are in all three top 50s. The choice of definition largely decides
   which articles look divergent.
 - `ndi_neighbors` saturates: 79 of the 460 score exactly 1.0, so its top 50 is
@@ -438,9 +441,9 @@ links, 1,185 linked articles, ranking the 460 with degree 5 or more.
 - **Primary index for per-article claims: `ndi_percentile`** (section 7.2).
   `ndi_partition` cannot separate individual articles: for one partition it is
   a function of the (text cluster, link community) cell alone, and averaged
-  over seeds the cells still account for 84–97% of its variance among ranked
-  articles across the five corpora. Use it, if at all, as a group-level
-  measure.
+  over the consensus builds the cells still account for 97% or more of its
+  variance among ranked articles in all five corpora. Use it, if at all, as a
+  group-level measure.
 - No hand classification is used. The typology in 7.2 is algorithmic.
 
 These results describe the category-traversal Arizona corpus (1.2).
@@ -448,21 +451,23 @@ These results describe the category-traversal Arizona corpus (1.2).
 ### 7.1 Sensitivity
 
 `divergence_sensitivity.py` changes one setting at a time from the baseline
-(body links, resolution 1.0, SBERT vectors, degree 5 or more). Each cell is
+(body links, consensus builds at resolution 1.0, SBERT vectors, degree 5 or
+more). Each cell is
 how many of the baseline's top 50 stay in the top 50; Spearman correlation of
 all scores in parentheses. Chance is about 5 of 50 unless noted.
 
 | Change | `ndi_neighbors` | `ndi_partition` | `ndi_percentile` |
 | :--- | ---: | ---: | ---: |
-| all links instead of body | 31 (0.74) | 13 (0.54) | 37 (0.72) |
-| nav links only (chance 10) | 16 (0.18) | 15 (0.28) | 6 (0.05) |
-| TF-IDF/SVD vectors instead of SBERT | 19 (0.53) | 22 (0.63) | 8 (0.48) |
-| minimum degree 3 (chance 3) | 11 | 18 | 26 |
-| minimum degree 10 | 4 | 20 | 23 |
-| minimum degree 20 | 0 | 8 | 12 |
-| resolution 0.5 | n/a | 24 (0.66) | n/a |
-| resolution 0.75 to 2.0 | n/a | 31–41 (0.85–0.98) | n/a |
-| first 10 Leiden seeds against last 10 | n/a | 42 (0.99) | n/a |
+| all links instead of body | 31 (0.74) | 16 (0.52) | 37 (0.72) |
+| nav links only (chance 10) | 16 (0.18) | 16 (0.28) | 6 (0.05) |
+| TF-IDF/SVD vectors instead of SBERT | 19 (0.53) | 26 (0.57) | 8 (0.48) |
+| minimum degree 3 (chance 3) | 11 | 17 | 26 |
+| minimum degree 10 | 4 | 17 | 23 |
+| minimum degree 20 | 0 | 7 | 12 |
+| resolution 0.5 | n/a | 24 (0.61) | n/a |
+| resolution 0.75 to 1.5 | n/a | 30–40 (0.85–0.92) | n/a |
+| resolution 2.0 | n/a | 22 (0.65) | n/a |
+| one consensus build against another | n/a | 44–48 (0.97–0.99) | n/a |
 
 Top-50 counts allow for ties, so they can be fractional in the output file and
 are rounded here. For minimum degree, scores do not change, only which
@@ -483,9 +488,9 @@ What this means:
 - **No index gives a top 50 that survives every reasonable choice.**
 - `ndi_percentile` holds up when navbox links are added (37 of 50) but barely
   beats chance when the text vectors change (8 of 50).
-- `ndi_partition` is steady across seeds and resolutions 0.75 to 2.0, and less
-  sensitive to the text vectors, but only 13 of 50 survive adding navbox
-  links.
+- `ndi_partition` is steady across consensus builds and fairly steady at
+  resolutions 0.75 to 1.5, and less sensitive to the text vectors, but only 16
+  of 50 survive adding navbox links.
 - With 5 links an article's percentile score is noisy (reliability 0.53).
   Raising the cutoff to 10 helps (0.69) but drops more than half the ranked
   articles.
@@ -526,22 +531,24 @@ Benjamini-Hochberg false discovery rate 0.05, no degree cutoff.
 
 **Factors.** Multiple regression of rank(`ndi_percentile`) on nine
 standardized rank factors, each corpus and representation (15 fits; list pages
-exist in 3 corpora). "Positive" and "negative" count fits whose bootstrap 95%
-interval excludes zero.
+exist in 3 corpora). Participation, within-community degree and instability
+come from the consensus builds at each corpus's selected resolution.
+"Positive" and "negative" count fits whose bootstrap 95% interval excludes
+zero. The significance test above uses no communities.
 
 | Factor | Stands for | Positive | Negative | Coefficient range |
 | :--- | :--- | ---: | ---: | :--- |
-| participation | bridge | 15 | 0 | 0.20 to 0.65 |
-| log betweenness | bridge / hub | 14 | 0 | 0.08 to 0.60 |
-| log text length | size | 11 | 3 | −0.19 to 0.19 |
-| within-community degree z | hub | 6 | 7 | −0.54 to 0.50 |
-| log degree | hub | 4 | 8 | −0.63 to 0.26 |
-| list page (9 fits) | hub / navigation | 3 | 2 | −0.06 to 0.15 |
-| Leiden ambiguity | ambiguity | 3 | 7 | −0.17 to 0.15 |
-| text silhouette | ambiguity (negative) | 2 | 4 | −0.12 to 0.05 |
-| navbox-only share | template | 0 | 4 | −0.20 to 0.03 |
+| participation | bridge | 15 | 0 | 0.18 to 0.61 |
+| log betweenness | bridge / hub | 14 | 0 | 0.08 to 0.69 |
+| log text length | size | 10 | 3 | −0.23 to 0.19 |
+| within-community degree z | hub | 6 | 6 | −0.61 to 0.50 |
+| log degree | hub | 3 | 9 | −0.54 to 0.29 |
+| list page (9 fits) | hub / navigation | 3 | 3 | −0.07 to 0.15 |
+| community instability | ambiguity | 3 | 8 | −0.17 to 0.21 |
+| text silhouette | ambiguity (negative) | 1 | 4 | −0.12 to 0.06 |
+| navbox-only share | template | 0 | 3 | −0.19 to 0.03 |
 
-R² is 0.16–0.19 for Arizona and 0.23–0.53 elsewhere: most variation in
+R² is 0.16–0.18 for Arizona and 0.20–0.53 elsewhere: most variation in
 divergence is not explained by these factors. Betweenness, degree,
 participation and z are correlated, so read single coefficients with care.
 
@@ -550,10 +557,8 @@ to find significant, so the test shuffles the significant label only within 50
 degree bins (FDR across factors). With SBERT:
 
 - Participation is higher among significant articles in computer science, Level
-  3 and Level 4 (q < 0.001), not clearly in Arizona (q = 0.11) or literature
-  (q = 0.18).
-- Guimera-Amaral *connector* (non-hub) roles are over-represented beyond what
-  degree explains in the same three corpora. No hub role is.
+  3 and Level 4 (q ≤ 0.0014), not clearly in Arizona (q = 0.11) or literature
+  (q = 0.17).
 - Navbox-only share is not significantly higher among significant articles in
   any corpus.
 - Arizona's significant articles are more often list pages (56% against 17%
@@ -561,25 +566,58 @@ degree bins (FDR across factors). With SBERT:
 - Degree matching is imperfect: log degree itself still differs in Arizona and
   Level 4, so treat the smaller matched differences there with caution.
 
+**Roles: an earlier result that does not hold.** With single Leiden runs at
+resolution 1.0, Guimera-Amaral *connector* roles were over-represented among
+significant articles in computer science, Level 3 and Level 4. With the
+consensus partitions they are not over-represented in any corpus (closest:
+Level 3, q = 0.11). In Level 4 it is now *kinless* articles (participation
+above 0.8) that are over-represented: 18 of the 44 significant, against 15%
+expected at their degrees (q < 0.001), while peripheral articles and connector
+hubs are under-represented. Roles are fixed cut-offs on participation, so which
+role carries the effect moves with the partition. **Report participation, not
+roles.**
+
+**Across resolutions** (SBERT, the stored consensus partition at each).
+Participation coefficient in the regression; \* where significant articles also
+have higher participation than degree-matched others (q < 0.05, corrected over
+the table); † where the coefficient's interval includes zero.
+
+| Corpus | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 2.0 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| arizona | 0.15\* | 0.26 | 0.27 | 0.30 | 0.38 | 0.36 |
+| computer_science | 0.26\* | 0.30\* | 0.33\* | 0.35\* | 0.39\* | 0.44\* |
+| literature | 0.05† | 0.18 | 0.22 | 0.23 | 0.25 | 0.32 |
+| vital_level_3 | −0.06† | −0.28 | 0.20\* | 0.42\* | 0.46\* | 0.62\* |
+| vital_level_4 | 0.23 | 0.31\* | 0.52\* | 0.62\* | 0.57\* | 0.52\* |
+
+- From resolution 1.0 up the coefficient is positive in every corpus.
+- Below that, the Vital graphs have only 2 to 5 communities, where
+  participation means little; in Level 3 the sign reverses at 0.75.
+- Within-community degree and instability have no consistent sign across
+  corpora and resolutions (`factor_resolution.tsv`).
+
 **What the evidence supports.** Bridging position (links spread over several
-communities) is the one property consistently tied to text-link divergence.
-Some association is expected, since an article linking into several communities
-tends to link to more varied text. There is no sign that navbox-heavy
-neighbourhoods drive divergence of body links, and no consistent sign for hubs
-or ambiguous articles. These are associations, not causes.
+communities) is the community-based property most consistently tied to
+text-link divergence: positive in all 15 regressions at the selected
+resolutions and in every corpus from resolution 1.0 up, and clearly higher
+among significant articles in computer science, Level 3 and Level 4, though not
+in Arizona or literature. Betweenness, a related measure, is positive in 14 of
+15 regressions. Some association is expected, since an article linking into
+several communities tends to link to more varied text. There is no sign that
+navbox-heavy neighbourhoods drive divergence of body links, and no consistent
+sign for hubs or ambiguous articles. These are associations, not causes.
 
 Limits of the significance test: links are not independent, and the pool of
 typical links is weighted towards high-degree articles.
 
 Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 `significance_summary.tsv`, `factor_regression.tsv`, `factor_groups.tsv`,
-`role_enrichment.tsv`.
+`role_enrichment.tsv`, `factor_resolution.tsv`.
 
 ---
 
 ## 8. Not yet done
 
-- Moving the divergence analysis onto the consensus partitions.
 - Text vectors that use the full article with SBERT (chunked), to settle the
   lead-versus-full-text dependence in 7.2.
 - Text-side seed variation (UMAP, k-means) in the agreement ranges.

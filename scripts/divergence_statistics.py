@@ -1,7 +1,9 @@
 """Statistical analysis of text-link divergence: which articles diverge more
 than chance allows, and which measured properties go with it. The project's
 typology of divergence is built from these tests, not from hand
-classification. Runs on all five corpora, body links.
+classification. Runs on all five corpora, body links, with the consensus link
+partitions: the builds from consensus_builds.py at each corpus's selected
+resolution.
 
 1. Significance per article. The statistic is ndi_percentile: the mean, over
    an article's links, of the share of other articles that are textually
@@ -23,9 +25,12 @@ classification. Runs on all five corpora, body links.
      bridge      participation, within-community degree z (Guimera & Amaral)
      hub         degree, betweenness, list page
      template    nav_share: share of the article's links that are navbox-only
-     ambiguity   leiden_ambiguity (community changes across seeds),
+     ambiguity   community_instability (1 - the article's consensus stability:
+                 how often single Leiden runs separate it from its community),
                  text_silhouette (SBERT, k-means cluster; low = ambiguous)
      size        text length
+   participation, z and instability depend on the partition (z and
+   participation are averaged over the builds).
    They are related to divergence by (a) a multiple regression on ranks with
    bootstrap confidence intervals and (b) comparisons of the significantly
    divergent articles with the rest. Articles with more links are easier to
@@ -35,10 +40,12 @@ classification. Runs on all five corpora, body links.
    p-value is kept for reference.
 
 3. Roles. Each article gets the Guimera & Amaral (2005) cartographic role
-   (from within-community z and participation) that it holds in most Leiden
-   seeds; Fisher exact tests, and the same degree-matched permutation test,
+   (from within-community z and participation) that it holds in most builds; Fisher exact tests, and the same degree-matched permutation test,
    ask which roles are over-represented among the significantly divergent
    articles.
+
+4. Resolution. The partition-dependent results (SBERT) are repeated with the
+   stored consensus partition at each resolution.
 
 Writes to data/derived/divergence/:
   {corpus}.article_stats.tsv     per linked article: statistic, p, q, factors
@@ -46,6 +53,9 @@ Writes to data/derived/divergence/:
   factor_regression.tsv          standardized rank coefficients with 95% CI
   factor_groups.tsv              divergent against the rest, per factor
   role_enrichment.tsv            per role: odds ratio and q-value
+  factor_resolution.tsv          per corpus x resolution: participation, z and
+                                 instability coefficients, and the matched
+                                 tests for participation and the connector role
 """
 from __future__ import annotations
 
@@ -66,11 +76,12 @@ from corpora import CORPUS_FILES
 from link_graph import build_symmetrized_graph, read_edges_tsv
 from roles import ROLES, participation, role, within_community_z
 from divergence_index import DERIVED, EDGE_FILE_SUFFIX, OUT_DIR, read_tsv, write_tsv
-from divergence_sensitivity import Corpus, neighbor_percentiles
+from divergence_sensitivity import COMPARED_RESOLUTIONS, Corpus, neighbor_percentiles
+from consensus_builds import selected_resolutions
 
 ALPHA = 0.05
-RESOLUTION = "1.0"
 N_BOOTSTRAP = 2_000
+MIN_DEGREE = 5  # as in divergence_sensitivity.py, for ndi_partition only
 N_PERMUTATIONS = 20_000
 N_STRATA = 50  # degree bins for the matched permutation tests
 SEED = 5725
@@ -78,8 +89,9 @@ LIST_PREFIXES = ("List of", "Lists of", "Index of", "Timeline of", "Outline of")
 
 FACTORS = [
     "log_degree", "log_betweenness", "participation", "within_z", "list_page",
-    "nav_share", "leiden_ambiguity", "text_silhouette", "log_length",
+    "nav_share", "community_instability", "text_silhouette", "log_length",
 ]
+PARTITION_FACTORS = ["participation", "within_z", "community_instability"]
 
 
 def exact_sum_p(pool: np.ndarray, totals: np.ndarray, k: np.ndarray) -> np.ndarray:
@@ -116,20 +128,25 @@ def percentile_p(per_link: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
     return totals / (k * scale), exact_sum_p(np.concatenate(ranks), totals, k)
 
 
-def community_ambiguity(partitions: list[list[int]]) -> np.ndarray:
-    """0 if an article has exactly the same co-members in every partition,
-    rising towards 1 as its company changes between seeds. With C the share
-    of partitions putting two articles together: 1 - sum(C^2) / sum(C)."""
-    n = len(partitions[0])
-    together = np.zeros((n, n))
-    for membership in partitions:
-        m = np.asarray(membership)
-        together += m[:, None] == m[None, :]
-    together /= len(partitions)
-    np.fill_diagonal(together, 0.0)
-    total = together.sum(axis=1)
-    squares = (together ** 2).sum(axis=1)
-    return np.where(total > 0, 1.0 - squares / np.where(total > 0, total, 1.0), 0.0)
+def partition_factors(neighbors: list[list[int]], partitions: list[list[int]]):
+    """(participation and z per article, averaged over the partitions; the
+    role each article holds in most of them)."""
+    zs = np.array([within_community_z(neighbors, m) for m in partitions])
+    ps = np.array([participation(neighbors, m) for m in partitions])
+    roles = [
+        Counter(role(zs[s, i], ps[s, i]) for s in range(len(partitions))).most_common(1)[0][0]
+        for i in range(len(neighbors))
+    ]
+    return ps.mean(axis=0), zs.mean(axis=0), roles
+
+
+def explained_share(values: np.ndarray, cells: list[tuple]) -> float:
+    """Share of the variance of values that lies between the cells."""
+    groups: dict[tuple, list[int]] = {}
+    for i, cell in enumerate(cells):
+        groups.setdefault(cell, []).append(i)
+    within = sum(((values[g] - values[g].mean()) ** 2).sum() for g in groups.values())
+    return float(1.0 - within / ((values - values.mean()) ** 2).sum())
 
 
 def degree_strata(k: np.ndarray, n_strata: int = N_STRATA) -> np.ndarray:
@@ -199,6 +216,43 @@ def adjust(rows: list[dict]) -> None:
             row[p], row[q] = f"{row[p]:.3g}", f"{adjusted:.3g}"
 
 
+def read_instability(corpus: str, ids: list[int], resolution: float) -> np.ndarray:
+    rows = read_tsv(DERIVED / "links" / f"{corpus}.consensus.body.tsv")
+    return 1.0 - np.array([float(rows[i][f"stability_res{resolution}"]) for i in ids])
+
+
+def resolution_rows(
+    corpus: Corpus, ids: list[int], neighbors: list[list[int]], factors: dict[str, np.ndarray],
+    observed: np.ndarray, significant: np.ndarray, strata: np.ndarray, chosen: float,
+) -> list[dict]:
+    """The partition-dependent results again, one stored consensus partition
+    per resolution."""
+    # its own generator, so the main results do not depend on this sweep
+    rng = np.random.default_rng([SEED, list(CORPUS_FILES).index(corpus.name)])
+    out = []
+    for resolution in COMPARED_RESOLUTIONS:
+        partition = corpus.body_partition(resolution)
+        part, z, roles = partition_factors(neighbors, [partition])
+        here = {**factors, "participation": part, "within_z": z,
+                "community_instability": read_instability(corpus.name, ids, resolution)}
+        coef, low, high, _ = rank_regression(observed, np.column_stack([here[f] for f in FACTORS]), rng)
+        row = {
+            "corpus": corpus.name, "resolution": resolution, "selected": int(resolution == chosen),
+            "communities_ge5": int((np.bincount(partition) >= 5).sum()),
+        }
+        for f in PARTITION_FACTORS:
+            j = FACTORS.index(f)
+            row.update({f"{f}_coefficient": f"{coef[j]:.3f}", f"{f}_ci_low": f"{low[j]:.3f}",
+                        f"{f}_ci_high": f"{high[j]:.3f}"})
+        connector = np.array([r == "R3" for r in roles], dtype=float)
+        for label, values in (("participation", part), ("connector", connector)):
+            expected, p = matched_permutation(values, significant, strata, rng)
+            row.update({f"{label}_divergent": f"{values[significant].mean():.4f}",
+                        f"{label}_matched": f"{expected:.4f}", f"{label}_p": p})
+        out.append(row)
+    return out
+
+
 def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
     corpus = Corpus(name)
     base = corpus.setting()
@@ -223,14 +277,8 @@ def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
     significant_svd = tests["svd"][2] <= ALPHA
     significant_lead = tests["svd_lead"][2] <= ALPHA
 
-    columns = [c for c in next(iter(base["seeds"].values())) if c.startswith(f"res{RESOLUTION}_seed")]
-    partitions = [[int(base["seeds"][i][c]) for i in ids] for c in columns]
-    zs = np.array([within_community_z(neighbors, m) for m in partitions])
-    ps = np.array([participation(neighbors, m) for m in partitions])
-    roles = [
-        Counter(role(zs[s, i], ps[s, i]) for s in range(len(partitions))).most_common(1)[0][0]
-        for i in range(len(ids))
-    ]
+    chosen = selected_resolutions()[name]
+    mean_participation, mean_z, roles = partition_factors(neighbors, base["partitions"])
 
     both = build_symmetrized_graph(
         corpus.page_ids, read_edges_tsv(DERIVED / "links" / f"{name}.edges{EDGE_FILE_SUFFIX['both']}.tsv")
@@ -243,12 +291,12 @@ def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
     factors = {
         "log_degree": np.log(k),
         "log_betweenness": np.log1p([float(metrics[i]["betweenness"]) for i in ids]),
-        "participation": ps.mean(axis=0),
-        "within_z": zs.mean(axis=0),
+        "participation": mean_participation,
+        "within_z": mean_z,
         "list_page": np.array([t.startswith(LIST_PREFIXES) for t in titles], dtype=float),
         # body links are a subset of all rendered links, so this is in [0, 1]
         "nav_share": np.array([1.0 - len(x) / both_degree[i] for i, x in zip(ids, neighbors)]),
-        "leiden_ambiguity": community_ambiguity(partitions),
+        "community_instability": read_instability(name, ids, chosen),
         "text_silhouette": silhouette_samples(vectors, base["text"], metric="cosine"),
         "log_length": np.log1p([records[i]["full_chars"] for i in ids]),
     }
@@ -268,8 +316,15 @@ def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
 
     n_sig, n_svd = int(significant.sum()), int(significant_svd.sum())
     n_both = int((significant & significant_svd).sum())
+    # how far ndi_partition is fixed by the (text cluster, link community) cell
+    cells = list(zip(base["text"], base["partitions"][0]))
+    ranked = np.flatnonzero(k >= MIN_DEGREE)
+    cell_share = explained_share(
+        np.array([base["ndi_partition"][ids[i]] for i in ranked]), [cells[i] for i in ranked]
+    )
     out: dict[str, list[dict]] = {"summary": [{
-        "corpus": name, "n_tested": len(ids), "significant_sbert": n_sig,
+        "corpus": name, "resolution": chosen, "n_tested": len(ids),
+        "ndi_partition_cell_share": f"{cell_share:.3f}", "significant_sbert": n_sig,
         "significant_svd": n_svd, "significant_svd_lead": int(significant_lead.sum()),
         "significant_both": n_both,
         "both_expected_if_unrelated": f"{n_sig * n_svd / len(ids):.1f}",
@@ -278,10 +333,14 @@ def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
         **{f"list_pages_significant_{label}": int((factors["list_page"].astype(bool) & flags).sum())
            for label, flags in (("sbert", significant), ("svd", significant_svd),
                                 ("svd_lead", significant_lead))},
-    }], "regression": [], "groups": [], "roles": []}
+    }], "regression": [], "groups": [], "roles": [], "resolution": []}
 
     X = np.column_stack([factors[f] for f in FACTORS])
     strata = degree_strata(k)
+    if 0 < n_sig < len(ids):
+        out["resolution"] = resolution_rows(
+            corpus, ids, neighbors, factors, observed, significant, strata, chosen
+        )
     for label in similarities:
         coef, low, high, r2 = rank_regression(tests[label][0], X, rng)
         out["regression"] += [
@@ -334,13 +393,21 @@ def analyse(name: str, rng: np.random.Generator) -> dict[str, list[dict]]:
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
-    collected: dict[str, list[dict]] = {"summary": [], "regression": [], "groups": [], "roles": []}
+    collected: dict[str, list[dict]] = {
+        "summary": [], "regression": [], "groups": [], "roles": [], "resolution": []
+    }
     for name in CORPUS_FILES:
         for key, rows in analyse(name, rng).items():
             collected[key].extend(rows)
+    # corrected over all corpora and resolutions together
+    for label in ("participation", "connector"):
+        raw = [r[f"{label}_p"] for r in collected["resolution"]]
+        for row, q in zip(collected["resolution"], false_discovery_control(raw)):
+            row[f"{label}_p"], row[f"{label}_q"] = f"{row[f'{label}_p']:.3g}", f"{q:.3g}"
     for key, filename in [
         ("summary", "significance_summary.tsv"), ("regression", "factor_regression.tsv"),
         ("groups", "factor_groups.tsv"), ("roles", "role_enrichment.tsv"),
+        ("resolution", "factor_resolution.tsv"),
     ]:
         if collected[key]:
             write_tsv(OUT_DIR / filename, collected[key])

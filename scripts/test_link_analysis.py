@@ -16,8 +16,8 @@ from audit_link_split import classify, loose_title
 from divergence_index import neighbor_divergence, partition_divergence
 from divergence_sensitivity import compare, split_half_reliability, top_weights
 from divergence_statistics import (
-    community_ambiguity, degree_strata, exact_sum_p, matched_permutation, participation,
-    rank_regression, role, within_community_z,
+    degree_strata, exact_sum_p, explained_share, matched_permutation, participation,
+    partition_factors, rank_regression, role, within_community_z,
 )
 
 
@@ -91,13 +91,15 @@ def main() -> None:
     assert z[0] == max(z) and z[4] == 0
     assert participation(nb, [0, 0, 0, 0, 1, 1])[4] == 0.5
     assert role(0.0, 0.0) == "R1" and role(0.0, 0.7) == "R3" and role(3.0, 0.5) == "R6"
-    steady = community_ambiguity([[0, 0, 1, 1], [5, 5, 2, 2]])
-    assert np.allclose(steady, 0), steady
-    assert (community_ambiguity([[0, 0, 1, 1], [0, 1, 0, 1]]) > 0.4).all()
+    # averaged over two partitions; node 4 splits its links in only one
+    part, _, held = partition_factors(nb, [[0, 0, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1]])
+    assert part[4] == 0.25 and held[1] == "R1", (part, held)
+    assert explained_share(np.array([1.0, 1.0, 3.0, 3.0]), ["a", "a", "b", "b"]) == 1.0
+    assert abs(explained_share(np.array([1.0, 3.0, 1.0, 3.0]), ["a", "a", "b", "b"])) < 1e-12
     x = rng.random((200, 2))
     coef, low, high, r2 = rank_regression(x[:, 0] + 0.05 * rng.random(200), x, rng)
     assert coef[0] > 0.9 and low[0] > 0 and low[1] < 0 < high[1] and r2 > 0.9, (coef, low, high)
-    print("roles, ambiguity and regression: OK")
+    print("roles, partition factors and regression: OK")
 
     # a property that only tracks degree disappears once degree is matched
     degree = np.repeat(np.arange(1, 21), 50)

@@ -7,8 +7,8 @@ and "linked articles" = those with k > 0 (the only universe used here):
   ndi_neighbors   1 - Jaccard(link neighbors, k nearest articles by SBERT
                   cosine similarity). Both sets have size k.
   ndi_partition   1 - Jaccard(other members of i's text cluster, other
-                  members of i's Leiden community), averaged over all Leiden
-                  seeds. Text clusters: --text-method (K-means, so that every
+                  members of i's link community), averaged over the consensus
+                  partitions. Text clusters: --text-method (K-means, so that every
                   article has a cluster). This is the form in
                   docs/text_branch_plan.md.
   ndi_percentile  for each link neighbor j, the share of other articles that
@@ -20,8 +20,12 @@ All three run from 0 (text and links agree) towards 1 (they disagree).
 ndi_percentile is an addition to the plan, included because its chance level
 does not depend on degree.
 
+Link communities are consensus partitions: all builds from consensus_builds.py
+at the corpus's selected resolution, or with --resolution the one stored
+consensus partition at another resolution (body links only).
+
 Baselines: degree, betweenness and participation coefficient (averaged over
-Leiden seeds). An index that is largely predictable from these has only
+the same partitions). An index that is largely predictable from these has only
 rediscovered hubs and connectors.
 
 Writes to data/derived/divergence/:
@@ -47,6 +51,8 @@ from scipy.stats import rankdata, spearmanr
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from corpora import CORPUS_FILES
 from link_graph import build_symmetrized_graph, read_edges_tsv
+from roles import participation
+from consensus_builds import link_partitions, selected_resolutions
 
 ROOT = Path(__file__).parent.parent
 DERIVED = ROOT / "data" / "derived"
@@ -125,7 +131,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", choices=list(CORPUS_FILES), default="arizona")
     ap.add_argument("--source", choices=list(EDGE_FILE_SUFFIX), default="body")
-    ap.add_argument("--resolution", default="1.0", help="Leiden resolution")
+    ap.add_argument("--resolution", type=float, help="Leiden resolution (default: the selected one)")
     ap.add_argument("--text-method", choices=["kmeans_sbert", "kmeans_svd"], default="kmeans_sbert")
     ap.add_argument("--min-degree", type=int, default=5)
     args = ap.parse_args()
@@ -146,24 +152,19 @@ def main() -> None:
     sbert = sbert / np.linalg.norm(sbert, axis=1, keepdims=True)
 
     clusters = read_tsv(DERIVED / "clusters" / f"{corpus}_clusters.csv", delimiter=",")
-    seeds = read_tsv(DERIVED / "links" / f"{corpus}.seeds.{source}.tsv")
     metrics = read_tsv(DERIVED / "links" / f"{corpus}.node_metrics.{source}.tsv")
-    seed_columns = [c for c in next(iter(seeds.values())) if c.startswith(f"res{args.resolution}_seed")]
-    if not seed_columns:
-        raise SystemExit(f"no Leiden partitions for resolution {args.resolution}")
+    resolution = args.resolution or selected_resolutions()[corpus]
+    partitions = link_partitions(corpus, source, page_ids, linked, resolution)
 
     nearest, percentile = neighbor_divergence(neighbors, sbert @ sbert.T)
-    partition = partition_divergence(
-        [int(clusters[p][args.text_method]) for p in ids],
-        [[int(seeds[p][c]) for p in ids] for c in seed_columns],
-    )
+    partition = partition_divergence([int(clusters[p][args.text_method]) for p in ids], partitions)
     values = {
         "ndi_neighbors": nearest,
         "ndi_partition": partition,
         "ndi_percentile": percentile,
         "degree": np.array([len(x) for x in neighbors], dtype=float),
         "betweenness": np.array([float(metrics[p]["betweenness"]) for p in ids]),
-        "participation": np.array([float(metrics[p][f"participation_res{args.resolution}"]) for p in ids]),
+        "participation": np.mean([participation(neighbors, m) for m in partitions], axis=0),
     }
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -176,7 +177,7 @@ def main() -> None:
     write_tsv(OUT_DIR / f"{corpus}.divergence.{source}.tsv", table)
 
     ranked = np.flatnonzero(values["degree"] >= args.min_degree)
-    print(f"{corpus} [{source}]: {len(page_ids):,} articles, {len(ids):,} linked, "
+    print(f"{corpus} [{source}] res={resolution}: {len(page_ids):,} articles, {len(ids):,} linked, "
           f"{len(ranked):,} with degree >= {args.min_degree}")
     top = {name: ranked[np.argsort(-values[name][ranked], kind="stable")][:TOP_N]
            for name in BASELINES + INDICES}

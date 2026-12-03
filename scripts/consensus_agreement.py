@@ -2,14 +2,14 @@
 
 The same measures and evaluation sets as compare_partitions.py, but the link
 side is one consensus partition per setting instead of 20 single Leiden runs.
-The text clusters are read as they are. Run link_community_analysis.py first.
+The text clusters are read as they are. Run link_community_analysis.py and
+consensus_builds.py first.
 
 Link partitions scored:
   - body, every resolution: the stored consensus partitions
-  - body, both, nav at the body graph's selected resolution: N_BUILDS
-    consensus partitions from independent seeds. Build 0 uses the seeds of
-    link_community_analysis.py, and for body it must equal the stored one.
-    Holding the resolution fixed means only the link source changes.
+  - body, both, nav at the body graph's selected resolution: the builds from
+    consensus_builds.py (build 0 of body is the stored partition). Holding the
+    resolution fixed means only the link source changes.
 
 Columns per measure: the plain name is the score of build 0, which is the
 stored partition; _mean, _build_sd, _min and _max summarize all builds (where
@@ -52,16 +52,12 @@ from compare_partitions import (
     CLUSTERS_DIR, EVAL_SETS, HDBSCAN_METHODS, KEY_COLUMNS, MEASURES, NOISE, OUT_DIR,
     SOURCES, TEXT_METHODS, read_text_clusters, write_tsv,
 )
+from consensus_builds import link_partitions, selected_resolutions
 from detect_link_communities import RESOLUTIONS, log
 from leiden_stability import read_tsv
-from link_community_analysis import (
-    N_RUNS, SEED as BUILD_SEED, canonical, co_assignment, consensus, leiden, load_graph,
-)
-from link_robustness import read_consensus, read_selected
+from link_community_analysis import load_graph
 
 SEED = 5729
-N_BUILDS = 5
-BUILD_OFFSET = 1_000_000
 N_SUBSAMPLES = 200
 # Vital Level 4 is sampled from a list that contains Level 3 (154 shared)
 OVERLAPPING = {("vital_level_3", "vital_level_4")}
@@ -76,17 +72,6 @@ SUMMARY_COLUMNS = [
     "corpus", "source", "resolution", "eval_set", "selected", "n_builds",
     *SCORE_COLUMNS, *[f"{m}_single_runs" for m in MEASURES],
 ]
-
-
-def build_partition(corpus: str, source: str, resolution: float, build: int) -> list[int]:
-    """Consensus labels of the linked articles, in page_id order."""
-    _, g, linked = load_graph(corpus, source)
-    sub = g.induced_subgraph(linked)
-    seed = BUILD_SEED + build * BUILD_OFFSET
-    matrix = co_assignment([leiden(sub, resolution, seed + i) for i in range(N_RUNS)])
-    membership, _, converged = consensus(matrix, resolution, seed, N_RUNS)
-    log(f"{corpus} [{source}] res={resolution} build {build}: converged={converged}")
-    return membership
 
 
 def _measure(a: np.ndarray, b: np.ndarray) -> list[float]:
@@ -204,33 +189,20 @@ def compare_corpora(summary: list[dict], selected: dict[str, float]) -> list[dic
 
 
 def main() -> None:
-    chosen = {c: float(r["resolution"]) for c, r in read_selected("body").items()}
-    # large corpora first so the workers finish together
-    corpora = [c for c in reversed(list(CORPUS_FILES)) if c in chosen]
-
-    with ProcessPoolExecutor() as pool:
-        builds = [(c, s, chosen[c], k) for c in corpora for s in SOURCES for k in range(N_BUILDS)]
-        built = dict(zip(builds, pool.map(build_partition, *zip(*builds))))
-
-        jobs = []
-        for corpus in CORPUS_FILES:
+    chosen = selected_resolutions()
+    jobs = []
+    for corpus in CORPUS_FILES:
+        for r in RESOLUTIONS:
             page_ids, _, linked = load_graph(corpus, "body")
-            for r in RESOLUTIONS:
-                stored = read_consensus(corpus, "body", r, page_ids, linked)
-                if r != chosen[corpus]:
-                    jobs.append((corpus, "body", r, False, [stored]))
-                    continue
-                mine = [built[corpus, "body", r, k] for k in range(N_BUILDS)]
-                if canonical(mine[0]) != canonical(stored):
-                    raise ValueError(f"{corpus}: rebuilt consensus differs from the stored one; "
-                                     "rerun link_community_analysis.py")
-                jobs.append((corpus, "body", r, True, mine))
-            for source in SOURCES:
-                if source != "body":
-                    r = chosen[corpus]
-                    jobs.append((corpus, source, r, True,
-                                 [built[corpus, source, r, k] for k in range(N_BUILDS)]))
-        log(f"scoring {len(jobs)} settings")
+            jobs.append((corpus, "body", r, r == chosen[corpus],
+                         link_partitions(corpus, "body", page_ids, linked, r)))
+        for source in SOURCES:
+            if source != "body":
+                page_ids, _, linked = load_graph(corpus, source)
+                jobs.append((corpus, source, chosen[corpus], True,
+                             link_partitions(corpus, source, page_ids, linked)))
+    log(f"scoring {len(jobs)} settings")
+    with ProcessPoolExecutor() as pool:
         results = list(pool.map(score_job, *zip(*jobs)))
 
     rows = [r for result in results for r in result[0]]

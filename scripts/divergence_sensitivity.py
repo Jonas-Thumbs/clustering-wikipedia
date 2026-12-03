@@ -1,13 +1,15 @@
 """How much do the divergence rankings move when the settings change?
 
-Baseline setting: body links, Leiden resolution 1.0, SBERT text vectors,
-minimum degree 5. Each variation changes one thing:
+Baseline setting: body links, the consensus builds at the corpus's selected
+resolution, SBERT text vectors, minimum degree 5. Each variation changes one
+thing:
 
   link source        both, nav
   minimum degree     3, 10, 20
-  Leiden resolution  0.5 to 2.0 (only ndi_partition depends on it)
+  Leiden resolution  the stored consensus partition at 0.5 to 2.0 (only
+                     ndi_partition depends on it)
   text vectors       TF-IDF/SVD in place of SBERT
-  Leiden seeds       first half against second half (ndi_partition only)
+  consensus build    each other build against build 0 (ndi_partition only)
 
 Run divergence_index.py first (its baseline output is checked against the
 recomputation here).
@@ -39,15 +41,16 @@ from scipy.stats import spearmanr
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from corpora import CORPUS_FILES
 from link_graph import build_symmetrized_graph, read_edges_tsv
+from consensus_builds import link_partitions, selected_resolutions
 from divergence_index import (
     DERIVED, EDGE_FILE_SUFFIX, INDICES, OUT_DIR, PROCESSED, TOP_N,
     neighbor_divergence, partition_divergence, read_tsv, write_tsv,
 )
 
 MIN_DEGREE = 5
-RESOLUTION = "1.0"
 OTHER_MIN_DEGREES = [3, 10, 20]
-OTHER_RESOLUTIONS = ["0.5", "0.75", "1.25", "1.5", "2.0"]
+# 0.25 leaves the Vital graphs in one community
+COMPARED_RESOLUTIONS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
 # text vectors -> the k-means run on the same representation
 TEXT_METHOD = {"sbert": "kmeans_sbert", "svd100": "kmeans_svd"}
 N_SPLITS = 100
@@ -134,24 +137,28 @@ class Corpus:
         vectors = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
         similarity = vectors @ vectors.T
         nearest, percentile = neighbor_divergence(neighbors, similarity)
-        seeds = read_tsv(DERIVED / "links" / f"{self.name}.seeds.{source}.tsv")
         text = [int(self.clusters[p][TEXT_METHOD[representation]]) for p in ids]
         out = {
             "ids": ids, "neighbors": neighbors, "similarity": similarity,
             "degree": {p: len(x) for p, x in zip(ids, neighbors)},
-            "seeds": seeds, "text": text,
+            "partitions": link_partitions(self.name, source, self.page_ids, linked), "text": text,
             "ndi_neighbors": dict(zip(ids, nearest.tolist())),
             "ndi_percentile": dict(zip(ids, percentile.tolist())),
         }
-        out["ndi_partition"] = self.partition_index(out, RESOLUTION)
+        out["ndi_partition"] = self.partition_index(out, out["partitions"])
         return out
 
+    def body_partition(self, resolution: float) -> list[int]:
+        """The stored body-link consensus partition at any resolution."""
+        edges = read_edges_tsv(DERIVED / "links" / f"{self.name}.edges{EDGE_FILE_SUFFIX['body']}.tsv")
+        degrees = build_symmetrized_graph(self.page_ids, edges).degree()
+        linked = [i for i, d in enumerate(degrees) if d > 0]
+        rows = read_tsv(DERIVED / "links" / f"{self.name}.consensus.body.tsv")
+        return [int(rows[self.page_ids[i]][f"community_res{resolution}"]) for i in linked]
+
     @staticmethod
-    def partition_index(setting: dict, resolution: str, half: slice = slice(None)) -> dict[int, float]:
-        ids, seeds = setting["ids"], setting["seeds"]
-        columns = [c for c in next(iter(seeds.values())) if c.startswith(f"res{resolution}_seed")]
-        partitions = [[int(seeds[p][c]) for p in ids] for c in columns[half]]
-        return dict(zip(ids, partition_divergence(setting["text"], partitions).tolist()))
+    def partition_index(setting: dict, partitions: list[list[int]]) -> dict[int, float]:
+        return dict(zip(setting["ids"], partition_divergence(setting["text"], partitions).tolist()))
 
 
 def ranked(setting: dict, index: str | dict, min_degree: int) -> dict[int, float]:
@@ -207,12 +214,14 @@ def main() -> None:
             })
 
     reference = ranked(base, "ndi_partition", MIN_DEGREE)
-    for resolution in OTHER_RESOLUTIONS:
-        add("resolution", resolution, "ndi_partition", reference,
-            ranked(base, corpus.partition_index(base, resolution), MIN_DEGREE))
-    add("seed_halves", "first_vs_second", "ndi_partition",
-        ranked(base, corpus.partition_index(base, RESOLUTION, slice(0, 10)), MIN_DEGREE),
-        ranked(base, corpus.partition_index(base, RESOLUTION, slice(10, None)), MIN_DEGREE))
+    chosen = selected_resolutions()[args.corpus]
+    for resolution in COMPARED_RESOLUTIONS:
+        if resolution != chosen:
+            other = corpus.partition_index(base, [corpus.body_partition(resolution)])
+            add("resolution", str(resolution), "ndi_partition", reference, ranked(base, other, MIN_DEGREE))
+    single = [ranked(base, corpus.partition_index(base, [m]), MIN_DEGREE) for m in base["partitions"]]
+    for k in range(1, len(single)):
+        add("build", f"{k}_vs_0", "ndi_partition", single[0], single[k])
     write_tsv(OUT_DIR / f"{args.corpus}.sensitivity.tsv", rows)
 
     per_link = neighbor_percentiles(base["neighbors"], base["similarity"])
