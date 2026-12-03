@@ -1,7 +1,15 @@
-"""Checks for compare_partitions.score_corpus on small hand-built inputs."""
+"""Checks for compare_partitions.score_corpus and
+consensus_agreement.score_partitions on small hand-built inputs."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from compare_partitions import TEXT_METHODS, score_corpus
+from consensus_agreement import compare_corpora, score_partitions
 
 
 def main() -> None:
@@ -51,7 +59,59 @@ def main() -> None:
     else:
         raise AssertionError("expected ValueError")
 
+    check_consensus_scores()
+
     print("ALL OK")
+
+
+def check_consensus_scores() -> None:
+    rng = np.random.default_rng(0)
+    truth = np.repeat([0, 1, 2], 40)
+    text = np.tile(truth, (len(TEXT_METHODS), 1))
+    text[TEXT_METHODS.index("hdbscan_svd"), 0] = -1
+    linked = np.ones(120, dtype=bool)
+    linked[1] = False
+    exact = truth + 5
+    exact[1] = 99  # unlinked, so ignored
+    halves = np.array([rng.permutation(120) < 60 for _ in range(30)])
+
+    rows, summary = score_partitions(text, linked, [exact], halves)
+    by = {(r["text_method"], r["eval_set"]): r for r in rows}
+    assert by[("kmeans_svd", "linked")]["n_scored"] == 119
+    assert by[("hdbscan_svd", "linked")]["n_scored"] == 118
+    assert {by[(m, "common")]["n_scored"] for m in TEXT_METHODS} == {118}
+    for r in rows + summary:
+        assert r["ami"] == r["ari"] == "1.0000" and r["ami_se"] == "0.0000", r
+        assert r["ami_min"] == r["ami_max"] == r["ami_build_sd"] == "", r  # one build has no range
+        assert r["ami_mean"] == r["ami"], r
+    print("consensus scores, exact match: OK")
+
+    # the score and standard error belong to the first build; the range to all
+    noisy = np.where(rng.random(120) < 0.3, rng.integers(0, 3, 120), truth)
+    _, first = score_partitions(text, linked, [noisy, exact], halves)
+    for r in first:
+        assert float(r["ami"]) == float(r["ami_min"]) < float(r["ami_max"]) == 1.0, r
+        assert float(r["ami_se"]) > 0 and float(r["ami_build_sd"]) > 0, r
+        assert abs(float(r["ami_mean"]) - (float(r["ami"]) + 1) / 2) < 1e-3, r
+    print("consensus scores, range and standard error: OK")
+
+    # a clear gap between corpora is found, a gap within the errors is not
+    def table(build_sd_of_a: str) -> list[dict]:
+        return [
+            {"corpus": c, "source": "body", "eval_set": e, "resolution": 1.0,
+             "ami_mean": str(v), "ami_se": "0.01", "ami_build_sd": build_sd_of_a if c == "a" else ""}
+            for c, v in [("a", 0.6), ("b", 0.4), ("c", 0.39)] for e in ["linked", "common"]
+        ]
+
+    def q_values(rows: list[dict]) -> dict:
+        return {(r["higher"], r["lower"], r["eval_set"]): float(r["q"])
+                for r in compare_corpora(rows, dict.fromkeys("abc", 1.0))}
+
+    pairs = q_values(table(""))
+    assert pairs["a", "b", "common"] < 0.001 and pairs["b", "c", "common"] > 0.05
+    # a corpus whose builds disagree widely cannot be told apart
+    assert q_values(table("0.3"))["a", "b", "common"] > 0.05
+    print("corpus differences: OK")
 
 
 if __name__ == "__main__":

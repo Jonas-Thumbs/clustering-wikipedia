@@ -58,14 +58,15 @@ python scripts/leiden_stability.py                      # 20 seeds, graph stats,
 python scripts/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
 python scripts/link_robustness.py                       # link removal, Infomap (~85 min)
 python scripts/navbox_effect.py                         # what navbox links change (~30 min)
-python scripts/compare_partitions.py                    # text vs link agreement
+python scripts/compare_partitions.py                    # text vs link agreement, single Leiden runs
+python scripts/consensus_agreement.py                   # the same on consensus partitions (~40 min)
 python scripts/divergence_index.py                      # Arizona; --source, --corpus
 python scripts/divergence_sensitivity.py                # how the rankings move with settings
 python scripts/divergence_statistics.py                 # significance and factors, all corpora (~7 min)
 ```
 
-`compare_partitions.py` and `divergence_index.py` need the text pipeline's
-features and clusters (`scripts/text_based_clustering/`). Outputs live under
+`compare_partitions.py`, `consensus_agreement.py` and `divergence_index.py` need
+the text pipeline's features and clusters (`scripts/text_based_clustering/`). Outputs live under
 `data/derived/` (not committed).
 
 Tests: `scripts/lib/test_sql_dump.py`, `scripts/test_split_link_sources.py`,
@@ -224,8 +225,8 @@ Limits: the random graphs control for degree only, so beating them does not
 show what the communities are about. Margins at different resolutions come from
 different objective functions, so the resolution rule is a selection heuristic.
 
-Sections 6 and 7 still use the 20-seed partitions, mostly at resolution 1.0,
-not these consensus partitions.
+Section 6 uses these consensus partitions. Section 7 still uses the 20-seed
+partitions, mostly at resolution 1.0.
 
 Outputs: `data/derived/links/{corpus}.consensus.body.tsv` (community and
 stability per article; `community` and `stability` are the selected
@@ -328,34 +329,86 @@ Outputs: `navbox_effect.tsv`, `{corpus}.roles.body_vs_both.tsv`.
 
 ## 6. Agreement with the text clusters
 
-AMI between text clusters and link communities, averaged over the four text
-methods; mean over 20 Leiden seeds with the seed range. Body links,
-resolution 1.0.
+`consensus_agreement.py`: AMI between the text clusters and the **consensus**
+link partitions of 5.1, averaged over the four text methods. The text clusters
+are used as they are (a local run of the text pipeline). Body links, each corpus
+at its selected resolution:
 
-| Corpus | Same articles for all methods | coverage | Each method's maximum set |
-| :--- | :--- | ---: | :--- |
-| literature | 0.56 (0.55–0.58) | 33% | 0.46 (0.45–0.47) |
-| computer_science | 0.53 (0.52–0.54) | 37% | 0.47 (0.46–0.48) |
-| vital_level_3 | 0.48 (0.45–0.54) | 62% | 0.43 (0.40–0.47) |
-| vital_level_4 | 0.40 (0.37–0.43) | 63% | 0.36 (0.34–0.39) |
-| arizona | 0.38 (0.36–0.39) | 43% | 0.31 (0.29–0.32) |
+| Corpus | Resolution | Same articles for all methods | coverage | Each method's maximum set | Earlier mean of single runs (same articles) |
+| :--- | ---: | :--- | ---: | :--- | ---: |
+| literature | 1.25 | 0.572 ± 0.04 | 33% | 0.471 ± 0.03 | 0.567 |
+| computer_science | 0.75 | 0.489 ± 0.04 | 37% | 0.444 ± 0.02 | 0.492 |
+| vital_level_3 | 1.0 | 0.465 ± 0.03 | 62% | 0.413 ± 0.02 | 0.477 |
+| vital_level_4 | 1.25 | 0.422 ± 0.04 | 63% | 0.383 ± 0.03 | 0.420 |
+| arizona | 1.0 | 0.383 ± 0.03 | 43% | 0.314 ± 0.02 | 0.380 |
 
-What can be said:
+Each score is the mean over five consensus builds. ± is an approximate 95%
+interval combining the spread between builds with sampling of articles
+(delete-half jackknife, 200 random halves). It treats linked articles as
+independent and does not refit the text side, so read it as a lower bound.
 
-- At resolution 1.0, literature and computer science agree more than Arizona
-  and Level 4; their seed ranges do not overlap. Level 3's wide range overlaps
-  computer science.
-- **The ordering depends on resolution.** At 2.0, Level 3 reaches 0.63
-  (0.60–0.66), above literature (0.56).
-- **It depends on the link source.** With all links, literature falls to 0.47
-  and Level 3 (0.50) and Level 4 (0.47) rise.
+**Differences between corpora** at those resolutions (normal approximation,
+Benjamini-Hochberg q < 0.05 over the ten pairs):
+
+- On both evaluation sets: literature above Level 3, Level 4 and Arizona;
+  computer science above Level 4 and Arizona; Level 3 above Arizona.
+- On one set only: literature above computer science (same articles), Level 4
+  above Arizona (maximum sets).
+- On neither: computer science against Level 3, Level 3 against Level 4. (The
+  two Vital corpora also share articles, 1.1.)
+
+**The ordering depends on resolution.** Same articles for all methods:
+
+| Corpus | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 2.0 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| literature | 0.54 | 0.56 | 0.57 | 0.57 | 0.57 | 0.56 |
+| computer_science | 0.47 | 0.49 | 0.53 | 0.54 | 0.54 | 0.53 |
+| vital_level_3 | 0.25 | 0.40 | 0.47 | 0.59 | 0.64 | 0.66 |
+| vital_level_4 | 0.20 | 0.36 | 0.40 | 0.42 | 0.45 | 0.49 |
+| arizona | 0.28 | 0.37 | 0.38 | 0.40 | 0.39 | 0.40 |
+
+- Literature and computer science are above Arizona at **every** resolution, on
+  both evaluation sets. This is the most robust comparison.
+- Level 3 passes literature from 1.25 up. Both Vital corpora rise steeply with
+  resolution while the others are nearly flat from 1.0. At its selected
+  resolution Level 3 has 4 link communities against 12 to 21 text clusters; AMI
+  corrects for chance, not for a mismatch in granularity. Whether that explains
+  the rise has not been tested.
+
+**It also depends on the link source.** Same articles for all methods,
+resolution held at the body graph's selected value; coverage in parentheses:
+
+| Corpus | body | all links | navbox links only |
+| :--- | :--- | :--- | :--- |
+| literature | 0.57 (33%) | 0.49 (37%) | 0.42 (18%) |
+| computer_science | 0.49 (37%) | 0.54 (39%) | 0.46 (15%) |
+| vital_level_3 | 0.47 (62%) | 0.51 (62%) | 0.46 (61%) |
+| vital_level_4 | 0.42 (63%) | 0.52 (63%) | 0.45 (57%) |
+| arizona | 0.38 (43%) | 0.33 (46%) | 0.45 (25%) |
+
+- With all links, literature drops from first to fourth. Computer science and
+  literature stay above Arizona.
+- With navbox links only, that gap disappears. Each source scores a different
+  set of articles, much smaller for navbox links in the category corpora.
+
+Also:
+
+- **Consensus barely moves the scores.** At the selected resolutions it is
+  within 0.013 of the earlier mean over single runs (within 0.04 at other
+  resolutions). Resolution and link source matter far more.
+- **Quote the mean over builds.** In Level 4 builds range from 0.40 to 0.44 on
+  the same articles, and the stored partition is the highest.
+- **ARI singles literature out** more sharply: 0.55, against 0.22 to 0.29 for
+  the other four.
 - Scored articles exclude isolated ones and HDBSCAN noise, so they are the
   easier part of each corpus. Always quote coverage.
-- The ranges cover Leiden's seed only. The text side uses one UMAP and k-means
-  seed, so true uncertainty is wider.
+- The text side uses one UMAP and k-means seed, so true uncertainty is wider.
 
 Full results for every method, resolution, source, NMI and ARI:
-`data/derived/agreement/agreement.tsv` and `agreement_summary.tsv`.
+`data/derived/agreement/consensus_agreement.tsv`,
+`consensus_agreement_summary.tsv` and `consensus_agreement_pairs.tsv`
+(`compare_partitions.py` still writes the single-run versions, `agreement.tsv`
+and `agreement_summary.tsv`).
 
 ---
 
@@ -526,7 +579,7 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ## 8. Not yet done
 
-- Moving the agreement and divergence analyses onto the consensus partitions.
+- Moving the divergence analysis onto the consensus partitions.
 - Text vectors that use the full article with SBERT (chunked), to settle the
   lead-versus-full-text dependence in 7.2.
 - Text-side seed variation (UMAP, k-means) in the agreement ranges.
