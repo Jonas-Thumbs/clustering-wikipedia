@@ -108,7 +108,7 @@ def fetch_linked_page_ids(title: str) -> set[int]:
         data = _api_get(url)
         if "query" not in data:
             raise RuntimeError(f"unexpected API response for {title!r}: {data}")
-        for page_id, page in data["query"].get("pages", {}).items():
+        for page_id in data["query"].get("pages", {}):
             pid = int(page_id)
             if pid > 0:  # negative/missing ids mark nonexistent (red-link) pages
                 page_ids.add(pid)
@@ -146,7 +146,8 @@ def main() -> None:
 
     print("=== Level 4 ===")
     level4 = collect(LEVEL_4_PAGES, "Level 4")
-    write(level4, "vital_level_4.page_ids.txt")
+    # the full list; sample_vital_level_4.py writes the corpus from it
+    write(level4, "vital_level_4_full.page_ids.txt")
 
 
 if __name__ == "__main__":

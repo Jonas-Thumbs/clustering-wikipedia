@@ -23,8 +23,8 @@ not independent.
 Seeded with its own hardcoded constant, per project convention (each
 pipeline stage gets its own fixed seed; no central config needed).
 
-Reads from vital_level_4_full.page_ids.txt (the untouched full list) and
-writes the sample to vital_level_4.page_ids.txt -- deliberately never the
+Reads from vital_level_4_full.page_ids.txt (the full list, written by
+collect_vital_articles.py; run filter_corpora.py on it first) and writes the sample to vital_level_4.page_ids.txt -- deliberately never the
 other way around, so re-running this script (e.g. to try a different
 SEED) always re-samples from the true 10,012-article population, not
 from whatever was last written to the output path.
@@ -43,11 +43,6 @@ TARGET = 1500
 def main() -> None:
     full_path = OUT_DIR / "vital_level_4_full.page_ids.txt"
     out_path = OUT_DIR / "vital_level_4.page_ids.txt"
-
-    if not full_path.exists():
-        # First run: vital_level_4.page_ids.txt is still collect_vital_articles.py's
-        # un-sampled output -- preserve it as the full list before overwriting it.
-        full_path.write_text(out_path.read_text())
 
     full = [int(x) for x in full_path.read_text().split()]
     print(f"full Level 4 list: {len(full):,} articles")

@@ -32,6 +32,8 @@ Writes to data/derived/divergence/:
         each baseline, the R^2 of a linear fit of its ranks on all three, and
         the overlap of its top 50 with each baseline's top 50
   - {corpus}.top_divergent.{source}.tsv  top articles per index
+A non-default --resolution, --text-method or --min-degree is appended to
+{source} in these names.
 Only articles with k >= --min-degree are ranked; with one or two links the
 Jaccard-based indices can only take a few extreme values.
 """
@@ -61,6 +63,8 @@ EDGE_FILE_SUFFIX = {"both": "", "body": ".body", "nav": ".nav"}
 INDICES = ["ndi_neighbors", "ndi_partition", "ndi_percentile"]
 BASELINES = ["degree", "betweenness", "participation"]
 TOP_N = 50
+TEXT_METHOD = "kmeans_sbert"
+MIN_DEGREE = 5
 
 
 def jaccard_distance(a: set, b: set) -> float:
@@ -130,8 +134,8 @@ def main() -> None:
     ap.add_argument("--corpus", choices=list(CORPUS_FILES), default="arizona")
     ap.add_argument("--source", choices=list(EDGE_FILE_SUFFIX), default="body")
     ap.add_argument("--resolution", type=float, help="Leiden resolution (default: the selected one)")
-    ap.add_argument("--text-method", choices=["kmeans_sbert", "kmeans_svd"], default="kmeans_sbert")
-    ap.add_argument("--min-degree", type=int, default=5)
+    ap.add_argument("--text-method", choices=["kmeans_sbert", "kmeans_svd"], default=TEXT_METHOD)
+    ap.add_argument("--min-degree", type=int, default=MIN_DEGREE)
     args = ap.parse_args()
     corpus, source = args.corpus, args.source
 
@@ -151,7 +155,15 @@ def main() -> None:
 
     clusters = read_tsv(DERIVED / "clusters" / f"{corpus}_clusters.csv", delimiter=",")
     metrics = read_tsv(DERIVED / "links" / f"{corpus}.node_metrics.{source}.tsv")
-    resolution = args.resolution or selected_resolutions()[corpus]
+    selected = selected_resolutions()[corpus]
+    resolution = selected if args.resolution is None else args.resolution
+    variant = source
+    if resolution != selected:
+        variant += f".res{resolution}"
+    if args.text_method != TEXT_METHOD:
+        variant += f".{args.text_method}"
+    if args.min_degree != MIN_DEGREE:
+        variant += f".mindegree{args.min_degree}"
     partitions = link_partitions(corpus, source, page_ids, linked, resolution)
 
     nearest, percentile = neighbor_divergence(neighbors, sbert @ sbert.T)
@@ -172,7 +184,7 @@ def main() -> None:
          "ranked": int(values["degree"][i] >= args.min_degree)}
         for i, p in enumerate(ids)
     ]
-    write_tsv(OUT_DIR / f"{corpus}.divergence.{source}.tsv", table)
+    write_tsv(OUT_DIR / f"{corpus}.divergence.{variant}.tsv", table)
 
     ranked = np.flatnonzero(values["degree"] >= args.min_degree)
     print(f"{corpus} [{source}] res={resolution}: {len(page_ids):,} articles, {len(ids):,} linked, "
@@ -192,9 +204,9 @@ def main() -> None:
         for other in INDICES:
             row[f"spearman_{other}"] = f"{spearmanr(values[name][ranked], values[other][ranked]).statistic:.3f}"
         report.append(row)
-    write_tsv(OUT_DIR / f"{corpus}.baselines.{source}.tsv", report)
+    write_tsv(OUT_DIR / f"{corpus}.baselines.{variant}.tsv", report)
 
-    write_tsv(OUT_DIR / f"{corpus}.top_divergent.{source}.tsv", [
+    write_tsv(OUT_DIR / f"{corpus}.top_divergent.{variant}.tsv", [
         {"index": name, "rank": r + 1, "page_id": ids[i], "title": titles[rows_of[ids[i]]],
          "score": f"{values[name][i]:.4f}", "degree": int(values["degree"][i]),
          "participation": f"{values['participation'][i]:.3f}"}

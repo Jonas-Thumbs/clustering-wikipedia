@@ -122,7 +122,7 @@ def _normalize_whitespace(text: str) -> str:
 
 
 def _regex_fallback_clean(raw: str) -> dict[str, str]:
-    text = re.sub(r"<ref\b[^>]*>.*?</ref>|<ref\b[^/>]*/>", "", raw, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(r"<ref\b[^>]*/>|<ref\b[^>]*>.*?</ref>", "", raw, flags=re.DOTALL | re.IGNORECASE)
     while _RE_MEDIA_CATEGORIES.search(text):
         text = _RE_MEDIA_CATEGORIES.sub("", text)
     text = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", text)

@@ -13,6 +13,7 @@ Writes:
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -20,7 +21,10 @@ import numpy as np
 from sklearn.decomposition import TruncatedSVD
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
+
+CORPORA = list(CORPUS_FILES)
 CLEANED_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "cleaned"
 OUT_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "features"
 
@@ -29,13 +33,13 @@ def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def extract_svd_for_corpus(corpus: str, n_components: int = 100) -> None:
+def extract_svd_for_corpus(corpus: str, n_components: int = 100) -> bool:
     cleaned_path = CLEANED_DIR / f"{corpus}.cleaned.jsonl"
     log(f"--- SVD Extraction: {corpus} ({cleaned_path.name}) ---")
 
     if not cleaned_path.exists():
         log(f"  [ERROR] Cleaned file not found: {cleaned_path}")
-        return
+        return False
 
     page_ids: list[int] = []
     titles: list[str] = []
@@ -105,12 +109,14 @@ def extract_svd_for_corpus(corpus: str, n_components: int = 100) -> None:
         )
 
     log(f"  Saved SVD artifacts -> {OUT_DIR / f'{corpus}_svd100.npy'}")
+    return True
 
 
 def main() -> None:
     t_start = time.time()
-    for corpus in CORPORA:
-        extract_svd_for_corpus(corpus)
+    failed = [c for c in CORPORA if not extract_svd_for_corpus(c)]
+    if failed:
+        raise SystemExit(f"no SVD features for: {', '.join(failed)}")
     log(f"All corpora SVD extraction complete in {time.time() - t_start:.1f}s")
 
 

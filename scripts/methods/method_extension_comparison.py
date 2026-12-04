@@ -263,7 +263,6 @@ def main() -> None:
                 keep = {i for i in everything if usable(pipelines[i]["row"], int(k))} if name == "usable" else everything
                 for table, found in zip(("choices", "baselines", "dimensions"), plan(pipelines, k, keep)):
                     for identity, columns, mine in found:
-                        total = sum(pipelines[i]["k"] == k and pipelines[i]["seed"] == 0 for i in everything)
                         row = {"corpus": corpus, "k": k, "filter": name, **identity, "n_pipelines": len(mine)}
                         if table == "choices":
                             field = CHOICES[identity["choice"]][0]

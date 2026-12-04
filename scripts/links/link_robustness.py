@@ -190,6 +190,8 @@ def main() -> None:
     selected = {c: float(r["resolution"]) for c, r in read_selected(source).items()}
 
     corpora = [c for c in reversed(list(CORPUS_FILES)) if c in selected]
+    if not corpora:
+        raise SystemExit(f"no corpus has a selected resolution for {source} links")
     removal = [(c, source, selected[c], s, k) for c in corpora for s in SHARES for k in range(N_REPLICATES)]
     with ProcessPoolExecutor() as pool:
         removed = list(pool.map(removal_job, *zip(*removal)))
@@ -214,7 +216,7 @@ def main() -> None:
                     [r["overlap"][community] for r in runs if r["row"]["share_removed"] == share]))
             survival.append(record)
     write_tsv(LINKS_DIR / f"community_survival.{source}.tsv", list(survival[0]), survival)
-    write_tsv(LINKS_DIR / f"method_comparison.{source}.tsv", list(methods[order[0]]),
+    write_tsv(LINKS_DIR / f"method_comparison.{source}.tsv", list(methods[corpora[0]]),
               [methods[c] for c in order if c in methods])
     log(f"wrote removal, community survival and method comparison -> {LINKS_DIR}")
 

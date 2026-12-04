@@ -3,6 +3,7 @@
 data/raw
 data/derived/
 data/processed/category_index.db
+data/processed/category_index.part.db
 
 # environments and caches
 .venv/

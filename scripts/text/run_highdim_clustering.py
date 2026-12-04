@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -28,7 +29,10 @@ os.environ["MPLCONFIGDIR"] = str(cache_dir)
 
 import matplotlib.pyplot as plt
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
+
+CORPORA = list(CORPUS_FILES)
 ROOT_DIR = Path(__file__).parent.parent.parent
 FEATURES_DIR = ROOT_DIR / "data" / "derived" / "features"
 PROJECTIONS_DIR = ROOT_DIR / "data" / "derived" / "projections"
@@ -85,7 +89,7 @@ def run_highdim_clustering_for_corpus(corpus: str) -> dict:
     labels_km_sbert = km_sbert.labels_
 
     # 2. HDBSCAN directly on high-dim SVD (100 dimensions)
-    log(f"  Run 3/4: High-Dim HDBSCAN directly on 100-d SVD...")
+    log("  Run 3/4: High-Dim HDBSCAN directly on 100-d SVD...")
     hdb_svd = HDBSCAN(**HDBSCAN_HIGHDIM_PARAMS).fit(svd_norm)
     labels_hdb_svd = hdb_svd.labels_
     n_c_svd = len(set(labels_hdb_svd) - {-1})
@@ -93,7 +97,7 @@ def run_highdim_clustering_for_corpus(corpus: str) -> dict:
     log(f"    SVD High-Dim HDBSCAN: {n_c_svd} clusters | Noise: {noise_svd*100:.1f}%")
 
     # 3. HDBSCAN directly on high-dim SBERT (384 dimensions)
-    log(f"  Run 4/4: High-Dim HDBSCAN directly on 384-d SBERT...")
+    log("  Run 4/4: High-Dim HDBSCAN directly on 384-d SBERT...")
     hdb_sbert = HDBSCAN(**HDBSCAN_HIGHDIM_PARAMS).fit(sbert_norm)
     labels_hdb_sbert = hdb_sbert.labels_
     n_c_sbert = len(set(labels_hdb_sbert) - {-1})

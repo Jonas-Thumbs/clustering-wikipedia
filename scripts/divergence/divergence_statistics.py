@@ -218,7 +218,12 @@ def adjust(rows: list[dict]) -> None:
 
 def read_instability(corpus: str, ids: list[int], resolution: float) -> np.ndarray:
     rows = read_tsv(DERIVED / "links" / f"{corpus}.consensus.body.tsv")
-    return 1.0 - np.array([float(rows[i][f"stability_res{resolution}"]) for i in ids])
+    values = [rows[i][f"stability_res{resolution}"] for i in ids]
+    if "" in values:
+        alone = ids[values.index("")]
+        raise ValueError(f"{corpus}: page {alone} is alone in its community at resolution {resolution}, "
+                         "so it has no stability; decide how to score it before running this")
+    return 1.0 - np.array([float(v) for v in values])
 
 
 def resolution_rows(

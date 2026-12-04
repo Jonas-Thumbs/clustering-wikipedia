@@ -79,7 +79,7 @@ def main() -> None:
     with ProcessPoolExecutor() as pool:
         built = dict(zip(jobs, pool.map(build_partition, *zip(*jobs))))
 
-    for corpus in CORPUS_FILES:
+    for corpus in corpora:
         for source in EDGE_FILE_SUFFIX:
             page_ids, _, linked = load_graph(corpus, source)
             mine = [built[corpus, source, chosen[corpus], k] for k in range(N_BUILDS)]

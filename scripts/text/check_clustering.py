@@ -8,7 +8,10 @@ import json
 import sys
 from pathlib import Path
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
+
+CORPORA = list(CORPUS_FILES)
 FEATURES_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "features"
 CLUSTERS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "clusters"
 

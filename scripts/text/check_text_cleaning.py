@@ -10,9 +10,10 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
 from text_cleaning import clean_wikitext
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+CORPORA = list(CORPUS_FILES)
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "derived" / "text"
 
 _RE_UNWANTED_MARKUP = [

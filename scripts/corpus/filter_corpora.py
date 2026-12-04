@@ -1,4 +1,4 @@
-"""Filter the 5 corpus page_id lists down to real, standalone articles --
+"""Filter the corpus page_id lists down to real, standalone articles --
 removing any member that is a non-article namespace (e.g. a Portal or
 Template directly filed under a category, which categorylinks happily
 lets through as a cl_type='page' membership same as any real article) or
@@ -20,7 +20,8 @@ sees a non-article or redirect page_id in the first place. Running it
 again later on already-filtered corpora is a safe no-op: nothing left to
 remove, 0 reported for every corpus.
 
-Reads data/processed/*.page_ids.txt (the 5 corpora) and
+Reads data/processed/*.page_ids.txt (the 5 corpora and, if present, the full
+Level 4 list that sample_vital_level_4.py draws from) and
 data/raw/enwiki-{DATE}-page.sql.gz (one filtered scan).
 Overwrites data/processed/*.page_ids.txt in place with the filtered list.
 
@@ -39,6 +40,7 @@ from sql_dump import iter_page  # noqa: E402
 RAW = Path(__file__).resolve().parents[2] / "data" / "raw"
 PROCESSED = Path(__file__).resolve().parents[2] / "data" / "processed"
 DUMP_DATE = "20260901"
+FULL_LEVEL_4 = "vital_level_4_full.page_ids.txt"
 PROGRESS_EVERY = 20_000_000
 
 
@@ -47,13 +49,17 @@ def log(msg: str) -> None:
 
 
 def filter_corpora() -> None:
+    files = dict(CORPUS_FILES)
+    if (PROCESSED / FULL_LEVEL_4).exists():
+        files["vital_level_4_full"] = FULL_LEVEL_4
+
     corpora: dict[str, set[int]] = {}
     all_ids: set[int] = set()
-    for name, filename in CORPUS_FILES.items():
+    for name, filename in files.items():
         ids = {int(x) for x in (PROCESSED / filename).read_text().split()}
         corpora[name] = ids
         all_ids |= ids
-    log(f"loaded {len(all_ids):,} distinct candidate page_ids across {len(CORPUS_FILES)} corpora")
+    log(f"loaded {len(all_ids):,} distinct candidate page_ids across {len(files)} lists")
 
     log("scanning page.sql.gz for namespace/redirect status of candidates")
     page_path = RAW / f"enwiki-{DUMP_DATE}-page.sql.gz"
@@ -82,7 +88,7 @@ def filter_corpora() -> None:
             f"page.sql.gz at all: {sorted(missing)[:10]}"
         )
 
-    for name, filename in CORPUS_FILES.items():
+    for name, filename in files.items():
         ids = corpora[name]
         kept = sorted(i for i in ids if i not in bad)
         removed = sorted(i for i in ids if i in bad)

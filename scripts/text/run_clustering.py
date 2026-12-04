@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -20,7 +21,10 @@ from sklearn.cluster import HDBSCAN, KMeans
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import normalize
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
+
+CORPORA = list(CORPUS_FILES)
 ROOT_DIR = Path(__file__).parent.parent.parent
 FEATURES_DIR = ROOT_DIR / "data" / "derived" / "features"
 PROJECTIONS_DIR = ROOT_DIR / "data" / "derived" / "projections"
@@ -49,7 +53,7 @@ def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def cluster_corpus(corpus: str) -> None:
+def cluster_corpus(corpus: str) -> bool:
     log(f"clustering {corpus}")
     t0 = time.time()
 
@@ -62,7 +66,7 @@ def cluster_corpus(corpus: str) -> None:
     missing = [p for p in [page_ids_path, titles_path, umap10d_svd_path, umap10d_sbert_path] if not p.exists()]
     if missing:
         log(f"  [ERROR] Missing files for {corpus}: {[p.name for p in missing]}")
-        return
+        return False
 
     page_ids = np.load(page_ids_path)
     with open(titles_path, "r", encoding="utf-8") as f:
@@ -170,6 +174,7 @@ def cluster_corpus(corpus: str) -> None:
             labels_km_sbert,
             labels_hdb_svd,
             labels_hdb_sbert,
+            strict=True,
         ):
             writer.writerow([pid, title, int(ks), int(kb), int(hs), int(hb)])
 
@@ -178,12 +183,14 @@ def cluster_corpus(corpus: str) -> None:
         json.dump(summary, f, indent=2)
 
     log(f"  Saved 10D cluster assignments -> {out_csv} in {time.time() - t0:.1f}s\n")
+    return True
 
 
 def main() -> None:
     t_start = time.time()
-    for corpus in CORPORA:
-        cluster_corpus(corpus)
+    failed = [c for c in CORPORA if not cluster_corpus(c)]
+    if failed:
+        raise SystemExit(f"not clustered: {', '.join(failed)}")
     log(f"done in {time.time() - t_start:.1f}s")
 
 

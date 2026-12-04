@@ -56,9 +56,10 @@ def log(msg: str) -> None:
 
 def build() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    con = sqlite3.connect(DB_PATH)
+    # built under another name, so an interrupted run cannot pass for a finished index
+    partial = DB_PATH.with_name("category_index.part.db")
+    partial.unlink(missing_ok=True)
+    con = sqlite3.connect(partial)
     cur = con.cursor()
     cur.execute("PRAGMA journal_mode=OFF")
     cur.execute("PRAGMA synchronous=OFF")
@@ -215,6 +216,7 @@ def build() -> None:
     log(f"distinct categories with direct pages: {n_with_pages:,}; with subcategories: {n_with_subcats:,}")
 
     con.close()
+    partial.replace(DB_PATH)
     log(f"done -> {DB_PATH}")
 
 

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -29,7 +30,10 @@ os.environ["MPLCONFIGDIR"] = str(cache_dir)
 import matplotlib.pyplot as plt
 import numpy as np
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+from corpora import CORPUS_FILES  # noqa: E402
+
+CORPORA = list(CORPUS_FILES)
 PROJECTIONS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "projections"
 CLUSTERS_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "clusters"
 FIG_DIR = Path(__file__).parent.parent.parent / "data" / "derived" / "figures"
@@ -39,7 +43,7 @@ def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
-def plot_clusters_for_corpus(corpus: str) -> None:
+def plot_clusters_for_corpus(corpus: str) -> bool:
     log(f"--- Plotting UMAP Cluster Overlays: {corpus} ---")
     t0 = time.time()
 
@@ -49,7 +53,7 @@ def plot_clusters_for_corpus(corpus: str) -> None:
 
     if not (umap_svd_file.exists() and umap_sbert_file.exists() and clusters_file.exists()):
         log(f"  [ERROR] Missing required files for {corpus}")
-        return
+        return False
 
     # Load 2D coordinates
     coords_svd = np.load(umap_svd_file)
@@ -79,7 +83,7 @@ def plot_clusters_for_corpus(corpus: str) -> None:
 
     # --- Subplot 1: SVD + K-Means ---
     ax = axes[0, 0]
-    scatter = ax.scatter(
+    ax.scatter(
         coords_svd[:, 0],
         coords_svd[:, 1],
         c=km_svd_arr,
@@ -95,7 +99,7 @@ def plot_clusters_for_corpus(corpus: str) -> None:
 
     # --- Subplot 2: SBERT + K-Means ---
     ax = axes[0, 1]
-    scatter = ax.scatter(
+    ax.scatter(
         coords_sbert[:, 0],
         coords_sbert[:, 1],
         c=km_sbert_arr,
@@ -178,12 +182,14 @@ def plot_clusters_for_corpus(corpus: str) -> None:
     plt.close(fig)
 
     log(f"  Saved figure -> {out_img} in {time.time() - t0:.1f}s\n")
+    return True
 
 
 def main() -> None:
     t_start = time.time()
-    for corpus in CORPORA:
-        plot_clusters_for_corpus(corpus)
+    failed = [c for c in CORPORA if not plot_clusters_for_corpus(c)]
+    if failed:
+        raise SystemExit(f"no figure for: {', '.join(failed)}")
     log(f"=== ALL UMAP VISUALIZATIONS GENERATED in {time.time() - t_start:.1f}s ===")
 
 

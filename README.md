@@ -75,10 +75,11 @@ bash   scripts/corpus/download_dump.sh
 python scripts/corpus/extract_article_text.py
 ```
 
-The committed page-ID lists make rebuilding the corpora unnecessary. They were
-built with `build_category_index.py`, `grow_category_corpus.py`,
+The committed page-ID lists make rebuilding the corpora unnecessary. To rebuild
+them, run these from `scripts/corpus/`, in this order:
+`build_category_index.py`, `grow_category_corpus.py` (once per category corpus),
 `collect_vital_articles.py` (reads the live Wikipedia API),
-`sample_vital_level_4.py` and `filter_corpora.py`, all in `scripts/corpus/`.
+`filter_corpora.py` and `sample_vital_level_4.py`.
 
 **2. Text clusters** ([details](docs/text_branch.md))
 

@@ -96,6 +96,12 @@ def grow(
     frontier = list(seed_titles)
     members: set[int] = set()
 
+    # an unknown seed would otherwise write an empty list over an existing corpus
+    unknown = [s for s, t in zip(seeds, seed_titles)
+               if not pages_of(cur, t) and children_of(cur, t) == ([], 0)]
+    if unknown:
+        raise SystemExit(f"seed categories not in the index (titles are case-sensitive): {', '.join(unknown)}")
+
     for t in frontier:
         members |= pages_of(cur, t)
     print(f"layer 0 (seeds: {', '.join(seeds)}): {len(members):,} articles")
