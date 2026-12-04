@@ -40,9 +40,13 @@ below.
 | add navigation-box links | | 0.45-0.63 |
 | modularity or CPM objective (few pairs) | | 0.47-0.73 |
 
-Of the pairs of articles one text grouping puts together, another text grouping
-keeps 72-81% together and a link grouping 30-59%. Link to link: 74-83%; link
-to text: 25-62%.
+Which pairs of articles end up together is compared between sets of pipelines,
+not single groupings: random, non-overlapping sets from each side, all of the
+same size (19 to 24, half the number of usable link pipelines). Of the pairs
+that at least half the pipelines of one text set put together, a second text set
+does the same for 72-81% and a link set for 30-59%. Starting from a link set:
+74-83% for a second link set and 25-62% for a text set (means over 20 random
+draws).
 
 How clearly the gap shows differs by corpus. A text-text pair of groupings
 agrees more than a text-link pair 99% of the time in Arizona and 69% in Vital
