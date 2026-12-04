@@ -1,10 +1,8 @@
-"""Interactive Cluster Explorer Builder
+"""Build web/index.html, a self-contained page showing each corpus's text
+clusters on the 2-d UMAP projections.
 
-Systematic calibration with CSS coordinate-isolated viewport:
-- Fixed non-stretched 1:1 internal buffer matching CSS layout dimensions
-- Dynamic client-to-internal scaling factor (scaleX, scaleY) to eradicate CSS flexbox aspect distortion
-- Aspect-ratio preserving isometric projection
-- Visual reticle and diagnostic telemetry
+Reads data/derived/{projections,clusters,cleaned}/ and embeds the data in the
+page, so it opens in a browser without a server.
 """
 from __future__ import annotations
 
@@ -778,6 +776,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const vp = getViewport();
         cameraX -= dx / vp.currentScale;
         cameraY += dy / vp.currentScale;
+        hoveredPoint = null;
+        hoveredScreen = null;
 
         render();
         tooltip.style.opacity = "0";
@@ -851,6 +851,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       if (newZoom === zoom) return;
 
       zoom = newZoom;
+      hoveredPoint = null;
+      hoveredScreen = null;
+      tooltip.style.opacity = "0";
 
       const vpAfter = getViewport();
       cameraX = dataBefore[0] - (mx - vpAfter.cssW / 2) / vpAfter.currentScale;

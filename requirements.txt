@@ -1,14 +1,5 @@
-# Pinned via `pip freeze` inside a fresh venv (python3 -m venv .venv), so
-# `pip install -r requirements.txt` reproduces the exact resolved set,
-# including sub-dependencies. Covers both the link and text pipelines.
-#
-# System Python on Debian/Ubuntu is externally-managed (PEP 668) and
-# refuses `pip install` outside a venv; create one first:
-#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-#
-# torch: on a machine without an NVIDIA GPU, install the much smaller
-# CPU-only build first, then the rest:
-#   .venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Exact versions (pip freeze), for the link and text pipelines. See README.md
+# for setup; without an NVIDIA GPU install the CPU build of torch first.
 
 annotated-doc==0.0.7
 annotated-types==0.8.0

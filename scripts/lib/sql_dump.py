@@ -89,18 +89,6 @@ _RE_REDIRECT = re.compile(
     r"(?:'(?:[^'\\]|\\.)*'|NULL)\)"
 )
 
-_RE_GEO_TAGS = re.compile(
-    r"^\(\d+,(\d+),'([^']*)',(\d),"
-    r"(?:NULL|-?\d+(?:\.\d+)?),(?:NULL|-?\d+(?:\.\d+)?),"
-    r"(?:NULL|\d+),"
-    r"(?:NULL|'(?:[^'\\]|\\.)*'),"
-    r"(?:NULL|'(?:[^'\\]|\\.)*'),"
-    r"(?:NULL|'([^']*)'),"
-    r"(?:NULL|'([^']*)'),"
-    r"(?:NULL|-?\d+),(?:NULL|-?\d+)\)"
-)
-
-
 def iter_linktarget(path: str) -> Iterator[tuple[int, int, str]]:
     """Yield (lt_id, lt_namespace, title) for every row of `linktarget`."""
     for line in iter_insert_lines(path, "linktarget"):
@@ -129,18 +117,6 @@ def iter_categorylinks(path: str) -> Iterator[tuple[int, str, int]]:
         m = _RE_CATEGORYLINKS.match(line)
         if m:
             yield int(m.group(1)), m.group(2), int(m.group(3))
-
-
-def iter_geo_tags(path: str) -> Iterator[tuple[int, str, bool, str | None, str | None]]:
-    """Yield (gt_page_id, gt_globe, gt_primary, gt_country, gt_region) for
-    every row of `geo_tags`. gt_country/gt_region are None when untagged
-    (common for globe != 'earth' or when no state/country breakdown was
-    recorded)."""
-    for line in iter_insert_lines(path, "geo_tags"):
-        m = _RE_GEO_TAGS.match(line)
-        if m:
-            page_id, globe, primary, country, region = m.groups()
-            yield int(page_id), globe, primary == "1", country, region
 
 
 def iter_pagelinks(path: str) -> Iterator[tuple[int, int, int]]:

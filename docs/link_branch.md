@@ -31,48 +31,39 @@ Consequences:
 ### 1.2 Arizona is a category-traversal corpus
 
 The overview describes Arizona as geotagged articles unioned with a category
-traversal. The corpus every stage uses, `data/processed/arizona.page_ids.txt`,
-does not include that union:
-
-- only **137** of its 1,455 articles are in the geotagged list
-- `collect_arizona_geotagged.py` writes the union to a separate file,
-  `arizona_combined.page_ids.txt` (2,842 articles before filtering), which no
-  later stage reads (`lib/corpora.py` points at `arizona.page_ids.txt`)
-- 1,335 of the 1,472 geotagged articles are therefore missing
-
-**Decision:** keep the current corpus and describe `arizona` as a
-**category-traversal corpus**. Do not describe it as geotagged. The geotag
-union is not used.
+traversal. The corpus used here is the category traversal only: **137** of its
+1,455 articles are among the 1,472 articles geotagged in Arizona. Describe
+`arizona` as a **category-traversal corpus**, not as geotagged.
 
 ---
 
 ## 2. Pipeline
 
 ```
-python scripts/build_link_graph.py                      # pagelinks -> {corpus}.edges.tsv   (~2 h)
-python scripts/split_link_sources.py                    # body / nav split                  (~35 min)
-python scripts/split_link_sources.py --cached-titles    #   same, reusing the title map     (~5 min)
-python scripts/audit_link_split.py                      # what is in "nav"
-python scripts/detect_link_communities.py --source body # also: both, nav
-python scripts/leiden_stability.py                      # 20 seeds, graph stats, participation
-python scripts/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
-python scripts/link_robustness.py                       # link removal, Infomap (~85 min)
-python scripts/navbox_effect.py                         # what navbox links change (~30 min)
-python scripts/consensus_builds.py                      # five consensus builds per corpus and source (~35 min)
-python scripts/compare_partitions.py                    # text vs link agreement, single Leiden runs
-python scripts/consensus_agreement.py                   # the same on consensus partitions (~5 min)
-python scripts/divergence_index.py                      # Arizona; --source, --corpus
-python scripts/divergence_sensitivity.py                # how the rankings move with settings
-python scripts/divergence_statistics.py                 # significance and factors, all corpora (~15 min)
+python scripts/links/build_link_graph.py                      # pagelinks -> {corpus}.edges.tsv   (~2 h)
+python scripts/links/split_link_sources.py                    # body / nav split                  (~35 min)
+python scripts/links/split_link_sources.py --cached-titles    #   same, reusing the title map     (~5 min)
+python scripts/links/audit_link_split.py                      # what is in "nav"
+python scripts/links/detect_link_communities.py --source body # also: both, nav
+python scripts/links/leiden_stability.py                      # 20 seeds, graph stats, participation
+python scripts/links/link_community_analysis.py               # random graphs, consensus, resolution (~75 min)
+python scripts/links/link_robustness.py                       # link removal, Infomap (~85 min)
+python scripts/links/navbox_effect.py                         # what navbox links change (~30 min)
+python scripts/links/consensus_builds.py                      # five consensus builds per corpus and source (~35 min)
+python scripts/divergence/compare_partitions.py               # text vs link agreement, single Leiden runs
+python scripts/divergence/consensus_agreement.py              # the same on consensus partitions (~5 min)
+python scripts/divergence/divergence_index.py                 # Arizona; --source, --corpus
+python scripts/divergence/divergence_sensitivity.py           # how the rankings move with settings
+python scripts/divergence/divergence_statistics.py            # significance and factors, all corpora (~15 min)
 ```
 
-`compare_partitions.py`, `consensus_agreement.py` and `divergence_index.py` need
-the text pipeline's features and clusters (`scripts/text_based_clustering/`). Outputs live under
+The scripts in `scripts/divergence/` need the text pipeline's features and
+clusters ([text_branch.md](text_branch.md)). Outputs live under
 `data/derived/` (not committed).
 
-Tests: `scripts/lib/test_sql_dump.py`, `scripts/test_split_link_sources.py`,
-`scripts/test_link_analysis.py`, `scripts/test_link_communities.py`,
-`scripts/test_compare_partitions.py`.
+Tests: `tests/test_sql_dump.py`, `tests/test_split_link_sources.py`,
+`tests/test_link_analysis.py`, `tests/test_link_communities.py`,
+`tests/test_compare_partitions.py`.
 
 ### Graph construction
 
@@ -414,7 +405,7 @@ and `agreement_summary.tsv`).
 
 ---
 
-## 7. Arizona divergence index (first version)
+## 7. Arizona divergence index
 
 `divergence_index.py` computes three definitions (see its docstring). Body
 links, consensus builds at resolution 1.0, 1,185 linked articles, ranking the
@@ -616,10 +607,12 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ---
 
-## 8. Not yet done
+## 8. Open items
 
-- Text vectors that use the full article with SBERT (chunked), to settle the
-  lead-versus-full-text dependence in 7.2.
-- Text-side seed variation (UMAP, k-means) in the agreement ranges.
-- The overview's optional items: taxonomy audit, Level 4 resampling, Wiki-CS
-  check.
+- The significance test of 7.2 has not been run with SBERT vectors of the full
+  article (chunked), which would help settle its dependence on lead against
+  full text.
+- The agreement ranges of section 6 do not include text-side seed variation
+  (UMAP, k-means). [method_comparison.md](method_comparison.md) measures it
+  separately.
+- The overview's optional taxonomy audit and Wiki-CS check have not been done.

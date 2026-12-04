@@ -1,0 +1,111 @@
+# Where Text and Links Disagree
+
+Topological-semantic divergence in cross-domain Wikipedia corpora.
+
+Wikipedia articles can be grouped by what they say or by what they link to.
+This project builds both groupings for five corpora, measures how far they
+agree, and asks which articles and which properties account for the difference.
+Text pipelines read only text and link pipelines read only links.
+
+## Corpora
+
+| Corpus | Articles | Source |
+| :--- | ---: | :--- |
+| `arizona` | 1,455 | category traversal |
+| `computer_science` | 1,597 | category traversal |
+| `literature` | 1,424 | category traversal |
+| `vital_level_3` | 999 | Vital Articles, Level 3 |
+| `vital_level_4` | 1,500 | uniform sample of Vital Articles, Level 4 (154 shared with Level 3) |
+
+Built from the enwiki 2026-09-01 dump. The page-ID lists are in
+`data/processed/`.
+
+## Main results
+
+- Text clusters and consensus link communities agree moderately: adjusted
+  mutual information (AMI) from 0.38 (Arizona) to 0.57 (literature).
+- Across many pipelines asked for 15 clusters, text against links (median AMI
+  0.25-0.47) differs more than most single changes of method, though not more
+  than every one ([method comparison](docs/method_comparison.md)).
+- Divergence goes most consistently with bridging several communities. Few individual
+  articles diverge beyond chance under every text representation
+  ([link analysis](docs/link_branch.md), section 7.2).
+
+## Layout
+
+```
+data/processed/                page-ID list of each corpus
+docs/                          methods, results and limits
+scripts/corpus/                dump download, corpus construction, article text
+scripts/text/                  cleaning, features, projections, text clustering
+scripts/links/                 link graphs, communities, robustness
+scripts/divergence/            text-link agreement and per-article divergence
+scripts/methods/               sensitivity of the groupings to method choices
+scripts/lib/                   shared code
+scripts/interactive_explorer/  browser view of the text clusters, for presentation
+tests/                         checks of the analysis code on inputs with known answers
+```
+
+`data/raw/` (the dump) and `data/derived/` (everything the scripts produce) are
+not committed.
+
+## Setup
+
+Python 3.12.
+
+```
+python3 -m venv .venv
+.venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu   # without an NVIDIA GPU
+.venv/bin/pip install -r requirements.txt
+```
+
+The block models in `scripts/methods/` also need
+[graph-tool](https://graph-tool.skewed.de), which pip cannot install. A separate
+conda-forge environment with `graph-tool numpy scipy` is enough.
+
+## Reproducing
+
+Run from the repository root with the environment active. The dump is tens of
+gigabytes, and the full sequence takes more than a day on eight cores.
+
+**1. Data**
+
+```
+bash   scripts/corpus/download_dump.sh
+python scripts/corpus/extract_article_text.py
+```
+
+The committed page-ID lists make rebuilding the corpora unnecessary. To rebuild
+them, run these from `scripts/corpus/`, in this order:
+`build_category_index.py`, `grow_category_corpus.py` (once per category corpus),
+`collect_vital_articles.py` (reads the live Wikipedia API),
+`filter_corpora.py` and `sample_vital_level_4.py`.
+
+**2. Text clusters** ([details](docs/text_branch.md))
+
+```
+python scripts/text/batch_clean_text.py
+python scripts/text/extract_svd.py
+python scripts/text/extract_sbert.py
+python scripts/text/project_umap.py
+python scripts/text/run_clustering.py
+python scripts/text/plot_umap.py
+```
+
+**3. Link communities and divergence** ([details](docs/link_branch.md), section 2)
+
+**4. Method comparison** ([details](docs/method_comparison.md))
+
+## Tests
+
+```
+for t in tests/test_*.py; do python "$t" || break; done
+```
+
+`tests/test_blockmodel_fit.py` needs the graph-tool interpreter. The
+`scripts/text/check_*.py` scripts check the text pipeline's outputs on the real
+data.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

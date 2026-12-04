@@ -699,6 +699,8 @@
         const vp = getViewport();
         cameraX -= dx / vp.currentScale;
         cameraY += dy / vp.currentScale;
+        hoveredPoint = null;
+        hoveredScreen = null;
 
         render();
         tooltip.style.opacity = "0";
@@ -772,6 +774,9 @@
       if (newZoom === zoom) return;
 
       zoom = newZoom;
+      hoveredPoint = null;
+      hoveredScreen = null;
+      tooltip.style.opacity = "0";
 
       const vpAfter = getViewport();
       cameraX = dataBefore[0] - (mx - vpAfter.cssW / 2) / vpAfter.currentScale;
