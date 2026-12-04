@@ -1,0 +1,11 @@
+corpus	source	resolution	threshold	ami_with_default	communities_ge5	converged
+arizona	body	1.0	0.3000	0.9978	11	1
+arizona	body	1.0	0.7000	0.9748	14	1
+computer_science	body	0.75	0.3000	0.9863	9	1
+computer_science	body	0.75	0.7000	0.9868	11	1
+literature	body	1.25	0.3000	0.9437	16	1
+literature	body	1.25	0.7000	0.9147	24	1
+vital_level_3	body	1.0	0.3000	0.9694	4	1
+vital_level_3	body	1.0	0.7000	0.8342	6	1
+vital_level_4	body	1.25	0.3000	0.8478	8	1
+vital_level_4	body	1.25	0.7000	0.8382	18	1

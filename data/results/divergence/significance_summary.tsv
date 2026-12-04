@@ -1,0 +1,6 @@
+corpus	resolution	n_tested	ndi_partition_cell_share	significant_sbert	significant_svd	significant_svd_lead	significant_both	both_expected_if_unrelated	min_degree_among_significant	list_pages	list_pages_significant_sbert	list_pages_significant_svd	list_pages_significant_svd_lead
+arizona	1.0	1185	0.998	18	9	12	1	0.1	2	74	10	2	9
+computer_science	0.75	1332	1.000	11	14	4	5	0.1	7	24	1	1	1
+literature	1.25	1067	0.995	11	9	13	4	0.1	6	104	3	2	5
+vital_level_3	1.0	999	0.993	118	71	81	47	8.4	16	0	0	0	0
+vital_level_4	1.25	1495	0.974	44	37	30	18	1.1	6	0	0	0	0

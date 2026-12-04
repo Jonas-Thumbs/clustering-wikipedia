@@ -1,0 +1,11 @@
+corpus	representation	n	k_bic	k_icl	k_cv	k_prediction_strength	at_grid_edge
+arizona	svd	1455	70	70	150	2	cv
+arizona	sbert	1455	20	20	70	2	
+computer_science	svd	1597	60	60	120	3	
+computer_science	sbert	1597	18	18	50	3	
+literature	svd	1424	35	35	120	1	
+literature	sbert	1424	18	18	60	1	
+vital_level_3	svd	999	50	50	120	2	
+vital_level_3	sbert	999	15	15	40	2	
+vital_level_4	svd	1500	60	60	150	2	cv
+vital_level_4	sbert	1500	20	20	60	2	

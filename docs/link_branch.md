@@ -55,6 +55,9 @@ python scripts/divergence/consensus_agreement.py              # the same on cons
 python scripts/divergence/divergence_index.py                 # Arizona; --source, --corpus
 python scripts/divergence/divergence_sensitivity.py           # how the rankings move with settings
 python scripts/divergence/divergence_statistics.py            # significance and factors, all corpora (~15 min)
+python scripts/methods/method_features.py --only minilm       # SBERT vectors of whole articles
+python scripts/divergence/full_article_significance.py        # significance with those vectors
+python scripts/divergence/text_side_variation.py              # text-side seeds, cluster counts, granularity
 ```
 
 The scripts in `scripts/divergence/` need the text pipeline's features and
@@ -63,7 +66,7 @@ clusters ([text_branch.md](text_branch.md)). Outputs live under
 
 Tests: `tests/test_sql_dump.py`, `tests/test_split_link_sources.py`,
 `tests/test_link_analysis.py`, `tests/test_link_communities.py`,
-`tests/test_compare_partitions.py`.
+`tests/test_compare_partitions.py`, `tests/test_results_analysis.py`.
 
 ### Graph construction
 
@@ -549,7 +552,8 @@ degree bins (FDR across factors). With SBERT on title and lead:
 
 - Participation is higher among significant articles in computer science, Level
   3 and Level 4 (q ≤ 0.0014), not clearly in Arizona (q = 0.11) or literature
-  (q = 0.17).
+  (q = 0.17). This split between corpora does not carry over to every text
+  representation (`full_article_groups.tsv`).
 - Navbox-only share is not significantly higher among significant articles in
   any corpus.
 - Arizona's significant articles are more often list pages (56% against 17%
@@ -593,9 +597,10 @@ communities) is the community-based property most consistently tied to
 text-link divergence: positive in all 15 regressions at the selected
 resolutions and in every corpus from resolution 1.0 up. With SBERT on title and
 lead it is also clearly higher among significant articles in computer science,
-Level 3 and Level 4, though not in Arizona or literature. Betweenness, a
-related measure, is positive in 14 of 15 regressions. Some association is
-expected, since an article linking into
+Level 3 and Level 4, though not in Arizona or literature; other text
+representations do not divide the corpora in the same way
+(`full_article_groups.tsv`). Betweenness, a related measure, is positive in 14
+of 15 regressions. Some association is expected, since an article linking into
 several communities tends to link to more varied text. There is no sign that
 navbox-heavy neighbourhoods drive divergence of body links, and no consistent
 sign for hubs or ambiguous articles. These are associations, not causes.
@@ -611,10 +616,8 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ## 8. Open items
 
-- The significance test of 7.2 has not been run with SBERT vectors of the full
-  article (chunked), which would help settle its dependence on lead against
-  full text.
-- The agreement ranges of section 6 do not include text-side seed variation
-  (UMAP, k-means). [method_comparison.md](method_comparison.md) measures it
-  separately.
+- The intervals of section 6 do not include text-side seed variation. Intervals
+  and corpus differences that do are in
+  `data/results/agreement/text_seed_summary.tsv` and `text_seed_pairs.tsv`
+  (`text_side_variation.py`).
 - The overview's optional taxonomy audit and Wiki-CS check have not been done.

@@ -68,6 +68,14 @@ read this as indicative.
 How much the choice of reduction, representation and algorithm moves the
 clusters is measured in [method_comparison.md](method_comparison.md).
 
+### Criteria for the number of clusters
+
+`select_k.py` evaluates BIC, ICL, cross-validated likelihood (all of a mixture
+of von Mises-Fisher distributions) and prediction strength over K, on the
+unit-length SVD and SBERT vectors. It reads no link data. Its docstring gives
+the definitions; the tables are `data/results/clusters/` and the figure is
+[k_criteria](figures/k_criteria.png).
+
 ## 4. Running it
 
 ```
@@ -77,6 +85,7 @@ python scripts/text/extract_sbert.py
 python scripts/text/project_umap.py
 python scripts/text/run_clustering.py
 python scripts/text/plot_umap.py
+python scripts/text/select_k.py                 # after the two extract scripts
 python scripts/text/run_highdim_clustering.py   # optional, after project_umap.py
 ```
 
@@ -85,4 +94,5 @@ python scripts/text/run_highdim_clustering.py   # optional, after project_umap.p
 [README](../scripts/interactive_explorer/README.md).
 
 Output checks: `check_text_cleaning.py`, `check_features.py`,
-`check_clustering.py`, `check_visualization.py`.
+`check_clustering.py`, `check_visualization.py`. Test of the criteria in `select_k.py`:
+`tests/test_select_k.py`.

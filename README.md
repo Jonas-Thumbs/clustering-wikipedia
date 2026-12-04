@@ -35,12 +35,14 @@ Built from the enwiki 2026-09-01 dump. The page-ID lists are in
 
 ```
 data/processed/                page-ID list of each corpus
+data/results/                  result tables, enough to redraw the figures
 docs/                          methods, results and limits
 scripts/corpus/                dump download, corpus construction, article text
 scripts/text/                  cleaning, features, projections, text clustering
 scripts/links/                 link graphs, communities, robustness
 scripts/divergence/            text-link agreement and per-article divergence
 scripts/methods/               sensitivity of the groupings to method choices
+scripts/figures/               export of the result tables and the figures
 scripts/lib/                   shared code
 scripts/interactive_explorer/  browser view of the text clusters, for presentation
 tests/                         checks of the analysis code on inputs with known answers
@@ -48,6 +50,28 @@ tests/                         checks of the analysis code on inputs with known 
 
 `data/raw/` (the dump) and `data/derived/` (everything the scripts produce) are
 not committed.
+
+## Figures
+
+The figures in `docs/figures/` can be redrawn from the committed tables alone:
+
+```
+python scripts/figures/result_figures.py
+```
+
+| Figure | Shows |
+| :--- | :--- |
+| [corpus_overview](docs/figures/corpus_overview.png) | text lengths and link degrees after preprocessing |
+| [agreement_by_resolution](docs/figures/agreement_by_resolution.png) | text-link agreement across Leiden resolutions |
+| [agreement_by_link_source](docs/figures/agreement_by_link_source.png) | body, all and navbox links |
+| [text_seed_variation](docs/figures/text_seed_variation.png) | agreement over seeds of the text pipeline |
+| [cluster_count](docs/figures/cluster_count.png) | K-means at other numbers of clusters |
+| [k_criteria](docs/figures/k_criteria.png) | statistical criteria for the number of text clusters |
+| [granularity](docs/figures/granularity.png) | text clusters matched in number to link communities |
+| [significant_articles](docs/figures/significant_articles.png) | articles diverging beyond chance, per text representation |
+| [divergent_participation](docs/figures/divergent_participation.png) | their participation against degree-matched articles |
+| [factor_coefficients](docs/figures/factor_coefficients.png) | what goes with divergence |
+| [method_choices_k15](docs/figures/method_choices_k15.png) | method choices against the text-link difference |
 
 ## Setup
 
@@ -90,11 +114,21 @@ python scripts/text/extract_sbert.py
 python scripts/text/project_umap.py
 python scripts/text/run_clustering.py
 python scripts/text/plot_umap.py
+python scripts/text/select_k.py
 ```
 
 **3. Link communities and divergence** ([details](docs/link_branch.md), section 2)
 
 **4. Method comparison** ([details](docs/method_comparison.md))
+
+**5. Result tables and figures**, after steps 2 to 4
+
+```
+python scripts/figures/export_results.py
+python scripts/figures/result_figures.py
+```
+
+`method_choices_k15.png` is drawn by step 4.
 
 ## Tests
 
