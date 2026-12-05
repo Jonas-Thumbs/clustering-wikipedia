@@ -1,0 +1,1333 @@
+page_id	title	degree	ndi_percentile_sbert_full	p	q	significant_sbert_full	significant_sbert	significant_svd	significant_svd_lead
+5323	Computer science	287	0.2913	1e-15	1.332e-12	1	1	1	1
+2321845	Journal of the ACM	12	0.5212	3.64605e-11	2.42827e-08	1	1	1	0
+49855806	List of computer science journals	175	0.1622	9.44596e-11	4.19401e-08	1	0	1	1
+328784	Computer scientist	41	0.2598	1.43481e-09	4.77792e-07	1	1	1	0
+291161	Communications of the ACM	21	0.2969	3.61621e-07	9.63358e-05	1	1	1	1
+24562121	Proceedings of the IEEE	7	0.4677	3.1437e-06	0.000697902	1	1	0	0
+6834	List of computer scientists	29	0.2238	1.42741e-05	0.00271616	1	1	0	0
+14539	Internet	82	0.1541	3.11589e-05	0.00518795	1	1	0	0
+5783	Computer program	42	0.1852	5.18589e-05	0.00767512	1	0	0	0
+1976484	IEEE Transactions on Information Theory	17	0.2567	7.14441e-05	0.00951636	1	0	1	0
+2091393	Fault tolerance	21	0.2337	8.085e-05	0.0097902	1	1	1	0
+57143357	Glossary of computer science	36	0.1887	0.000107429	0.0119246	1	0	1	1
+5309	Software	66	0.1514	0.000244412	0.0250429	1	0	1	0
+24064318	Journal of Computer and System Sciences	6	0.3737	0.000341243	0.0324668	1	0	1	0
+2817883	Theoretical Computer Science (journal)	9	0.2749	0.00126179	0.112047	0	0	1	0
+1230724	SIAM Journal on Computing	9	0.2707	0.00148623	0.11645	0	0	0	0
+46630	Embedded system	96	0.1284	0.00145084	0.11645	0	1	0	0
+24559562	ACM Computing Surveys	10	0.2274	0.00525466	0.388845	0	0	0	0
+20593462	Polynomial identity testing	3	0.3634	0.00820354	0.546356	0	0	0	0
+24659135	Computer Pioneer Award	8	0.2361	0.0079986	0.546356	0	1	0	0
+74959009	Xiaoming Liu	4	0.3143	0.00872686	0.553532	0	0	0	0
+56825414	Nigel A. L. Clarke	1	0.6902	0.00972706	0.588929	0	0	0	0
+21808348	Computer hardware	51	0.1314	0.0104204	0.603478	0	0	0	0
+24600319	FITkit (hardware)	1	0.6323	0.0133566	0.611855	0	0	0	0
+14831122	ACM Software System Award	2	0.4256	0.0129389	0.611855	0	0	0	0
+22774583	IEEE Systems, Man, and Cybernetics Society	2	0.4165	0.0142399	0.611855	0	0	0	0
+11403316	Compressed sensing	3	0.3368	0.013002	0.611855	0	0	0	0
+2741628	The Computer Journal	3	0.3321	0.0142073	0.611855	0	0	0	0
+2977079	Paris Kanellakis Award	5	0.2684	0.0125646	0.611855	0	0	0	0
+46150	Lua	18	0.1669	0.0136521	0.611855	0	0	0	0
+23997153	Informatics	38	0.1375	0.0133636	0.611855	0	0	0	0
+22231261	Sum of radicals	1	0.6150	0.0158246	0.64146	0	0	0	0
+1962417	Szemerédi regularity lemma	5	0.2579	0.015892	0.64146	0	0	0	0
+52391799	Recurse Center	1	0.5872	0.018583	0.728018	0	0	0	0
+34514105	Multiparty communication complexity	5	0.2478	0.0198457	0.755269	0	0	1	0
+50329	Communication complexity	14	0.1709	0.020762	0.768194	0	0	1	0
+6328175	Hume (programming language)	2	0.3812	0.0218289	0.78584	0	0	0	0
+551666	IBM Research	10	0.1864	0.0237641	0.832993	0	0	0	0
+2998794	Direct numerical control	2	0.3568	0.0275641	0.890108	0	0	0	0
+15034	USC Information Sciences Institute	9	0.1887	0.0273088	0.890108	0	1	0	0
+64750	Computer language	11	0.1761	0.0280665	0.890108	0	0	0	0
+14773	Information theory	143	0.1042	0.0278015	0.890108	0	0	0	0
+2672495	Swedish Institute of Computer Science	5	0.2292	0.0297433	0.92135	0	0	0	0
+43109752	T. H. Tse	7	0.2015	0.0305628	0.925219	0	0	0	0
+7691807	Context-aware pervasive systems	1	0.4759	0.0319396	0.945412	0	0	0	0
+18302417	Microwave Imaging Radiometer with Aperture Synthesis	1	0.4451	0.0377468	1	0	0	0	0
+1942195	Local Management Interface	1	0.4361	0.0397793	1	0	0	0	0
+53074566	Clarisse Iribagiza	1	0.4053	0.0463124	1	0	0	0	0
+53721064	Biao Chen	1	0.3767	0.0528455	1	0	0	0	0
+32003011	Michael S. Montalbano	1	0.3707	0.0541521	1	0	0	0	0
+76162223	Hierarchical navigable small world	1	0.3692	0.0544425	1	0	0	0	0
+62502407	Smart Cities (journal)	1	0.3647	0.0560395	1	0	0	0	0
+13478498	Digital Preservation Award	1	0.3609	0.0570557	1	0	0	0	0
+55204063	Frontiers of Computer Science	1	0.3421	0.0625726	1	0	0	0	0
+1655770	PBASIC	2	0.3289	0.0363987	1	0	0	0	0
+82357651	Andrew R. Barron (statistician)	1	0.3150	0.0707027	1	0	0	0	0
+8487132	Diploma in Computer Science	2	0.3068	0.0460684	1	0	0	0	0
+22666143	European Master on Software Engineering	1	0.2992	0.0744774	1	0	0	0	0
+76306216	Bianca Schroeder	1	0.2977	0.0752033	1	0	0	0	0
+39348319	App Academy	2	0.2910	0.0531089	1	0	0	0	0
+10795520	National Centre for Text Mining	1	0.2872	0.079849	1	0	0	0	0
+1425916	Fulkerson Prize	2	0.2692	0.0649106	1	0	0	0	0
+1041739	Lebedev Institute of Precision Mechanics and Computer Engineering	1	0.2602	0.0905923	1	0	0	0	0
+30206866	Altos 586	1	0.2571	0.0923345	1	0	0	0	0
+19402211	Reliable multicast	2	0.2530	0.0737511	1	0	0	0	0
+8899175	The COED Project	1	0.2406	0.100174	1	0	0	0	0
+506420	Solomon Kullback	3	0.2391	0.0580323	1	0	0	0	0
+46347117	P4 (programming language)	3	0.2298	0.0654926	1	0	0	0	0
+504195	Tony Kent Strix award	1	0.2293	0.106272	1	0	0	0	0
+47082550	Information Systems (journal)	3	0.2283	0.0667503	1	0	0	0	0
+61957443	Constraints (journal)	1	0.2278	0.107288	1	0	0	0	0
+12953419	Journal of Communications and Networks	2	0.2271	0.0925198	1	0	0	0	0
+76975269	Turkish Journal of Electrical Engineering and Computer Sciences	1	0.2248	0.109756	1	0	0	0	0
+28609594	Information Services & Use	2	0.2222	0.0969416	1	0	0	0	0
+54318000	ACM Transactions on Applied Perception	1	0.2218	0.111643	1	0	0	0	0
+12568283	Consolidated Tape Association	1	0.2195	0.112805	1	0	0	0	0
+43630513	Erdős–Rényi Prize	2	0.2192	0.099523	1	0	0	0	0
+87045	Journal of Cryptology	4	0.2190	0.0537882	1	0	0	0	0
+76021092	Alex Pothen	2	0.2184	0.100148	1	0	0	0	0
+23701775	Performance Evaluation	2	0.2158	0.102353	1	0	0	0	0
+79316010	Patrick Valduriez	1	0.2150	0.115128	1	0	0	0	0
+9115050	MIT Department of Electrical Engineering and Computer Science	4	0.2094	0.0630379	1	0	0	0	0
+30864970	Principle of least privilege	6	0.2045	0.0372562	1	0	0	0	0
+73852586	Ashish Vaswani	1	0.2030	0.122096	1	0	0	0	0
+7672525	Donald Bren School of Information and Computer Sciences	4	0.2028	0.0702562	1	0	0	0	0
+58817421	History of cloud computing	3	0.2008	0.0947444	1	0	0	0	0
+198856	Lego Mindstorms	5	0.1967	0.0589859	1	0	0	0	0
+238725	Loebner Prize	3	0.1930	0.103743	1	0	0	0	0
+2576553	United Nations University Institute in Macau	4	0.1929	0.0824278	1	0	0	0	0
+12986427	Central Computer and Telecommunications Agency	2	0.1906	0.125781	1	0	0	0	0
+10321866	Etienne Vermeersch	1	0.1902	0.131243	1	0	0	0	0
+17422681	Presence: Teleoperators & Virtual Environments	3	0.1882	0.109774	1	0	0	0	0
+3207976	First Monday (journal)	5	0.1880	0.0701603	1	0	0	0	0
+55552548	Ethics and Information Technology	1	0.1880	0.133566	1	0	0	0	0
+25607464	International Journal of Innovation and Technology Management	2	0.1872	0.129549	1	0	0	0	0
+44479997	International Journal of Advanced Computer Technology	2	0.1857	0.131198	1	0	0	0	0
+61049743	Zig (programming language)	5	0.1830	0.077235	1	0	0	0	0
+18945682	Dexter Kozen	4	0.1829	0.0958494	1	0	0	0	0
+82524829	Journal of Computer Virology and Hacking Techniques	1	0.1827	0.138502	1	0	0	0	0
+39039164	Nerode Prize	1	0.1820	0.139228	1	0	0	0	0
+20236074	Information–action ratio	1	0.1774	0.144164	1	0	0	0	0
+33494433	Library and information scientist	1	0.1774	0.144164	1	0	0	0	0
+47341349	University of Maryland College of Computer, Mathematical, and Natural Sciences	9	0.1774	0.0387963	1	0	0	1	0
+57763003	Broadcast, unknown-unicast and multicast traffic	2	0.1771	0.141188	1	0	0	0	0
+76307965	Virtual Reality (journal)	2	0.1763	0.142126	1	0	0	0	0
+10306321	Harvard John A. Paulson School of Engineering and Applied Sciences	3	0.1749	0.127587	1	0	0	0	0
+1445706	Automotive navigation system	4	0.1729	0.111361	1	0	0	0	0
+66924839	Denny Vrandečić	2	0.1729	0.146035	1	0	0	0	0
+81074814	Virtual Switching System	5	0.1726	0.0935781	1	0	0	0	0
+57711620	Levchin Prize	5	0.1723	0.0940914	1	0	0	0	0
+3446141	Association for Automated Reasoning	1	0.1714	0.149681	1	0	0	0	0
+82675454	IEEE Transactions on Circuits and Systems for Video Technology	1	0.1714	0.149681	1	0	0	0	0
+83378620	Logistics Functional Area Services	1	0.1714	0.149681	1	0	0	0	0
+49252625	ONOS	2	0.1707	0.149172	1	0	0	0	0
+24647426	ACM Computing Reviews	11	0.1682	0.0372183	1	0	0	0	0
+24210628	ReCALL (journal)	2	0.1650	0.155647	1	0	0	0	0
+524425	Computer science and engineering	8	0.1643	0.0669246	1	0	0	0	0
+72964010	Internet Histories	3	0.1632	0.145614	1	0	0	0	0
+5721283	Journal of Machine Learning Research	7	0.1623	0.0821308	1	0	0	0	0
+39399077	Network virtualization platform	2	0.1617	0.159882	1	0	0	0	0
+2202360	TUGboat	1	0.1609	0.159553	1	0	0	0	0
+61213249	Distill (journal)	2	0.1609	0.160773	1	0	0	0	0
+2613978	IEEE Annals of the History of Computing	6	0.1608	0.0995567	1	0	0	0	0
+349732	Download	7	0.1604	0.0860069	1	0	0	0	0
+41435368	VyOS	3	0.1589	0.152944	1	0	0	0	0
+27384375	Han Vinck	4	0.1575	0.139881	1	0	0	0	0
+58106220	Journal of Open Source Software	2	0.1571	0.16565	1	0	0	0	0
+65776	Metcalfe's law	3	0.1569	0.156531	1	0	0	0	0
+17017917	Software studies	5	0.1567	0.124322	1	0	0	0	0
+22580	OSGi	8	0.1560	0.0831505	1	0	0	0	0
+75556122	Ryan O'Donnell (computer scientist)	2	0.1556	0.1675	1	0	0	0	0
+32177562	Ulam's game	2	0.1553	0.167992	1	0	0	0	0
+16713346	West Bridge	1	0.1549	0.164925	1	0	0	0	0
+47902	Upload	11	0.1542	0.0599882	1	0	0	0	0
+21310186	History of compiler construction	9	0.1538	0.0776244	1	0	0	0	0
+23814141	Journal of Cheminformatics	1	0.1526	0.168118	1	0	0	0	0
+46358894	IEEE Transactions on Fuzzy Systems	2	0.1526	0.171468	1	0	0	0	0
+58957288	RSA Award for Excellence in Mathematics	6	0.1518	0.119716	1	0	0	0	0
+35019705	German Informatics Society	8	0.1517	0.09292	1	0	0	0	0
+434274	MIT Computer Science and Artificial Intelligence Laboratory	15	0.1503	0.0439379	1	0	0	0	0
+81694302	Marc Najork	4	0.1502	0.155017	1	0	0	0	0
+10265773	Sergio Verdú	5	0.1496	0.140162	1	0	0	0	0
+77340579	Marco Aiello	2	0.1492	0.176312	1	0	0	0	0
+61606112	Tim Kindberg	2	0.1481	0.178057	1	0	0	0	0
+36370601	Pattern Recognition Letters	3	0.1471	0.174935	1	0	0	0	0
+54265281	International Journal on Semantic Web and Information Systems	2	0.1459	0.181662	1	0	0	0	0
+79926342	ACM Transactions on the Web	2	0.1459	0.181662	1	0	0	0	0
+4941539	Multiseat configuration	5	0.1456	0.149968	1	0	0	0	0
+1178118	BCS Lovelace Medal	4	0.1453	0.165787	1	0	0	0	0
+2289394	Research Institute of Computer Science and Random Systems	5	0.1451	0.151101	1	0	0	0	0
+21537420	BMC Medical Informatics and Decision Making	1	0.1451	0.176249	1	0	0	0	0
+75557877	Geoffrey Gordon (computer scientist)	2	0.1451	0.182982	1	0	0	0	0
+49691884	IEEE Transactions on Learning Technologies	2	0.1444	0.184469	1	0	0	0	0
+7612776	SDEP	2	0.1440	0.185177	1	0	0	0	0
+48539749	Wojciech Szpankowski	3	0.1431	0.182828	1	0	0	0	0
+25602338	Sidney Fernbach Award	3	0.1414	0.186413	1	0	0	0	0
+47794187	International Journal of Modelling and Simulation	2	0.1402	0.191379	1	0	0	0	0
+25606743	International Journal of Cooperative Information Systems	2	0.1383	0.194197	1	0	0	0	0
+81978237	Nym Technologies	10	0.1341	0.122339	1	0	0	0	0
+6842051	Scientific Research Institute of System Development	2	0.1335	0.202108	1	0	0	0	0
+6397737	Journal of Web Semantics	2	0.1316	0.20537	1	0	0	0	0
+59613436	IET Information Security	1	0.1316	0.189895	1	0	0	0	0
+4756951	Canadian Information Processing Society	5	0.1314	0.189109	1	0	0	0	0
+5508085	Theory of Computing	1	0.1308	0.190912	1	0	0	0	0
+53772671	Hani Hagras	1	0.1308	0.190912	1	0	0	0	0
+71165099	Secure element	2	0.1305	0.207375	1	0	0	0	0
+11360576	International Journal of Wireless Information Networks	2	0.1301	0.208084	1	0	0	0	0
+832032	Open Programming Language	6	0.1296	0.182858	1	0	0	0	0
+31698050	Homomorphic signatures for network coding	4	0.1286	0.207479	1	0	0	0	0
+19424800	UniPro	5	0.1280	0.199828	1	0	0	0	0
+19714462	IET Mountbatten Medal	2	0.1274	0.212913	1	0	0	0	0
+67160348	Flajolet Lecture Prize	3	0.1273	0.216991	1	0	0	0	0
+43074177	Cybernetics and Human Knowing	2	0.1263	0.215052	1	0	0	0	0
+47790413	Pedro Domingos	5	0.1257	0.207042	1	0	0	0	0
+24854746	UNI/O	2	0.1252	0.217229	1	0	0	0	0
+28106767	The Imaging Science Journal	2	0.1248	0.217988	1	0	0	0	0
+3842768	Network on a chip	8	0.1240	0.18105	1	0	0	0	0
+286550	Safety-critical system	8	0.1238	0.181814	1	0	0	0	0
+35685954	Generalized distributive law	2	0.1237	0.220231	1	0	0	0	0
+43501035	International Association for Pattern Recognition	5	0.1236	0.213901	1	0	0	0	0
+8339	Domain Name System	25	0.1233	0.0760771	1	0	0	0	0
+27311945	Journal of Logic and Computation	4	0.1233	0.222533	1	0	0	0	0
+71628105	Glossary of quantum computing	6	0.1226	0.207404	1	0	0	0	0
+1656850	Object Process Methodology	4	0.1218	0.227051	1	0	0	0	0
+8098043	ALGOL Bulletin	3	0.1213	0.231837	1	0	0	0	0
+47189756	Department of Electrical and Computer Engineering (Rice University)	2	0.1192	0.229563	1	0	0	0	0
+33352815	Interactions of actors theory	3	0.1180	0.240189	1	0	0	0	0
+29054819	Minds and Machines	3	0.1170	0.242809	1	0	0	0	0
+24039538	List of wireless sensor nodes	4	0.1164	0.244064	1	0	0	0	0
+190851	Message switching	3	0.1158	0.246089	1	0	0	0	0
+32170882	ACM Transactions on Programming Languages and Systems	3	0.1158	0.246089	1	0	0	0	0
+33061737	International Journal of High Performance Computing Applications	3	0.1158	0.246089	1	0	0	0	0
+185529	Scalability	13	0.1152	0.179285	1	0	0	0	0
+21176677	Computer Networks (journal)	2	0.1150	0.238537	1	0	0	0	0
+60644	Peripheral	20	0.1147	0.140604	1	0	0	0	0
+2817568	Marconi Prize	3	0.1138	0.251538	1	0	0	0	0
+3136832	Grammar-based code	2	0.1128	0.243834	1	0	0	0	0
+40556829	Secondary School Mathematics Curriculum Improvement Study	1	0.1128	0.211963	1	0	0	0	0
+24480524	Information and Computation	8	0.1122	0.233481	1	0	0	0	0
+1147236	Chris Wallace (computer scientist)	4	0.1115	0.260192	1	0	0	0	0
+25607104	International Journal of Information Acquisition	2	0.1113	0.247193	1	0	0	0	0
+2622137	Theil index	6	0.1110	0.253514	1	0	0	0	0
+31093	Turing Award	25	0.1109	0.142047	1	0	0	0	0
+19110714	Trillium Digital Systems	11	0.1106	0.21932	1	0	0	0	0
+19569240	Gary Grossman	1	0.1105	0.215012	1	0	0	0	0
+579730	Data center	24	0.1105	0.148836	1	0	0	0	0
+2179145	Journal of Statistical Software	1	0.1098	0.217189	1	0	0	0	0
+48155902	Journal of Strategic Information Systems	1	0.1098	0.217189	1	0	0	0	0
+25270	Quine (computing)	6	0.1096	0.259507	1	0	0	0	0
+22133845	Fabric computing	3	0.1085	0.265814	1	0	0	0	0
+49330192	Kybernetes	2	0.1075	0.255518	1	0	0	0	0
+52296723	Journal of Database Management	1	0.1075	0.220819	1	0	0	0	0
+30121233	Binary expression tree	1	0.1068	0.222416	1	0	0	0	0
+42659418	CS50	3	0.1060	0.272982	1	0	0	0	0
+2817337	Marcel-Paul Schützenberger	3	0.1055	0.274455	1	0	0	0	0
+10065032	ICGA Journal	2	0.1053	0.260665	1	0	0	0	0
+40418729	ACM Eugene L. Lawler Award	4	0.1053	0.2817	1	0	0	0	0
+48000226	University of Utah School of Computing	8	0.1050	0.270833	1	0	0	0	0
+64474	Concatenation	15	0.1050	0.231019	1	0	0	0	0
+73090783	Vintage computer	2	0.1049	0.261545	1	0	0	0	0
+23696	Timeline of programming languages	10	0.1048	0.260239	1	0	0	0	0
+10807068	Journal of Systems and Software	8	0.1035	0.279098	1	0	0	0	0
+15612827	Bandwidth (computing)	33	0.1034	0.17152	1	0	0	0	0
+643342	Gödel Prize	12	0.1032	0.259283	1	0	0	0	0
+54265124	International Journal of Web Services Research	1	0.1030	0.227352	1	0	0	0	0
+5962751	European Conference on Wireless Sensor Networks	2	0.1023	0.268103	1	0	0	0	0
+40566490	Marlon Dumas	1	0.1015	0.229094	1	0	0	0	0
+4750416	EEMBC	4	0.1013	0.296177	1	0	0	0	0
+22185946	Data Mining and Knowledge Discovery	4	0.1011	0.296884	1	0	0	0	0
+24775031	Outline of software	9	0.1011	0.288293	1	0	0	0	0
+27137205	Journal of Automated Reasoning	2	0.1008	0.272028	1	0	0	0	0
+79156217	Chinese Journal of Computers	1	0.1008	0.230836	1	0	0	0	0
+52298674	Journal of Global Information Management	1	0.1000	0.231998	1	0	0	0	0
+83798084	Expert Systems with Applications	1	0.1000	0.231998	1	0	0	0	0
+47049443	Spatiotemporal pattern	3	0.0997	0.292292	1	0	0	0	0
+1064223	CEN/XFS	3	0.0995	0.293128	1	0	0	0	0
+11921686	Operating system Wi-Fi support	3	0.0992	0.29396	1	0	0	0	0
+5155293	Construction field computing	8	0.0990	0.304929	1	0	0	0	0
+4542	Bra–ket notation	3	0.0987	0.295641	1	0	0	0	0
+53153455	Maximal entropy random walk	3	0.0985	0.296484	1	0	0	0	0
+72673511	Service account	1	0.0977	0.234901	1	0	0	0	0
+18761249	International Journal of Software and Informatics	3	0.0975	0.299903	1	0	0	0	0
+1699254	Networking hardware	20	0.0975	0.270927	1	0	0	0	0
+12953246	IEEE Computer Society	37	0.0974	0.222684	1	0	0	0	0
+22882248	Algorithmica	7	0.0962	0.322962	1	0	0	0	0
+22995668	International Journal of Foundations of Computer Science	3	0.0960	0.305145	1	0	0	0	0
+59699440	Journal of Universal Computer Science	1	0.0955	0.237805	1	0	0	0	0
+61647528	Empirical Software Engineering	4	0.0951	0.320413	1	0	0	0	0
+48057595	Internet Research (journal)	2	0.0947	0.289169	1	0	0	0	0
+2760015	Control structure diagram	4	0.0934	0.327359	1	0	0	0	0
+15700682	Software and Systems Modeling	5	0.0934	0.334666	1	0	0	0	0
+20635855	IEEE Micro	3	0.0930	0.315392	1	0	0	0	0
+33743088	Network diagram software	3	0.0930	0.315392	1	0	0	0	0
+74791816	Ralph Grishman	2	0.0929	0.294942	1	0	0	0	0
+2936835	Trusted Platform Module	8	0.0926	0.344276	1	0	0	0	0
+23741277	Data Technologies and Applications	2	0.0925	0.296065	1	0	0	0	0
+77422349	Nym (mixnet)	9	0.0923	0.345329	1	0	0	0	0
+29004	SQL	32	0.0921	0.299254	1	0	0	0	0
+81324044	Heinrich Emanuel Merck Prize	1	0.0917	0.244774	1	0	0	0	0
+32264875	Raspberry Pi Foundation	4	0.0914	0.33602	1	0	0	0	0
+25607241	International Journal of Information Technology & Decision Making	2	0.0910	0.300817	1	0	0	0	0
+73192105	Department of Computer Science (Purdue University)	3	0.0910	0.322364	1	0	0	0	0
+22679865	Combinatorica	5	0.0908	0.34707	1	0	0	0	0
+20814025	Fuzzy Sets and Systems	2	0.0906	0.301992	1	0	0	0	0
+47339689	ERCIM Cor Baayen Award	3	0.0902	0.325092	1	0	0	0	0
+38612235	QUIC	8	0.0901	0.360196	1	0	0	0	0
+20147271	Junos OS	5	0.0893	0.354515	1	0	0	0	0
+75625	ASN.1	6	0.0887	0.363495	1	0	0	0	0
+25607042	International Journal of Image and Graphics	2	0.0887	0.307912	1	0	0	0	0
+32899620	Journal of Grid Computing	2	0.0887	0.307912	1	0	0	0	0
+52075391	IET Software	8	0.0886	0.370227	1	0	0	0	0
+3084295	Linear network coding	11	0.0882	0.375199	1	0	0	0	0
+6782013	MISRA C	2	0.0880	0.310151	1	0	0	0	0
+2279544	Women in computing	15	0.0878	0.375842	1	0	0	0	0
+5454605	Gordon Bell Prize	8	0.0878	0.375946	1	0	0	0	0
+19158870	Journal of Automata, Languages and Combinatorics	3	0.0877	0.334405	1	0	0	0	0
+22910426	Association for Logic, Language and Information	2	0.0872	0.312405	1	0	0	0	0
+79835167	NVMe over TCP	2	0.0872	0.312405	1	0	0	0	0
+25852537	Computer science in sport	2	0.0868	0.313503	1	0	0	0	0
+74596521	CodeWeek	1	0.0865	0.255226	1	0	0	0	0
+12764701	W. Wallace McDowell Award	5	0.0862	0.370528	1	0	0	0	0
+17787148	Cyber-physical system	9	0.0861	0.389557	1	0	0	0	0
+3211125	LwIP	7	0.0859	0.384972	1	0	0	0	0
+81858433	Toit	1	0.0857	0.257114	1	0	0	0	0
+3133356	Switch virtual interface	3	0.0852	0.344087	1	0	0	0	0
+10145584	Network delay	16	0.0851	0.402711	1	0	0	0	0
+25220	Quantum computing	31	0.0846	0.404129	1	0	0	0	0
+55177126	Knowledge-Based Systems (journal)	2	0.0846	0.320576	1	0	0	0	0
+20846765	ECSE (Academic Degree)	3	0.0845	0.347075	1	0	0	0	0
+30324173	J. W. Graham Medal	1	0.0842	0.260308	1	0	0	0	0
+865452	Session (computer networking)	6	0.0841	0.390362	1	0	0	0	0
+18985062	Information	40	0.0839	0.411763	1	0	0	0	0
+1452173	RapidIO	4	0.0838	0.369074	1	0	0	0	0
+26023	RS-232	22	0.0836	0.419532	1	0	0	0	0
+3762422	Personal Internet Communicator	2	0.0835	0.324163	1	0	0	0	0
+31490774	Harlan D. Mills Award	3	0.0835	0.351111	1	0	0	0	0
+19934363	UIP (software)	6	0.0833	0.394862	1	0	0	0	0
+58038703	Information-centric networking caching policies	4	0.0831	0.372533	1	0	0	0	0
+75452313	Janet Perna	1	0.0827	0.263502	1	0	0	0	0
+10677746	Information exchange	5	0.0826	0.389548	1	0	0	0	0
+64450824	Ioannis Kontoyiannis	2	0.0823	0.327776	1	0	0	0	0
+1368	Assembly language	31	0.0818	0.44654	1	0	0	0	0
+20213382	Journal of Computer-Mediated Communication	1	0.0812	0.266115	1	0	0	0	0
+12637991	Sloan Research Fellowship	7	0.0811	0.41664	1	0	0	0	0
+24656236	Journal of Software: Evolution and Process	4	0.0810	0.38225	1	0	0	0	0
+2226687	Organizational unit	3	0.0810	0.361467	1	0	0	0	0
+38838486	Heartbeat (computing)	11	0.0805	0.440371	1	0	0	0	0
+31449367	Computational and Mathematical Organization Theory	1	0.0805	0.267712	1	0	0	0	0
+62310912	Scott Kirkpatrick	1	0.0805	0.267712	1	0	0	0	0
+74033110	Kim Guldstrand Larsen	3	0.0802	0.364651	1	0	0	0	0
+56216519	IBM Laboratory Vienna	2	0.0801	0.334976	1	0	0	0	0
+2411757	Inter-Language Unification	3	0.0797	0.366796	1	0	0	0	0
+10123059	Routing protocol	11	0.0794	0.450123	1	0	0	0	0
+3072406	Vladimir Levenshtein	5	0.0794	0.406882	1	0	0	0	0
+30932	Network throughput	21	0.0788	0.480244	1	0	0	0	0
+3180013	IDEF1X	3	0.0787	0.371114	1	0	0	0	0
+3776351	Factorization of polynomials	10	0.0786	0.453317	1	0	0	0	0
+24582792	Archives of Computational Methods in Engineering	1	0.0782	0.272067	1	0	0	0	0
+794679	Suffix tree	10	0.0777	0.461066	1	0	0	0	0
+5349958	Journal of Chemical Information and Modeling	1	0.0774	0.273374	1	0	0	0	0
+10703458	Complex Systems (journal)	1	0.0774	0.273374	1	0	0	0	0
+16602977	CHI Academy	2	0.0774	0.343894	1	0	0	0	0
+167079	Smartphone	36	0.0771	0.527234	1	0	0	0	0
+494528	Query language	12	0.0771	0.476086	1	0	0	0	0
+1806683	Prefetching	4	0.0771	0.401697	1	0	0	0	0
+2088095	IJCAI Computers and Thought Award	3	0.0767	0.379895	1	0	0	0	0
+32538946	International Journal of Applied Mathematics and Computer Science	2	0.0767	0.346625	1	0	0	0	0
+73628379	Paul G. Allen School of Computer Science and Engineering	1	0.0767	0.275552	1	0	0	0	0
+431877	Internet research	3	0.0764	0.381014	1	0	0	0	0
+582527	Host controller interface (USB, Firewire)	3	0.0762	0.382137	1	0	0	0	0
+13559634	Journal of Information Technology & Politics	1	0.0759	0.276858	1	0	0	0	0
+66848907	Preslav Nakov	3	0.0757	0.384382	1	0	0	0	0
+28994	Standard Generalized Markup Language	5	0.0755	0.429294	1	0	0	0	0
+638447	Embedded software	14	0.0752	0.503719	1	0	0	0	0
+25684242	International Journal of Wavelets, Multiresolution and Information Processing	2	0.0752	0.351749	1	0	0	0	0
+43497674	Journal of Advances in Information Fusion	1	0.0752	0.279326	1	0	0	0	0
+26374420	Information Processing Letters	6	0.0751	0.446824	1	0	0	0	0
+5693	Claude Shannon	42	0.0750	0.573651	1	0	0	0	0
+30958	Time-sharing	14	0.0748	0.508301	1	0	0	0	0
+42526116	IEEE Transactions on Information Forensics and Security	2	0.0744	0.354288	1	0	0	0	0
+79314499	ColorStack	3	0.0744	0.389966	1	0	0	0	0
+29201210	International Journal of Mathematics and Computer Science	2	0.0741	0.355606	1	0	0	0	0
+40240350	Milan Vojnovic	2	0.0741	0.355606	1	0	0	0	0
+998116	Node (computer networking)	29	0.0739	0.567333	1	0	0	0	0
+895368	Considered harmful	2	0.0737	0.356872	1	0	0	0	0
+21166866	Computing education	11	0.0737	0.502933	1	0	0	0	0
+71441316	Bebras Competition	3	0.0734	0.39446	1	0	0	0	0
+39229	Open system (computing)	2	0.0733	0.358276	1	0	0	0	0
+62656648	List of computer science awards	81	0.0730	0.670928	1	0	0	0	0
+8718658	David Musser	3	0.0729	0.396737	1	0	0	0	0
+9260129	Nova Southeastern University College of Engineering and Computing	1	0.0729	0.286295	1	0	0	0	0
+11891512	System on module	7	0.0720	0.481223	1	0	0	0	0
+9151047	Cluster Computing (journal)	2	0.0714	0.364783	1	0	0	0	0
+43339	Packet switching	38	0.0709	0.639793	1	0	0	0	0
+82824962	Richard Socher	1	0.0707	0.292102	1	0	0	0	0
+37059631	Pairing (computing)	1	0.0699	0.294425	1	0	0	0	0
+340476	Serial Peripheral Interface	24	0.0697	0.61339	1	0	0	0	0
+10356765	Responsiveness	1	0.0692	0.296312	1	0	0	0	0
+56382262	Kestrel Institute	3	0.0692	0.414561	1	0	0	0	0
+20556944	Tor (network)	12	0.0690	0.556238	1	0	0	0	0
+42922637	Symbolic regression	2	0.0688	0.373694	1	0	0	0	0
+75135199	Edward Karavakis	2	0.0688	0.373694	1	0	0	0	0
+100563	System on a chip	27	0.0688	0.638727	1	0	0	0	0
+850103	Grace Murray Hopper Award	3	0.0687	0.41705	1	0	0	0	0
+49870344	Creative computing	3	0.0684	0.418305	1	0	0	0	0
+28111101	Lovász number	4	0.0675	0.453743	1	0	0	0	0
+6528528	Journal of Symbolic Computation	11	0.0675	0.562748	1	0	0	0	0
+41227	Hamming distance	10	0.0674	0.55375	1	0	0	0	0
+2672653	IEEE Transactions on Software Engineering	9	0.0672	0.544441	1	0	0	0	0
+18943937	Emulator	16	0.0672	0.605319	1	0	0	0	0
+35658261	Autonomous Agents and Multi-Agent Systems	3	0.0669	0.425963	1	0	0	0	0
+57031208	ACM Doctoral Dissertation Award	2	0.0669	0.380669	1	0	0	0	0
+27498291	Journal of the Brazilian Computer Society	3	0.0667	0.427254	1	0	0	0	0
+52503905	Kalai Prize	4	0.0664	0.460324	1	0	0	0	0
+1985147	Utility computing	5	0.0662	0.486814	1	0	0	0	0
+23659805	Computer algebra	41	0.0661	0.731325	1	0	0	0	0
+2622542	Radisys	4	0.0654	0.465897	1	0	0	0	0
+19644137	Mobile phone	36	0.0654	0.725568	1	0	0	0	0
+1635	Kolmogorov complexity	28	0.0653	0.695237	1	0	0	0	0
+13008077	Imre Csiszár	4	0.0652	0.46702	1	0	0	0	0
+1356350	Keepalive	6	0.0652	0.515141	1	0	0	0	0
+36024012	Acetrax	2	0.0650	0.387925	1	0	0	0	0
+638112	JTAG	15	0.0648	0.62522	1	0	0	0	0
+46821647	Internet science	5	0.0648	0.495727	1	0	0	0	0
+83579393	Hardware/software co-design	8	0.0644	0.555329	1	0	0	0	0
+65519596	Pan Hui	2	0.0643	0.390702	1	0	0	0	0
+9781	Extended Industry Standard Architecture	5	0.0638	0.502779	1	0	0	0	0
+57786848	Wireless data center	4	0.0637	0.476108	1	0	0	0	0
+1928276	Intelligent Platform Management Interface	13	0.0632	0.625512	1	0	0	0	0
+24499692	Computer Society of Sri Lanka	2	0.0632	0.394991	1	0	0	0	0
+1522954	Network performance	5	0.0630	0.507879	1	0	0	0	0
+140586	Specification language	6	0.0629	0.531722	1	0	0	0	0
+42581248	Policy-based management	2	0.0628	0.396367	1	0	0	0	0
+13343779	IEEE Transactions on Mobile Computing	3	0.0627	0.448777	1	0	0	0	0
+33236835	Ahmed K. Elmagarmid	3	0.0627	0.448777	1	0	0	0	0
+204002	Directed acyclic graph	8	0.0625	0.571412	1	0	0	0	0
+58602531	Munther A. Dahleh	1	0.0624	0.310685	1	0	0	0	0
+64069392	Packard Bell Statesman	1	0.0624	0.310685	1	0	0	0	0
+200690	Web container	2	0.0617	0.400566	1	0	0	0	0
+27565891	Personal and Ubiquitous Computing	1	0.0617	0.312718	1	0	0	0	0
+52298561	Journal of Cases on Information Technology	1	0.0617	0.312718	1	0	0	0	0
+60100206	Abdigani Diriye	1	0.0617	0.312718	1	0	0	0	0
+42035548	Decentralized autonomous organization	2	0.0613	0.4019	1	0	0	0	0
+3417630	Damerau–Levenshtein distance	4	0.0605	0.496059	1	0	0	0	0
+24148652	Informatics Europe	6	0.0604	0.550563	1	0	0	0	0
+25685354	Journal of Circuits, Systems, and Computers	2	0.0602	0.406373	1	0	0	0	0
+15323	Internet Protocol	37	0.0596	0.814955	1	0	0	0	0
+20064401	Pinsker's inequality	5	0.0595	0.532022	1	0	0	0	0
+3509706	Home network	10	0.0594	0.629525	1	0	0	0	0
+7687846	Hutter Prize	2	0.0594	0.40953	1	0	0	0	0
+54061907	Lempel–Ziv complexity	2	0.0594	0.40953	1	0	0	0	0
+6939126	Drexel University College of Computing and Informatics	1	0.0586	0.321719	1	0	0	0	0
+65279895	Fellows of the Network Science Society	1	0.0586	0.321719	1	0	0	0	0
+71508548	IEEE Transactions on Games	2	0.0586	0.412842	1	0	0	0	0
+75028904	Gérard G. Medioni	4	0.0585	0.509381	1	0	0	0	0
+71996	BlackBerry	10	0.0584	0.638979	1	0	0	0	0
+73360935	Learn to Code	3	0.0584	0.472242	1	0	0	0	0
+34408527	Journal of Computational Geometry	1	0.0579	0.323026	1	0	0	0	0
+25606661	International Journal of Computer Processing of Languages	2	0.0575	0.418034	1	0	0	0	0
+25697529	Journal of Interconnection Networks	2	0.0575	0.418034	1	0	0	0	0
+59052958	Interference channel	3	0.0574	0.477839	1	0	0	0	0
+14146415	Pirelli Internetional Award	2	0.0571	0.419808	1	0	0	0	0
+28400726	Qseven	12	0.0568	0.682497	1	0	0	0	0
+20748374	Grey relational analysis	3	0.0566	0.482083	1	0	0	0	0
+896120	History of programming languages	9	0.0565	0.641976	1	0	0	0	0
+39932177	Shannon capacity of a graph	6	0.0564	0.581674	1	0	0	0	0
+32095569	Journal of Logical and Algebraic Methods in Programming	3	0.0561	0.484943	1	0	0	0	0
+81327356	Lam Nguyen	3	0.0559	0.486371	1	0	0	0	0
+71578738	PHY-Level Collision Avoidance	4	0.0558	0.526767	1	0	0	0	0
+12953313	IEEE Software	7	0.0557	0.610306	1	0	0	0	0
+2997698	Logical Methods in Computer Science	1	0.0556	0.329123	1	0	0	0	0
+33604379	Simulation (journal)	1	0.0556	0.329123	1	0	0	0	0
+44409131	Technology transfer in computer science	2	0.0556	0.426771	1	0	0	0	0
+73735529	Daniela Tuninetti	1	0.0556	0.329123	1	0	0	0	0
+21268028	Software Testing, Verification & Reliability	2	0.0553	0.428598	1	0	0	0	0
+28543975	Transactions on Aspect-Oriented Software Development	2	0.0553	0.428598	1	0	0	0	0
+21459	IMU Abacus Medal	7	0.0552	0.614872	1	0	0	0	0
+28788190	Science Software	2	0.0545	0.432275	1	0	0	0	0
+26327537	Networked Robotics Corporation	1	0.0541	0.333333	1	0	0	0	0
+75048716	Geneva G. Belford	1	0.0541	0.333333	1	0	0	0	0
+357328	Gröbner basis	22	0.0538	0.808761	1	0	0	0	0
+7818178	Maximal pair	3	0.0534	0.500831	1	0	0	0	0
+8444724	Etherloop	1	0.0534	0.335801	1	0	0	0	0
+21958517	Computational Mechanics (journal)	1	0.0534	0.335801	1	0	0	0	0
+73805220	Horst D. Simon	2	0.0534	0.437594	1	0	0	0	0
+846623	XML schema	13	0.0533	0.730879	1	0	0	0	0
+56125271	Tucker Prize	1	0.0526	0.338995	1	0	0	0	0
+4043503	ACM Transactions on Graphics	3	0.0524	0.50678	1	0	0	0	0
+534794	Association for the Advancement of Artificial Intelligence	12	0.0523	0.728892	1	0	0	0	0
+31063708	Journal of Graph Algorithms and Applications	1	0.0519	0.341463	1	0	0	0	0
+17374931	Partial word	3	0.0516	0.511325	1	0	0	0	0
+3475938	Timeline of information theory	15	0.0516	0.772481	1	0	0	0	0
+39273382	International Symposium on Symbolic and Algebraic Computation	4	0.0511	0.559427	1	0	0	0	0
+53596978	Teo Mora	8	0.0508	0.675054	1	0	0	0	0
+521507	Priority inversion	4	0.0504	0.564872	1	0	0	0	0
+31640999	International Institute for Advanced Studies in Systems Research and Cybernetics	1	0.0504	0.347271	1	0	0	0	0
+77652378	Jay Lepreau	1	0.0504	0.347271	1	0	0	0	0
+13791173	Jorma Rissanen	4	0.0502	0.56624	1	0	0	0	0
+16981683	Network science	11	0.0498	0.739386	1	0	0	0	0
+169633	Outline of computer science	11	0.0495	0.742084	1	0	0	0	0
+32169	Unified Modeling Language	18	0.0492	0.827109	1	0	0	0	0
+48885825	Incompressibility method	3	0.0491	0.526442	1	0	0	0	0
+56358777	Hardware-based encryption	4	0.0487	0.577302	1	0	0	0	0
+41774	Systems design	6	0.0485	0.646673	1	0	0	0	0
+46628	ATM	14	0.0485	0.792773	1	0	0	0	0
+12928899	Pollard's kangaroo algorithm	2	0.0485	0.461132	1	0	0	0	0
+16503997	Daisy chain (electrical engineering)	4	0.0485	0.578695	1	0	0	0	0
+2778	Parallel ATA	10	0.0483	0.736848	1	0	0	0	0
+35020080	Konrad Zuse Medal	3	0.0481	0.532565	1	0	0	0	0
+74421717	Houbing Song	1	0.0481	0.355401	1	0	0	0	0
+54355231	SQL syntax	4	0.0479	0.582888	1	0	0	0	0
+6442062	The Journal of Object Technology	2	0.0477	0.464965	1	0	0	0	0
+28084344	Ken Kennedy Award	2	0.0477	0.464965	1	0	0	0	0
+4828042	Virgin Webplayer	6	0.0475	0.655225	1	0	0	0	0
+8736036	Outline of the Internet	10	0.0474	0.746256	1	0	0	0	0
+19516681	Cognitive Systems Research	2	0.0474	0.467056	1	0	0	0	0
+28865703	InfinityDB	1	0.0474	0.358014	1	0	0	0	0
+54216469	Alan D. Berenbaum Distinguished Service Award	2	0.0474	0.467056	1	0	0	0	0
+64662060	ICT Express	1	0.0474	0.358014	1	0	0	0	0
+248710	Asymptotic equipartition property	12	0.0472	0.779087	1	0	0	0	0
+23304	Personal digital assistant	20	0.0465	0.86937	1	0	0	0	0
+154985	System administrator	12	0.0462	0.789473	1	0	0	0	0
+8879537	Hybrid Scheduling	1	0.0459	0.364983	1	0	0	0	0
+34760165	Epitech	3	0.0459	0.546678	1	0	0	0	0
+39988703	SwitchBlade	1	0.0459	0.364983	1	0	0	0	0
+83095708	Maurice Tchuenté	2	0.0459	0.475351	1	0	0	0	0
+8923815	Ascendency	2	0.0455	0.477493	1	0	0	0	0
+17671142	SCSI RDMA Protocol	2	0.0455	0.477493	1	0	0	0	0
+538434	I2P	11	0.0453	0.782654	1	0	0	0	0
+12266843	Florida Atlantic University College of Engineering and Computer Science	1	0.0451	0.367741	1	0	0	0	0
+23959862	ACM Transactions on Database Systems	2	0.0451	0.479663	1	0	0	0	0
+26710016	NetFPGA	2	0.0451	0.479663	1	0	0	0	0
+5259526	Information algebra	3	0.0449	0.55318	1	0	0	0	0
+13532851	J. H. Wilkinson Prize for Numerical Software	2	0.0447	0.481845	1	0	0	0	0
+78768	Proxy server	13	0.0447	0.817278	1	0	0	0	0
+12953265	IEEE Richard W. Hamming Medal	8	0.0445	0.73383	1	0	0	0	0
+12953121	IEEE Transactions on Computers	3	0.0444	0.556474	1	0	0	0	0
+1657639	Timeout (computing)	3	0.0441	0.558123	1	0	0	0	0
+2432697	ACPI	6	0.0441	0.684576	1	0	0	0	0
+40463989	Application Defined Network	2	0.0440	0.486106	1	0	0	0	0
+61174753	SIGCSE Award for Lifetime Service to the Computer Science Education Community	2	0.0432	0.490584	1	0	0	0	0
+76292092	Julia Lawall	2	0.0432	0.490584	1	0	0	0	0
+1918886	Low Pin Count	14	0.0430	0.845872	1	0	0	0	0
+1973628	IPSANET	5	0.0429	0.662036	1	0	0	0	0
+2606059	Herbrand Award	1	0.0429	0.373984	1	0	0	0	0
+22327994	Journal of Formalized Reasoning	1	0.0429	0.373984	1	0	0	0	0
+80728974	List of data science journals	8	0.0427	0.750322	1	0	0	0	0
+80485209	List of software programming journals	27	0.0425	0.940313	1	0	0	0	0
+22458313	Philosophy of computer science	5	0.0424	0.665852	1	0	0	0	0
+76563227	Tsong Yueh Chen	5	0.0424	0.665852	1	0	0	0	0
+33230341	Qatar Computing Research Institute	3	0.0424	0.569795	1	0	0	0	0
+399520	List of interface bit rates	22	0.0423	0.918039	1	0	0	0	0
+285344	Dining philosophers problem	5	0.0423	0.667127	1	0	0	0	0
+2988853	Northbound interface	1	0.0421	0.377178	1	0	0	0	0
+18097115	University of Central Florida College of Engineering and Computer Science	1	0.0421	0.377178	1	0	0	0	0
+25683527	International Journal of Shape Modeling	1	0.0421	0.377178	1	0	0	0	0
+25684099	International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems	2	0.0421	0.497282	1	0	0	0	0
+34998030	Milner Award	3	0.0419	0.573173	1	0	0	0	0
+6120119	Vyatta	4	0.0417	0.629837	1	0	0	0	0
+74082373	Natasha Devroye	2	0.0417	0.499505	1	0	0	0	0
+22288224	Symbolic-numeric computation	3	0.0416	0.574876	1	0	0	0	0
+14263	Horner's method	5	0.0415	0.67353	1	0	0	0	0
+3972385	Mobile Computing and Communications Review	1	0.0414	0.380372	1	0	0	0	0
+31878704	Higher-Order and Symbolic Computation	7	0.0411	0.73966	1	0	0	0	0
+659833	Smart device	9	0.0411	0.786365	1	0	0	0	0
+2731564	IJCAI Award for Research Excellence	2	0.0410	0.503922	1	0	0	0	0
+47690099	Summer School Marktoberdorf	2	0.0410	0.503922	1	0	0	0	0
+156700	Communication channel	36	0.0408	0.973929	1	0	0	0	0
+483109	DirectPlay	1	0.0406	0.384437	1	0	0	0	0
+8417294	ClearSpeed	1	0.0406	0.384437	1	0	0	0	0
+27792666	Khoury College of Computer Sciences	1	0.0406	0.384437	1	0	0	0	0
+49716057	SACEM (railway system)	1	0.0406	0.384437	1	0	0	0	0
+83050970	Edge inference	2	0.0406	0.506153	1	0	0	0	0
+25051576	Feature phone	6	0.0404	0.717853	1	0	0	0	0
+1799268	Architecture description language	4	0.0402	0.641571	1	0	0	0	0
+40558576	ACM Transactions on Information Systems	2	0.0402	0.508443	1	0	0	0	0
+27701	String (computer science)	41	0.0402	0.983536	1	0	0	0	0
+946264	EPIA	6	0.0401	0.720089	1	0	0	0	0
+2711613	P2PTV	5	0.0400	0.686433	1	0	0	0	0
+31093533	NVM Express	7	0.0398	0.751402	1	0	0	0	0
+38979342	EACSL	2	0.0395	0.513014	1	0	0	0	0
+4412890	Receiver (information theory)	9	0.0394	0.801704	1	0	0	0	0
+54216361	Maurice Wilkes Award	3	0.0393	0.590942	1	0	0	0	0
+293396	Flat-panel display	4	0.0391	0.650507	1	0	0	0	0
+78736482	Tao Xie	3	0.0388	0.594682	1	0	0	0	0
+39708960	Swiss Informatics Society	2	0.0387	0.517849	1	0	0	0	0
+10541907	Windows Vista networking technologies	7	0.0386	0.763149	1	0	0	0	0
+4000842	Power-on reset	8	0.0385	0.788341	1	0	0	0	0
+13343428	IEEE Internet Computing	3	0.0383	0.598436	1	0	0	0	0
+31823220	Presburger Award	1	0.0383	0.393148	1	0	0	0	0
+21019393	Fundamenta Informaticae	3	0.0381	0.600324	1	0	0	0	0
+238420	Power-line communication	4	0.0378	0.661014	1	0	0	0	0
+1334087	Scientific Computing & Instrumentation	1	0.0376	0.397213	1	0	0	0	0
+2735622	Golisano College of Computing and Information Sciences	1	0.0376	0.397213	1	0	0	0	0
+10849824	Label switching	1	0.0376	0.397213	1	0	0	0	0
+67284978	Syracuse University College of Engineering and Computer Science	1	0.0376	0.397213	1	0	0	0	0
+72245514	Cornell Computing and Information Science	1	0.0376	0.397213	1	0	0	0	0
+2701254	Bachelor of Computer Science	10	0.0375	0.837662	1	0	0	0	0
+1014669	Overlay network	10	0.0374	0.838986	1	0	0	0	0
+14705292	Floyd's triangle	2	0.0368	0.530555	1	0	0	0	0
+24076904	IEEE/ACM Transactions on Networking	2	0.0368	0.530555	1	0	0	0	0
+64506	Fast Ethernet	2	0.0365	0.533305	1	0	0	0	0
+5350675	Molecular Informatics	1	0.0361	0.404907	1	0	0	0	0
+67322380	Marine Carpuat	1	0.0361	0.404907	1	0	0	0	0
+80316855	Institute for Computer Science, Artificial Intelligence and Technology	2	0.0361	0.53574	1	0	0	0	0
+4093822	System in a package	5	0.0358	0.722907	1	0	0	0	0
+81394921	Hilberg's hypothesis	9	0.0357	0.835441	1	0	0	0	0
+25203299	Information behavior	2	0.0353	0.540745	1	0	0	0	0
+27453461	Integrated information theory	2	0.0353	0.540745	1	0	0	0	0
+46948278	SQLf	2	0.0353	0.540745	1	0	0	0	0
+50761824	4D vector	1	0.0353	0.40752	1	0	0	0	0
+231204	Channel capacity	36	0.0351	0.990148	1	0	0	0	0
+71630	Unicity distance	2	0.0346	0.545531	1	0	0	0	0
+5181540	Computer Law & Security Review	1	0.0346	0.411731	1	0	0	0	0
+23590353	Technical informatics	3	0.0346	0.627222	1	0	0	0	0
+33913270	Simulation & Gaming	3	0.0346	0.627222	1	0	0	0	0
+35709968	École des technologies numériques avancées	2	0.0346	0.545531	1	0	0	0	0
+37216377	Probability in the Engineering and Informational Sciences	2	0.0346	0.545531	1	0	0	0	0
+38966621	Monokub	1	0.0346	0.411731	1	0	0	0	0
+23800106	YANG	3	0.0343	0.629198	1	0	0	0	0
+24813944	The Journal of Supercomputing	2	0.0342	0.547803	1	0	0	0	0
+80338981	Frans Willems	2	0.0342	0.547803	1	0	0	0	0
+81825610	List of packet-switched networks	11	0.0338	0.885068	1	0	0	0	0
+867860	Netbook	9	0.0337	0.852836	1	0	0	0	0
+17919515	Small Form Factor Special Interest Group	7	0.0336	0.80786	1	0	0	0	0
+15445	Entropy (information theory)	57	0.0332	0.999225	1	0	0	0	0
+53853782	ACM Prize in Computing	3	0.0331	0.639254	1	0	0	0	0
+62662588	IEEE Transactions on Dependable and Secure Computing	2	0.0331	0.555106	1	0	0	0	0
+70449007	IEEE Computer Society Charles Babbage Award	1	0.0331	0.41899	1	0	0	0	0
+25717498	Desktop and mobile Architecture for System Hardware	3	0.0328	0.641307	1	0	0	0	0
+662879	Mobile device	20	0.0328	0.963821	1	0	0	0	0
+5642452	History of information theory	14	0.0327	0.927008	1	0	0	0	0
+25683591	International Journal of Software Engineering and Knowledge Engineering	2	0.0327	0.557652	1	0	0	0	0
+54265196	International Journal of Data Warehousing and Mining	2	0.0327	0.557652	1	0	0	0	0
+3607623	I-Opener	5	0.0326	0.750605	1	0	0	0	0
+25530493	Foundations and Trends in Communications and Information Theory	3	0.0326	0.643383	1	0	0	0	0
+363196	Sleeping barber problem	4	0.0325	0.704749	1	0	0	0	0
+796240	Failover	7	0.0324	0.818401	1	0	0	0	0
+502426	Complexity class	5	0.0323	0.753265	1	0	0	0	0
+74317822	Jarek Gryz	2	0.0323	0.560208	1	0	0	0	0
+598971	Fisher information	14	0.0323	0.929798	1	0	0	0	0
+6854	Church–Turing thesis	6	0.0318	0.794412	1	0	0	0	0
+4064368	David R. Cheriton School of Computer Science	4	0.0318	0.711263	1	0	0	0	0
+14241199	CodeSynthesis XSD/e	1	0.0316	0.427991	1	0	0	0	0
+25336602	Networked music performance	4	0.0314	0.714553	1	0	0	0	0
+55339410	Georgia Tech Online Master of Science in Computer Science	3	0.0313	0.65393	1	0	0	0	0
+3471522	Out-of-band agreement	2	0.0312	0.568428	1	0	0	0	0
+40965300	Concatenation theory	4	0.0310	0.717869	1	0	0	0	0
+304604	Mechatronics	10	0.0310	0.892125	1	0	0	0	0
+12953353	IEEE Transactions on Control Systems Technology	1	0.0308	0.432927	1	0	0	0	0
+40697143	International Journal of Computer Vision	2	0.0308	0.571181	1	0	0	0	0
+68614188	CodeMonkey (software)	1	0.0308	0.432927	1	0	0	0	0
+71085	Shannon–Hartley theorem	19	0.0307	0.968582	1	0	0	0	0
+15595741	Automatic system recovery	2	0.0305	0.573898	1	0	0	0	0
+309351	CODASYL	6	0.0303	0.807814	1	0	0	0	0
+50032073	Computer Science Teachers Association	4	0.0303	0.724587	1	0	0	0	0
+27097948	Acta Informatica	5	0.0301	0.773327	1	0	0	0	0
+44420375	ACM SIGUCCS Hall of Fame Award	1	0.0301	0.436992	1	0	0	0	0
+2657811	Front-end processor	2	0.0297	0.579713	1	0	0	0	0
+80732	Pacemaker	8	0.0294	0.868432	1	0	0	0	0
+3593309	Relay channel	4	0.0293	0.733113	1	0	0	0	0
+25606587	International Journal of Computational Methods	1	0.0293	0.441202	1	0	0	0	0
+58336233	Roger Needham Award	1	0.0293	0.441202	1	0	0	0	0
+77230506	Vojin G. Oklobdzija	1	0.0293	0.441202	1	0	0	0	0
+37864	Nyquist–Shannon sampling theorem	12	0.0292	0.930373	1	0	0	0	0
+828061	A Mathematical Theory of Communication	20	0.0291	0.978024	1	0	0	0	0
+1953582	Redundancy (information theory)	18	0.0291	0.971199	1	0	0	0	0
+43283728	The Tor Project	3	0.0288	0.675759	1	0	0	0	0
+33615890	Scottish Informatics and Computer Science Alliance	1	0.0286	0.444541	1	0	0	0	0
+59558412	Karen Spärck Jones Award	1	0.0286	0.444541	1	0	0	0	0
+77426376	Pixhawk	2	0.0286	0.588307	1	0	0	0	0
+28878	Software Engineering Body of Knowledge	4	0.0284	0.741718	1	0	0	0	0
+12953285	IEEE Internet Award	7	0.0282	0.854951	1	0	0	0	0
+1741002	System Management BIOS	3	0.0281	0.68244	1	0	0	0	0
+20670767	Enlaces	1	0.0278	0.448751	1	0	0	0	0
+25787329	Virtual firewall	1	0.0278	0.448751	1	0	0	0	0
+46273602	Prpl Foundation	1	0.0278	0.448751	1	0	0	0	0
+63572622	The MICCAI Society	3	0.0276	0.686926	1	0	0	0	0
+6510381	Natural Computing (journal)	2	0.0274	0.59747	1	0	0	0	0
+27609345	Dn42	3	0.0273	0.689184	1	0	0	0	0
+8881415	Stevens Award	1	0.0271	0.454559	1	0	0	0	0
+10301079	Barwise Prize	1	0.0271	0.454559	1	0	0	0	0
+21243458	Datakit	2	0.0271	0.600625	1	0	0	0	0
+24618563	Azriel Rosenfeld Award	1	0.0271	0.454559	1	0	0	0	0
+24961668	I/O virtualization	3	0.0271	0.691457	1	0	0	0	0
+29860060	University of Colorado Boulder Computer Science Department	1	0.0271	0.454559	1	0	0	0	0
+30377917	Mathematics and Computer Education	2	0.0271	0.600625	1	0	0	0	0
+75449252	Locally recoverable code	2	0.0271	0.600625	1	0	0	0	0
+21899319	Fractional lambda switching	5	0.0269	0.801876	1	0	0	0	0
+521939	Sneakernet	3	0.0268	0.693747	1	0	0	0	0
+7002377	Embedded SQL	3	0.0268	0.693747	1	0	0	0	0
+26581438	FeaturePak	3	0.0268	0.693747	1	0	0	0	0
+327799	Content-addressable memory	2	0.0267	0.603898	1	0	0	0	0
+8566056	Chain rule for Kolmogorov complexity	4	0.0267	0.757369	1	0	0	0	0
+12075392	Computer compatibility	8	0.0267	0.890473	1	0	0	0	0
+80430908	List of cryptography journals	7	0.0265	0.869423	1	0	0	0	0
+427282	Mutual information	40	0.0264	0.999322	1	0	0	0	0
+1871327	Information continuum	2	0.0263	0.607258	1	0	0	0	0
+2764639	STREAMS	1	0.0263	0.45935	1	0	0	0	0
+13028195	Ideal tasks	1	0.0263	0.45935	1	0	0	0	0
+15627923	Webconverger	1	0.0263	0.45935	1	0	0	0	0
+20981570	Dahl–Nygaard Prize	1	0.0263	0.45935	1	0	0	0	0
+2829647	Algorithmic information theory	14	0.0262	0.963193	1	0	0	0	0
+17124425	Nokia Internet Tablet	3	0.0261	0.700712	1	0	0	0	0
+3271413	History of computer science	11	0.0260	0.939866	1	0	0	0	0
+3983341	AP Computer Science A	4	0.0259	0.764421	1	0	0	0	0
+4496564	Information Systems Professional	2	0.0259	0.610529	1	0	0	0	0
+66938720	Journal of Computer Graphics Techniques	2	0.0259	0.610529	1	0	0	0	0
+3474289	Noisy-channel coding theorem	25	0.0258	0.994314	1	0	0	0	0
+7840016	Georgia Institute of Technology College of Computing	6	0.0253	0.851962	1	0	0	0	0
+2583869	Formal Aspects of Computing	5	0.0253	0.817064	1	0	0	0	0
+1657766	RAM image	2	0.0252	0.617226	1	0	0	0	0
+8477282	Gradient network	3	0.0251	0.710185	1	0	0	0	0
+4827706	Knuth Prize	5	0.0250	0.819844	1	0	0	0	0
+15029	Industry Standard Architecture	11	0.0249	0.945885	1	0	0	0	0
+54213333	Hardware security	5	0.0248	0.821236	1	0	0	0	0
+39186108	Astronomy and Computing	2	0.0244	0.624006	1	0	0	0	0
+67630778	Generalized suffix array	4	0.0244	0.778777	1	0	0	0	0
+2106993	Computing Research Association	6	0.0242	0.861765	1	0	0	0	0
+542447	Information content	19	0.0242	0.988637	1	0	0	0	0
+2824933	Bit banging	6	0.0241	0.862851	1	0	0	0	0
+11136078	Journal of Functional Programming	4	0.0241	0.782413	1	0	0	0	0
+16019808	Network block device	2	0.0241	0.62729	1	0	0	0	0
+43383942	ACM Transactions on Software Engineering and Methodology	4	0.0241	0.782413	1	0	0	0	0
+5721403	Machine Learning (journal)	6	0.0239	0.863937	1	0	0	0	0
+26374553	Distributed Computing (journal)	2	0.0237	0.630702	1	0	0	0	0
+25710405	Parallel Processing Letters	3	0.0236	0.724377	1	0	0	0	0
+3266317	PS/2 port	7	0.0233	0.8956	1	0	0	0	0
+11586265	ACM Transactions on Multimedia Computing, Communications, and Applications	1	0.0233	0.478804	1	0	0	0	0
+26693955	Fault Tolerant Ethernet	1	0.0233	0.478804	1	0	0	0	0
+64146235	Computers & Chemical Engineering	1	0.0233	0.478804	1	0	0	0	0
+2736939	Random number generation	7	0.0232	0.896449	1	0	0	0	0
+17894942	Ultra-large-scale systems	5	0.0232	0.836596	1	0	0	0	0
+80613106	Ampro	4	0.0231	0.791567	1	0	0	0	0
+530112	System Management Bus	11	0.0231	0.955934	1	0	0	0	0
+4705339	Information dimension	6	0.0231	0.871513	1	0	0	0	0
+9732458	Informating	2	0.0229	0.63767	1	0	0	0	0
+57431983	Future Generation Computer Systems	2	0.0229	0.63767	1	0	0	0	0
+4466513	Eckert–Mauchly Award	3	0.0228	0.731466	1	0	0	0	0
+46367882	Made with Code	3	0.0228	0.731466	1	0	0	0	0
+47162990	Technology Education and Literacy in Schools	3	0.0228	0.731466	1	0	0	0	0
+1374770	Embedded HTTP server	2	0.0226	0.640999	1	0	0	0	0
+6766701	Motorola S-record	5	0.0226	0.84218	1	0	0	0	0
+35274587	UPC and NPC	1	0.0226	0.486063	1	0	0	0	0
+72671161	Internet in the European Union	1	0.0226	0.486063	1	0	0	0	0
+33515996	Huawei E5	5	0.0223	0.84497	1	0	0	0	0
+34779099	User-in-the-loop	2	0.0222	0.64433	1	0	0	0	0
+66139551	COM-HPC	7	0.0221	0.904848	1	0	0	0	0
+4967361	Innovations in Systems and Software Engineering	3	0.0221	0.738773	1	0	0	0	0
+18675605	Ingar Roggen	1	0.0218	0.491434	1	0	0	0	0
+78562507	NexDock	1	0.0218	0.491434	1	0	0	0	0
+13544419	MIMO	15	0.0217	0.984159	1	0	0	0	0
+2696560	Substring	9	0.0216	0.942537	1	0	0	0	0
+5734754	OMA Device Management	4	0.0216	0.80634	1	0	0	0	0
+24378325	Bachelor of Science in Information Technology	7	0.0216	0.908983	1	0	0	0	0
+487748	Communication source	5	0.0215	0.85194	1	0	0	0	0
+19996	MIDI	10	0.0214	0.955203	1	0	0	0	0
+954216	Skeleton (computer programming)	2	0.0214	0.651284	1	0	0	0	0
+68458864	Blockmodeling	4	0.0214	0.808194	1	0	0	0	0
+40950	Connectionless communication	7	0.0214	0.910624	1	0	0	0	0
+9646826	Network agility	3	0.0211	0.748864	1	0	0	0	0
+24282442	ACM Transactions on Computational Logic	1	0.0211	0.497967	1	0	0	0	0
+44419959	Penny Crane Award for Distinguished Service	1	0.0211	0.497967	1	0	0	0	0
+68364986	Science Robotics	2	0.0211	0.655066	1	0	0	0	0
+7501409	Institute for Personal Robots in Education	2	0.0207	0.658888	1	0	0	0	0
+14087346	Eirpac	2	0.0207	0.658888	1	0	0	0	0
+31217824	Computer Science (journal)	2	0.0207	0.658888	1	0	0	0	0
+39544099	Local World Evolving Network Models	3	0.0206	0.754019	1	0	0	0	0
+299847	Structural information theory	3	0.0203	0.756611	1	0	0	0	0
+888754	BeIA	2	0.0203	0.662787	1	0	0	0	0
+1188604	Interactive kiosk	3	0.0203	0.756611	1	0	0	0	0
+3142847	Generalized suffix tree	6	0.0203	0.89497	1	0	0	0	0
+24149984	SIAM Journal on Scientific Computing	2	0.0203	0.662787	1	0	0	0	0
+78037682	Nicola Dell	1	0.0203	0.503775	1	0	0	0	0
+13834	Hello, world	11	0.0202	0.969486	1	0	0	0	0
+3526622	Intel HEX	6	0.0201	0.897066	1	0	0	0	0
+2466815	Plug compatibility	5	0.0200	0.865884	1	0	0	0	0
+33319575	PCI/104-Express	2	0.0199	0.666604	1	0	0	0	0
+1446517	Network simulation	9	0.0198	0.953249	1	0	0	0	0
+35130602	Grammatical Man	3	0.0198	0.761858	1	0	0	0	0
+8918305	Dell PowerConnect	4	0.0197	0.825014	1	0	0	0	0
+3350103	ProgramByDesign	2	0.0195	0.670388	1	0	0	0	0
+26945226	Uncertainty coefficient	4	0.0195	0.826899	1	0	0	0	0
+37083251	Foundations and Trends in Theoretical Computer Science	1	0.0195	0.509582	1	0	0	0	0
+61779340	James H. Wilkinson Prize in Numerical Analysis and Scientific Computing	1	0.0195	0.509582	1	0	0	0	0
+17519721	Entropic vector	9	0.0195	0.955095	1	0	0	0	0
+10803719	String operations	6	0.0194	0.90227	1	0	0	0	0
+37384533	IEEE P1906.1	4	0.0192	0.830672	1	0	0	0	0
+150049	S/PDIF	7	0.0188	0.929686	1	0	0	0	0
+1272645	Switched Multi-megabit Data Service	1	0.0188	0.515825	1	0	0	0	0
+9605485	Penn State University College of Information Sciences and Technology	1	0.0188	0.515825	1	0	0	0	0
+25407293	Electronic Proceedings in Theoretical Computer Science	1	0.0188	0.515825	1	0	0	0	0
+31623814	Dual total correlation	8	0.0188	0.946246	1	0	0	0	0
+40333801	JFLAP	1	0.0188	0.515825	1	0	0	0	0
+53716211	IEEE Transactions on Visualization and Computer Graphics	4	0.0188	0.834444	1	0	0	0	0
+54787803	Journal of Computing Sciences in Colleges	6	0.0188	0.907417	1	0	0	0	0
+59065931	Teen Turn	1	0.0188	0.515825	1	0	0	0	0
+80430180	List of artificial intelligence journals	13	0.0188	0.985021	1	0	0	0	0
+1853027	Intel High Definition Audio	7	0.0187	0.930452	1	0	0	0	0
+11071463	Entropy rate	13	0.0186	0.98564	1	0	0	0	0
+11042797	Dynamical system simulation	3	0.0185	0.775262	1	0	0	0	0
+13343995	IEEE Transactions on Multimedia	2	0.0184	0.682489	1	0	0	0	0
+35306935	Global Internet usage	4	0.0184	0.838212	1	0	0	0	0
+36244326	ADvantage Framework	2	0.0184	0.682489	1	0	0	0	0
+53897801	Chassis management controller	2	0.0184	0.682489	1	0	0	0	0
+59817638	Redfish (specification)	2	0.0184	0.682489	1	0	0	0	0
+1652672	Symbolic integration	7	0.0184	0.932735	1	0	0	0	0
+11840868	Entropy power inequality	12	0.0184	0.982169	1	0	0	0	0
+1569732	Entry point	6	0.0182	0.912504	1	0	0	0	0
+835827	Empty string	9	0.0181	0.96215	1	0	0	0	0
+13343892	IEEE MultiMedia	2	0.0180	0.686521	1	0	0	0	0
+192842	Rate–distortion theory	7	0.0177	0.937229	1	0	0	0	0
+286586	Carnegie Mellon School of Computer Science	3	0.0175	0.786362	1	0	0	0	0
+2831409	Router on a stick	3	0.0175	0.786362	1	0	0	0	0
+254299	Curry–Howard correspondence	1	0.0173	0.530197	1	0	0	0	0
+52894583	E-Informatica Software Engineering Journal	1	0.0173	0.530197	1	0	0	0	0
+53563061	Kousha Etessami	1	0.0173	0.530197	1	0	0	0	0
+66760902	Psychoinformatics	3	0.0173	0.789155	1	0	0	0	0
+81180325	LinkML	4	0.0173	0.849531	1	0	0	0	0
+5520917	Multimedia over Coax Alliance	3	0.0170	0.791958	1	0	0	0	0
+1208872	Shannon's source coding theorem	15	0.0170	0.993856	1	0	0	0	0
+4471163	CEA-936-A	2	0.0169	0.699172	1	0	0	0	0
+35573448	Committee on Widening Participation in Computing Research	4	0.0169	0.853344	1	0	0	0	0
+3681422	Comparison of programming languages (string functions)	8	0.0168	0.957873	1	0	0	0	0
+48080791	Consortium for Computing Sciences in Colleges	3	0.0168	0.794772	1	0	0	0	0
+69343761	Computers & Graphics	3	0.0168	0.794772	1	0	0	0	0
+591768	Index of information theory articles	13	0.0166	0.990271	1	0	0	0	0
+248717	Typical set	10	0.0165	0.977443	1	0	0	0	0
+1609171	SIGCOMM Award for Lifetime Contribution	2	0.0165	0.703478	1	0	0	0	0
+2891983	Sony eVilla	3	0.0165	0.797589	1	0	0	0	0
+8031181	Computer-on-module	13	0.0165	0.990391	1	0	0	0	0
+22419757	Name collision	2	0.0165	0.703478	1	0	0	0	0
+36027149	Weizenbaum Award	1	0.0165	0.538908	1	0	0	0	0
+70201328	Maja Vuković	1	0.0165	0.538908	1	0	0	0	0
+1652911	Spectral efficiency	16	0.0165	0.995867	1	0	0	0	0
+2137712	Connection-oriented communication	7	0.0164	0.945904	1	0	0	0	0
+752991	Entity–relationship model	14	0.0163	0.993171	1	0	0	0	0
+1781233	PC/104	9	0.0162	0.971331	1	0	0	0	0
+8161882	Brazilian Computer Society	4	0.0162	0.86105	1	0	0	0	0
+1731689	Rényi entropy	12	0.0160	0.988497	1	0	0	0	0
+27358159	Cheung–Marks theorem	3	0.0160	0.803245	1	0	0	0	0
+7063485	IAR Systems	4	0.0160	0.86299	1	0	0	0	0
+1303494	Suffix array	7	0.0158	0.950073	1	0	0	0	0
+15460859	Georgia Institute of Technology School of Computer Science	3	0.0158	0.806091	1	0	0	0	0
+45684292	ACM Transactions on Algorithms	3	0.0158	0.806091	1	0	0	0	0
+53614216	Heinz Billing Prize	1	0.0158	0.545151	1	0	0	0	0
+72059305	International Journal of Healthcare Information Systems and Informatics	1	0.0158	0.545151	1	0	0	0	0
+76805178	Filter and refine	1	0.0158	0.545151	1	0	0	0	0
+80230439	CRUVI FPGA card	3	0.0158	0.806091	1	0	0	0	0
+5163904	Error exponent	5	0.0155	0.906974	1	0	0	0	0
+29417433	Apache Pig	2	0.0154	0.717177	1	0	0	0	0
+6101309	Quantities of information	9	0.0153	0.975297	1	0	0	0	0
+23815973	Music Encoding Initiative	3	0.0153	0.811811	1	0	0	0	0
+160224	Interface description language	6	0.0152	0.935941	1	0	0	0	0
+248723	Online encyclopedia	1	0.0150	0.552555	1	0	0	0	0
+12685352	Research Institute for Advanced Computer Science	1	0.0150	0.552555	1	0	0	0	0
+17195791	Traffic flow (computer networking)	5	0.0150	0.910968	1	0	0	0	0
+18933122	Slashdot effect	2	0.0150	0.721645	1	0	0	0	0
+22824905	Hop (computer networking)	4	0.0150	0.872722	1	0	0	0	0
+27381800	CoreExpress	7	0.0150	0.954785	1	0	0	0	0
+31754666	Computer Aided Surgery (journal)	1	0.0150	0.552555	1	0	0	0	0
+47164545	Polynomial decomposition	4	0.0150	0.872722	1	0	0	0	0
+79297557	Catalytic computing	1	0.0150	0.552555	1	0	0	0	0
+2726769	Systems management	6	0.0149	0.937804	1	0	0	0	0
+305846	Vapnik–Chervonenkis dimension	4	0.0148	0.874674	1	0	0	0	0
+25606481	International Journal of Computational Geometry and Applications	2	0.0147	0.726201	1	0	0	0	0
+2266487	Problem solving environment	1	0.0143	0.561556	1	0	0	0	0
+41035808	Management Component Transport Protocol	4	0.0141	0.88251	1	0	0	0	0
+63601960	Information fluctuation complexity	4	0.0141	0.88251	1	0	0	0	0
+17216567	Limiting density of discrete points	6	0.0140	0.944199	1	0	0	0	0
+31696844	International Journal of Computer Assisted Radiology and Surgery	3	0.0140	0.826468	1	0	0	0	0
+83062878	List of artificial intelligence institutions	3	0.0140	0.826468	1	0	0	0	0
+40613	Logic analyzer	4	0.0139	0.884474	1	0	0	0	0
+541496	Cut-through switching	2	0.0139	0.735611	1	0	0	0	0
+80430662	List of computer graphics journals	8	0.0139	0.972828	1	0	0	0	0
+5642731	Information theory and measure theory	13	0.0138	0.99509	1	0	0	0	0
+47237357	SolidRun	5	0.0137	0.922797	1	0	0	0	0
+1886907	Bachelor of Information Technology	7	0.0136	0.963064	1	0	0	0	0
+24811319	Effective complexity	7	0.0136	0.963064	1	0	0	0	0
+1981660	Gerard Salton Award	1	0.0135	0.569686	1	0	0	0	0
+29618699	Shearer's inequality	2	0.0135	0.740651	1	0	0	0	0
+30798197	Conway polynomial (finite fields)	1	0.0135	0.569686	1	0	0	0	0
+41989958	Prize for Innovation in Distributed Computing	1	0.0135	0.569686	1	0	0	0	0
+63058245	János Körner	3	0.0133	0.835535	1	0	0	0	0
+25606521	International Journal of Computational Intelligence and Applications	2	0.0132	0.745577	1	0	0	0	0
+7703569	Comparison of programming languages (strings)	6	0.0130	0.951252	1	0	0	0	0
+908548	Conditional entropy	18	0.0128	0.99933	1	0	0	0	0
+3192516	ACM Computing Classification System	1	0.0128	0.579849	1	0	0	0	0
+14484389	Network equipment provider	2	0.0128	0.750602	1	0	0	0	0
+24736980	Event Processing Technical Society	1	0.0128	0.579849	1	0	0	0	0
+33090200	RSCS	1	0.0128	0.579849	1	0	0	0	0
+37082791	Foundations and Trends in Computer Graphics and Vision	1	0.0128	0.579849	1	0	0	0	0
+39097531	OpenDaylight Project	2	0.0128	0.750602	1	0	0	0	0
+40312837	Devicetree	3	0.0128	0.841649	1	0	0	0	0
+69265237	Network Protocol Virtualization	1	0.0128	0.579849	1	0	0	0	0
+564276	Delimiter	8	0.0127	0.978215	1	0	0	0	0
+31587409	Sanov's theorem	4	0.0126	0.898192	1	0	0	0	0
+166971	Edwin Thompson Jaynes	5	0.0125	0.933133	1	0	0	0	0
+780745	Internet appliance	11	0.0124	0.993143	1	0	0	0	0
+24187991	Tsutomu Kanai Award	2	0.0124	0.755797	1	0	0	0	0
+25744542	Berlekamp–Zassenhaus algorithm	2	0.0124	0.755797	1	0	0	0	0
+42971132	Seoul Accord	2	0.0124	0.755797	1	0	0	0	0
+158571	Harry Nyquist	10	0.0122	0.990735	1	0	0	0	0
+309457	Barcode reader	7	0.0121	0.971225	1	0	0	0	0
+1181779	CMS-2	1	0.0120	0.591028	1	0	0	0	0
+1188659	Punya Thitimajshima	1	0.0120	0.591028	1	0	0	0	0
+2036423	Bar product	1	0.0120	0.591028	1	0	0	0	0
+18909947	Information source (mathematics)	4	0.0118	0.905982	1	0	0	0	0
+29735221	Generalized entropy index	4	0.0118	0.905982	1	0	0	0	0
+10434801	RoboMind	2	0.0117	0.766119	1	0	0	0	0
+1514954	Load-balanced switch	3	0.0115	0.857275	1	0	0	0	0
+7819987	ETX (form factor)	7	0.0115	0.974466	1	0	0	0	0
+3504168	Differential entropy	17	0.0115	0.999468	1	0	0	0	0
+591021	Computational irreducibility	1	0.0113	0.602497	1	0	0	0	0
+20597230	Measurement Studio	1	0.0113	0.602497	1	0	0	0	0
+33552217	Oscillator start-up timer	3	0.0113	0.860456	1	0	0	0	0
+46827997	Lighthouse Labs	1	0.0113	0.602497	1	0	0	0	0
+58003379	Adesto Technologies	1	0.0113	0.602497	1	0	0	0	0
+2195020	Resultant	11	0.0111	0.995269	1	0	0	0	0
+199706	String literal	14	0.0111	0.998581	1	0	0	0	0
+11763375	Concatenated error correction code	8	0.0109	0.985061	1	0	0	0	0
+452018	Data definition language	7	0.0108	0.977542	1	0	0	0	0
+734787	Automatic differentiation	3	0.0108	0.866863	1	0	0	0	0
+33189313	Packet processing	3	0.0108	0.866863	1	0	0	0	0
+862179	Watchdog timer	10	0.0108	0.993705	1	0	0	0	0
+1648455	Heterogeneous network	2	0.0105	0.782792	1	0	0	0	0
+3206423	Versit	1	0.0105	0.613821	1	0	0	0	0
+22521356	Computability in Europe	1	0.0105	0.613821	1	0	0	0	0
+23215202	MPT8080	1	0.0105	0.613821	1	0	0	0	0
+58952059	Photonically Optimized Embedded Microprocessors	1	0.0105	0.613821	1	0	0	0	0
+80182025	Marek Druzdzel	1	0.0105	0.613821	1	0	0	0	0
+27420015	System of polynomial equations	11	0.0105	0.996197	1	0	0	0	0
+3324309	Board support package	6	0.0103	0.969039	1	0	0	0	0
+2948657	Physical computing	4	0.0102	0.923483	1	0	0	0	0
+20814010	Computing (journal)	2	0.0102	0.788389	1	0	0	0	0
+7981806	Code rate	9	0.0099	0.992417	1	0	0	0	0
+2779187	Computer network diagram	3	0.0098	0.879797	1	0	0	0	0
+7490775	Shaping codes	4	0.0098	0.927345	1	0	0	0	0
+12642179	Path computation element	1	0.0098	0.624274	1	0	0	0	0
+53073378	Girl Develop It	1	0.0098	0.624274	1	0	0	0	0
+58006810	Abramov's algorithm	2	0.0098	0.794119	1	0	0	0	0
+44012866	Real-root isolation	5	0.0096	0.956345	1	0	0	0	0
+8431748	Computer and information science	5	0.0095	0.957497	1	0	0	0	0
+1123698	End-to-end delay	6	0.0094	0.974101	1	0	0	0	0
+12218154	Cylindrical algebraic decomposition	4	0.0094	0.931194	1	0	0	0	0
+1999738	SIGCSE	6	0.0093	0.974797	1	0	0	0	0
+320308	North American Network Operators' Group	2	0.0090	0.806129	1	0	0	0	0
+2035678	Gibbs' inequality	9	0.0090	0.994306	1	0	0	0	0
+4149697	Journal of Multimedia	1	0.0090	0.636324	1	0	0	0	0
+21412311	Kullback's inequality	3	0.0090	0.88971	1	0	0	0	0
+31477756	Quantum capacity	2	0.0090	0.806129	1	0	0	0	0
+39592737	Telematic control unit	1	0.0090	0.636324	1	0	0	0	0
+39809989	Real-Time Object-Oriented Modeling	1	0.0090	0.636324	1	0	0	0	0
+52684573	OMNeT++	3	0.0090	0.88971	1	0	0	0	0
+56024347	National Prize for Exact Sciences (Chile)	1	0.0090	0.636324	1	0	0	0	0
+60911058	IEEE Security & Privacy	1	0.0090	0.636324	1	0	0	0	0
+70035652	International Journal of Data Science and Analytics	1	0.0090	0.636324	1	0	0	0	0
+80386196	Norbert Frištacký	2	0.0090	0.806129	1	0	0	0	0
+41023487	Hendrik C. Ferreira	3	0.0088	0.893034	1	0	0	0	0
+71550825	Bretagnolle–Huber inequality	3	0.0088	0.893034	1	0	0	0	0
+924635	Advanced Computing Environment	2	0.0086	0.812456	1	0	0	0	0
+4225907	Docstring	2	0.0086	0.812456	1	0	0	0	0
+6210127	Communication software	2	0.0086	0.812456	1	0	0	0	0
+24824751	Self-dissimilarity	2	0.0086	0.812456	1	0	0	0	0
+3781180	Hartley function	5	0.0086	0.964246	1	0	0	0	0
+3816655	Square-free polynomial	10	0.0086	0.996988	1	0	0	0	0
+23692548	Hardware trojan	3	0.0085	0.896377	1	0	0	0	0
+289450	Risch algorithm	5	0.0084	0.96534	1	0	0	0	0
+1362808	ARC (specification)	2	0.0083	0.818854	1	0	0	0	0
+2839548	Output compare	1	0.0083	0.6491	1	0	0	0	0
+12662643	Hardware compatibility list	3	0.0083	0.899739	1	0	0	0	0
+13521210	Edward Kofler	3	0.0083	0.899739	1	0	0	0	0
+23699292	Distributed source coding	3	0.0083	0.899739	1	0	0	0	0
+42733501	Association for Logic Programming	1	0.0083	0.6491	1	0	0	0	0
+48558046	SIGOPS Mark Weiser Award	1	0.0083	0.6491	1	0	0	0	0
+59762354	SoftwareX	2	0.0083	0.818854	1	0	0	0	0
+67912270	Ani Nenkova	1	0.0083	0.6491	1	0	0	0	0
+3607704	Fano's inequality	6	0.0081	0.980715	1	0	0	0	0
+6212640	Faugère's F4 and F5 algorithms	4	0.0081	0.944468	1	0	0	0	0
+392124	External Data Representation	3	0.0080	0.903095	1	0	0	0	0
+30739620	Data Format Description Language	3	0.0080	0.903095	1	0	0	0	0
+73509826	Johan de Kleer	3	0.0080	0.903095	1	0	0	0	0
+11092014	Named data networking	6	0.0079	0.981944	1	0	0	0	0
+53655818	ShEx	4	0.0079	0.946331	1	0	0	0	0
+63704851	Charles Babbage Premium	2	0.0079	0.825077	1	0	0	0	0
+83129347	Masahito Hayashi	2	0.0079	0.825077	1	0	0	0	0
+18372173	Information diagram	8	0.0078	0.993872	1	0	0	0	0
+1423287	String interning	3	0.0078	0.906498	1	0	0	0	0
+18334553	Inequalities in information theory	12	0.0078	0.99922	1	0	0	0	0
+19424663	UniPro protocol stack	3	0.0078	0.906498	1	0	0	0	0
+31836597	State-dependent information	3	0.0078	0.906498	1	0	0	0	0
+2931056	3Com Audrey	4	0.0077	0.948182	1	0	0	0	0
+6269078	Pragmatic theory of information	4	0.0077	0.948182	1	0	0	0	0
+30059275	Factorization of polynomials over finite fields	7	0.0076	0.990215	1	0	0	0	0
+3015758	Maximum entropy thermodynamics	6	0.0075	0.983726	1	0	0	0	0
+5647048	Karl Küpfmüller	2	0.0075	0.831689	1	0	0	0	0
+8518824	Extensible Forms Description Language	1	0.0075	0.663618	1	0	0	0	0
+13578015	MPLAB	1	0.0075	0.663618	1	0	0	0	0
+22046907	Network forensics	1	0.0075	0.663618	1	0	0	0	0
+31604290	Fundamental Concepts in Programming Languages	1	0.0075	0.663618	1	0	0	0	0
+31691663	William C. Carter Award	1	0.0075	0.663618	1	0	0	0	0
+40889964	Machine Vision and Applications	2	0.0075	0.831689	1	0	0	0	0
+61099017	Gestalt pattern matching	1	0.0075	0.663618	1	0	0	0	0
+70543358	Reliable Data Transfer	2	0.0075	0.831689	1	0	0	0	0
+655822	Information appliance	7	0.0074	0.990883	1	0	0	0	0
+291590	In-circuit emulation	11	0.0074	0.998933	1	0	0	0	0
+2286941	List of types of XML schemas	4	0.0073	0.951857	1	0	0	0	0
+531749	Software Engineering 2004	2	0.0071	0.838618	1	0	0	0	0
+6395189	Teller assist unit	2	0.0071	0.838618	1	0	0	0	0
+11169244	EURASIP Journal on Advances in Signal Processing	2	0.0071	0.838618	1	0	0	0	0
+15935893	Turing Talk	2	0.0071	0.838618	1	0	0	0	0
+81338129	Media center application	2	0.0071	0.838618	1	0	0	0	0
+827006	Object–role modeling	5	0.0069	0.975689	1	0	0	0	0
+13150336	Cooperative MIMO	11	0.0069	0.999176	1	0	0	0	0
+4340898	Shannon–Weaver model	6	0.0069	0.986523	1	0	0	0	0
+24827002	Logical depth	6	0.0069	0.986523	1	0	0	0	0
+2128068	Information flow (information theory)	1	0.0068	0.679297	1	0	0	0	0
+29065548	In-target probe	3	0.0068	0.920159	1	0	0	0	0
+37737648	Surprisal analysis	2	0.0068	0.845593	1	0	0	0	0
+52953373	Hardware backdoor	4	0.0068	0.957293	1	0	0	0	0
+60078637	Reactive synthesis	1	0.0068	0.679297	1	0	0	0	0
+79380800	Tomás Lang	1	0.0068	0.679297	1	0	0	0	0
+18867510	Conditional mutual information	9	0.0067	0.997764	1	0	0	0	0
+37630116	Information-centric networking	5	0.0066	0.977613	1	0	0	0	0
+33691376	C string handling	7	0.0066	0.993319	1	0	0	0	0
+347005	RELAX NG	9	0.0065	0.99794	1	0	0	0	0
+7242445	Power cycling	3	0.0065	0.923603	1	0	0	0	0
+15254255	Harry H. Goode Memorial Award	3	0.0065	0.923603	1	0	0	0	0
+4234887	AP Computer Science	5	0.0065	0.978555	1	0	0	0	0
+6964629	Interaction information	10	0.0065	0.998871	1	0	0	0	0
+26603341	Seymour Cray Computer Engineering Award	5	0.0065	0.978555	1	0	0	0	0
+284938	AC'97	4	0.0064	0.960847	1	0	0	0	0
+29588427	Mikroelektronika	2	0.0064	0.852942	1	0	0	0	0
+46358873	IEEE Transactions on Neural Networks and Learning Systems	2	0.0064	0.852942	1	0	0	0	0
+29317092	Regular semi-algebraic system	4	0.0062	0.962603	1	0	0	0	0
+9927028	Polynomial greatest common divisor	10	0.0062	0.99905	1	0	0	0	0
+18814716	Regular chain	8	0.0061	0.996961	1	0	0	0	0
+624625	On the Cruelty of Really Teaching Computer Science	2	0.0060	0.860416	1	0	0	0	0
+4504051	Channel state information	7	0.0060	0.994646	1	0	0	0	0
+6370069	Operator grammar	1	0.0060	0.695122	1	0	0	0	0
+26292477	Krichevsky–Trofimov estimator	1	0.0060	0.695122	1	0	0	0	0
+31587252	Information projection	2	0.0060	0.860416	1	0	0	0	0
+51619662	Directed information	6	0.0060	0.990045	1	0	0	0	0
+52651586	Growth function	3	0.0060	0.930543	1	0	0	0	0
+53813067	Valentina Salapura	1	0.0060	0.695122	1	0	0	0	0
+60531312	Error exponents in hypothesis testing	3	0.0060	0.930543	1	0	0	0	0
+75037508	Emotional selection (information)	1	0.0060	0.695122	1	0	0	0	0
+857780	Entropic uncertainty	5	0.0059	0.98218	1	0	0	0	0
+6793679	Pointwise mutual information	5	0.0059	0.98218	1	0	0	0	0
+1221919	Sturm's theorem	4	0.0058	0.966064	1	0	0	0	0
+53596792	FGLM algorithm	3	0.0058	0.93403	1	0	0	0	0
+53625492	Gröbner fan	3	0.0058	0.93403	1	0	0	0	0
+347066	Document Schema Definition Languages	4	0.0056	0.967768	1	0	0	0	0
+1149596	TPK algorithm	2	0.0056	0.867896	1	0	0	0	0
+3070397	Software visualization	2	0.0056	0.867896	1	0	0	0	0
+16443289	Fixed–mobile convergence	2	0.0056	0.867896	1	0	0	0	0
+27429654	Corelis	2	0.0056	0.867896	1	0	0	0	0
+30873555	EbXML	2	0.0056	0.867896	1	0	0	0	0
+33230639	Multicast-broadcast single-frequency network	2	0.0056	0.867896	1	0	0	0	0
+49548566	Librem	2	0.0056	0.867896	1	0	0	0	0
+49997022	Cyber manufacturing	2	0.0056	0.867896	1	0	0	0	0
+6961430	Total correlation	10	0.0056	0.999349	1	0	0	0	0
+314205	Polynomial long division	6	0.0055	0.991839	1	0	0	0	0
+21393793	Audio and video interfaces and connectors	3	0.0055	0.937506	1	0	0	0	0
+5868379	Ns (simulator)	4	0.0055	0.96945	1	0	0	0	0
+6843217	Formation matrix	4	0.0055	0.96945	1	0	0	0	0
+6915658	C++ string handling	4	0.0055	0.96945	1	0	0	0	0
+61985190	Graph Query Language	6	0.0054	0.992261	1	0	0	0	0
+2706085	Registered state change notification	1	0.0053	0.711963	1	0	0	0	0
+7824361	Hardware-in-the-loop simulation	2	0.0053	0.87536	1	0	0	0	0
+18246628	Entropy estimation	3	0.0053	0.940966	1	0	0	0	0
+18927887	SIGMOD Edgar F. Codd Innovations Award	1	0.0053	0.711963	1	0	0	0	0
+19272910	Many antennas	5	0.0053	0.985558	1	0	0	0	0
+29321051	Triangular decomposition	6	0.0053	0.992673	1	0	0	0	0
+32546164	Embedded C	1	0.0053	0.711963	1	0	0	0	0
+35996007	ILAND project	1	0.0053	0.711963	1	0	0	0	0
+42325907	ERIL	3	0.0053	0.940966	1	0	0	0	0
+17886112	Synchronous virtual pipe	5	0.0051	0.98636	1	0	0	0	0
+12953311	IEEE John von Neumann Medal	3	0.0050	0.94446	1	0	0	0	0
+41824003	MIMO-OFDM	7	0.0049	0.996835	1	0	0	0	0
+49365	LGM-30 Minuteman	2	0.0049	0.882856	1	0	0	0	0
+2817795	Electronic Notes in Theoretical Computer Science	2	0.0049	0.882856	1	0	0	0	0
+5866008	Privilege revocation (computing)	2	0.0049	0.882856	1	0	0	0	0
+14529261	Rademacher complexity	2	0.0049	0.882856	1	0	0	0	0
+23433345	Coremark	2	0.0049	0.882856	1	0	0	0	0
+35888894	CEU Center for Network Science	2	0.0049	0.882856	1	0	0	0	0
+24445354	Low-voltage detect	3	0.0048	0.94796	1	0	0	0	0
+49863564	Center for Minorities and People with Disabilities in Information Technology	3	0.0048	0.94796	1	0	0	0	0
+11822678	Multi-user MIMO	10	0.0047	0.999647	1	0	0	0	0
+31707735	Generalized minimum-distance decoding	4	0.0047	0.975965	1	0	0	0	0
+1426425	Here document	5	0.0047	0.98866	1	0	0	0	0
+6057100	Berlekamp's algorithm	6	0.0046	0.994569	1	0	0	0	0
+245978	Elimination theory	9	0.0046	0.99937	1	0	0	0	0
+753916	Text Encoding Initiative	6	0.0045	0.994915	1	0	0	0	0
+4759005	Bachelor of Software Engineering	4	0.0045	0.977532	1	0	0	0	0
+20104245	Processing delay	4	0.0045	0.977532	1	0	0	0	0
+29155882	OSIAN	1	0.0045	0.731852	1	0	0	0	0
+37528488	Micro-bursting	1	0.0045	0.731852	1	0	0	0	0
+44311819	Ore algebra	2	0.0045	0.890709	1	0	0	0	0
+53650506	Transition (computer science)	1	0.0045	0.731852	1	0	0	0	0
+70523734	Common data model	1	0.0045	0.731852	1	0	0	0	0
+30872432	Sideloading	8	0.0044	0.998875	1	0	0	0	0
+48416288	Per-user unitary rate control	4	0.0043	0.979071	1	0	0	0	0
+18788208	Joint source and channel coding	3	0.0043	0.954901	1	0	0	0	0
+21785991	Adjusted mutual information	3	0.0043	0.954901	1	0	0	0	0
+34500414	Udacity	3	0.0043	0.954901	1	0	0	0	0
+74954074	AAAI Award for Artificial Intelligence for the Benefit of Humanity	3	0.0043	0.954901	1	0	0	0	0
+1545534	Document Structure Description	2	0.0041	0.898789	1	0	0	0	0
+3351920	Map communication model	2	0.0041	0.898789	1	0	0	0	0
+12287781	Routing domain	2	0.0041	0.898789	1	0	0	0	0
+39901743	List of PowerPC-based game consoles	2	0.0041	0.898789	1	0	0	0	0
+501591	Resource starvation	3	0.0040	0.95832	1	0	0	0	0
+14743352	Software incompatibility	3	0.0040	0.95832	1	0	0	0	0
+47532798	NPL network	7	0.0040	0.998277	1	0	0	0	0
+11711952	Sensor node	4	0.0039	0.98205	1	0	0	0	0
+32224263	Dell M1000e	4	0.0039	0.98205	1	0	0	0	0
+28230973	Smart TV	7	0.0039	0.998407	1	0	0	0	0
+7932827	Spatial multiplexing	9	0.0038	0.999668	1	0	0	0	0
+347726	Schematron	5	0.0038	0.992727	1	0	0	0	0
+1162266	Raj Chandra Bose	1	0.0038	0.756823	1	0	0	0	0
+2566345	Location information server	2	0.0038	0.907183	1	0	0	0	0
+6346763	Mylo (Sony)	1	0.0038	0.756823	1	0	0	0	0
+8433621	Otis Boykin	1	0.0038	0.756823	1	0	0	0	0
+11488382	Unwired enterprise	1	0.0038	0.756823	1	0	0	0	0
+11519324	Connection string	1	0.0038	0.756823	1	0	0	0	0
+24474414	Minimum Fisher information	4	0.0038	0.98349	1	0	0	0	0
+36145695	Triangular network coding	2	0.0038	0.907183	1	0	0	0	0
+52036756	Cache hierarchy	1	0.0038	0.756823	1	0	0	0	0
+66105247	Computational neuroaesthetics	1	0.0038	0.756823	1	0	0	0	0
+67570696	Parsons problem	1	0.0038	0.756823	1	0	0	0	0
+696317	Buchberger's algorithm	4	0.0036	0.984892	1	0	0	0	0
+18756379	Information Object Class (ASN.1)	4	0.0036	0.984892	1	0	0	0	0
+8396078	Z-channel (information theory)	3	0.0035	0.964993	1	0	0	0	0
+26561301	Legacy-free PC	3	0.0035	0.964993	1	0	0	0	0
+36555470	Water-filling algorithm	3	0.0035	0.964993	1	0	0	0	0
+11070790	Maximum entropy spectral estimation	2	0.0034	0.915766	1	0	0	0	0
+16615420	Electronic Letters on Computer Vision and Image Analysis	2	0.0034	0.915766	1	0	0	0	0
+2290664	Bachelor of Computing	5	0.0033	0.994464	1	0	0	0	0
+17669599	Sociology of the Internet	4	0.0032	0.987563	1	0	0	0	0
+49863282	Diversity in computing	4	0.0032	0.987563	1	0	0	0	0
+7489059	Constraint (information theory)	5	0.0032	0.994995	1	0	0	0	0
+253251	Dimension of an algebraic variety	3	0.0030	0.971518	1	0	0	0	0
+287781	Minitel	2	0.0030	0.924484	1	0	0	0	0
+2372128	ISO/IEC 11179	1	0.0030	0.78644	1	0	0	0	0
+2719109	Channel use	2	0.0030	0.924484	1	0	0	0	0
+3573165	Tsallis entropy	2	0.0030	0.924484	1	0	0	0	0
+3919417	Zero suppression	1	0.0030	0.78644	1	0	0	0	0
+20805702	Zero-forcing precoding	4	0.0030	0.988826	1	0	0	0	0
+38606873	Bond-out processor	3	0.0030	0.971518	1	0	0	0	0
+42121865	Black Girls Code	6	0.0030	0.99816	1	0	0	0	0
+50570341	AI & Society	1	0.0030	0.78644	1	0	0	0	0
+70522902	Science of Computer Programming	2	0.0030	0.924484	1	0	0	0	0
+9071235	COM Express	5	0.0029	0.995981	1	0	0	0	0
+314709	Synthetic division	4	0.0028	0.990039	1	0	0	0	0
+5642853	Gambling and information theory	6	0.0028	0.998535	1	0	0	0	0
+14936306	Workgroup (computer networking)	3	0.0028	0.974728	1	0	0	0	0
+23216258	Log sum inequality	3	0.0028	0.974728	1	0	0	0	0
+13546761	3G MIMO	4	0.0026	0.9912	1	0	0	0	0
+24193215	Continuous Computing	2	0.0026	0.933558	1	0	0	0	0
+53545555	Outage probability	4	0.0026	0.9912	1	0	0	0	0
+17125914	EAST-ADL	3	0.0025	0.977888	1	0	0	0	0
+30925309	String interpolation	4	0.0024	0.99231	1	0	0	0	0
+21802005	Time-driven switching	5	0.0024	0.997262	1	0	0	0	0
+77031966	Partial information decomposition	5	0.0024	0.997262	1	0	0	0	0
+10412	Elementary function	4	0.0023	0.993368	1	0	0	0	0
+611421	Hostname	2	0.0023	0.943215	1	0	0	0	0
+956071	Windows domain	3	0.0023	0.980971	1	0	0	0	0
+3507212	Open Platform Management Architecture	1	0.0023	0.821719	1	0	0	0	0
+9506545	JGroups	2	0.0023	0.943215	1	0	0	0	0
+13883695	Federal Networking Council	1	0.0023	0.821719	1	0	0	0	0
+19168805	Machtey Award	2	0.0023	0.943215	1	0	0	0	0
+21670195	Jakarta Persistence Query Language	2	0.0023	0.943215	1	0	0	0	0
+23961263	Network-neutral data center	1	0.0023	0.821719	1	0	0	0	0
+24067206	MCU 8051 IDE	1	0.0023	0.821719	1	0	0	0	0
+25725947	Network-Integrated Multimedia Middleware	1	0.0023	0.821719	1	0	0	0	0
+26955741	Continuous availability	1	0.0023	0.821719	1	0	0	0	0
+30220369	Amin Shokrollahi	1	0.0023	0.821719	1	0	0	0	0
+33005784	HackNY	1	0.0023	0.821719	1	0	0	0	0
+33970218	DECbit	1	0.0023	0.821719	1	0	0	0	0
+35839140	Statistics and Computing	1	0.0023	0.821719	1	0	0	0	0
+36959070	Multipacket reception	1	0.0023	0.821719	1	0	0	0	0
+47132182	Hack Reactor	1	0.0023	0.821719	1	0	0	0	0
+49860814	ACM-W	3	0.0023	0.980971	1	0	0	0	0
+56913555	Apache Celix	1	0.0023	0.821719	1	0	0	0	0
+81151866	Hourglass model	2	0.0023	0.943215	1	0	0	0	0
+82971351	Mostafa Ammar	1	0.0023	0.821719	1	0	0	0	0
+2574343	SPARQL	6	0.0021	0.999266	1	0	0	0	0
+45403481	Girls Who Code	5	0.0021	0.997981	1	0	0	0	0
+80437336	List of quantum computing journals	4	0.0021	0.994367	1	0	0	0	0
+650684	Network Driver Interface Specification	3	0.0020	0.983965	1	0	0	0	0
+8632359	Software metering	3	0.0020	0.983965	1	0	0	0	0
+10706645	Bachelor of Computer Information Systems	5	0.0020	0.9983	1	0	0	0	0
+346925	Regular Language description for XML	2	0.0019	0.953442	1	0	0	0	0
+398931	Measure-preserving dynamical system	2	0.0019	0.953442	1	0	0	0	0
+1242700	Graphical Models	2	0.0019	0.953442	1	0	0	0	0
+2324576	A Symbolic Analysis of Relay and Switching Circuits	2	0.0019	0.953442	1	0	0	0	0
+17885031	Pipeline forwarding	4	0.0019	0.995303	1	0	0	0	0
+29469215	Ceibo emulator	2	0.0019	0.953442	1	0	0	0	0
+59864839	Randomized benchmarking	2	0.0019	0.953442	1	0	0	0	0
+6202910	MADI	3	0.0018	0.986873	1	0	0	0	0
+31590539	Content centric networking	4	0.0017	0.99617	1	0	0	0	0
+50353761	GraphQL	4	0.0017	0.99617	1	0	0	0	0
+4095359	Logic of information	2	0.0015	0.963836	1	0	0	0	0
+4878864	DISCUS	2	0.0015	0.963836	1	0	0	0	0
+5184821	Modulo-N code	1	0.0015	0.862515	1	0	0	0	0
+6059689	Cantor–Zassenhaus algorithm	4	0.0015	0.996964	1	0	0	0	0
+7813116	Microsoft Award	2	0.0015	0.963836	1	0	0	0	0
+8093260	XML validation	4	0.0015	0.996964	1	0	0	0	0
+9654898	Log management	2	0.0015	0.963836	1	0	0	0	0
+19135506	IP connectivity access network	1	0.0015	0.862515	1	0	0	0	0
+24272293	Kleene Award	2	0.0015	0.963836	1	0	0	0	0
+24860432	Global network	2	0.0015	0.963836	1	0	0	0	0
+31350212	Secure end node	1	0.0015	0.862515	1	0	0	0	0
+31547791	Open Compute Project	1	0.0015	0.862515	1	0	0	0	0
+31698015	Berlekamp–Welch algorithm	1	0.0015	0.862515	1	0	0	0	0
+33810267	Flash memory emulator	3	0.0015	0.989671	1	0	0	0	0
+36408395	Statistical manifold	1	0.0015	0.862515	1	0	0	0	0
+36631161	Forecasting complexity	2	0.0015	0.963836	1	0	0	0	0
+43124569	Network domain	1	0.0015	0.862515	1	0	0	0	0
+52204420	Graph entropy	3	0.0015	0.989671	1	0	0	0	0
+54692968	Network eavesdropping	1	0.0015	0.862515	1	0	0	0	0
+57707341	Ace Stream	2	0.0015	0.963836	1	0	0	0	0
+79707214	Functional information	2	0.0015	0.963836	1	0	0	0	0
+13284111	Wu's method of characteristic set	4	0.0013	0.997681	1	0	0	0	0
+22192523	Master of Science in Information Technology	3	0.0013	0.992292	1	0	0	0	0
+47697827	Sophistication (complexity theory)	3	0.0013	0.992292	1	0	0	0	0
+80430544	List of robotics journals	3	0.0013	0.992292	1	0	0	0	0
+6827570	Comparison of streaming media software	2	0.0011	0.974109	1	0	0	0	0
+19755266	Pharos network coordinates	4	0.0011	0.998311	1	0	0	0	0
+21899209	Time-driven priority	4	0.0011	0.998311	1	0	0	0	0
+44251177	AP Computer Science Principles	2	0.0011	0.974109	1	0	0	0	0
+57111064	Fingerprint scanner	2	0.0011	0.974109	1	0	0	0	0
+68990413	Hardware for artificial intelligence	2	0.0011	0.974109	1	0	0	0	0
+2407197	Embedded C++	3	0.0010	0.99464	1	0	0	0	0
+34524905	FTOS	3	0.0010	0.99464	1	0	0	0	0
+45124802	Software intelligence	3	0.0010	0.99464	1	0	0	0	0
+356415	Computer-aided maintenance	1	0.0008	0.914344	1	0	0	0	0
+717671	Query string	2	0.0008	0.983784	1	0	0	0	0
+1763516	Embedded Java	1	0.0008	0.914344	1	0	0	0	0
+1775224	Jetronic	3	0.0008	0.996642	1	0	0	0	0
+4496246	Trimming (computer programming)	1	0.0008	0.914344	1	0	0	0	0
+6219357	AIMACO	2	0.0008	0.983784	1	0	0	0	0
+6495416	Incompressible string	3	0.0008	0.996642	1	0	0	0	0
+7588022	Background debug mode interface	3	0.0008	0.996642	1	0	0	0	0
+7915003	Preferential attachment	1	0.0008	0.914344	1	0	0	0	0
+8843405	Producer–consumer problem	2	0.0008	0.983784	1	0	0	0	0
+9947492	Digifant	2	0.0008	0.983784	1	0	0	0	0
+11537140	.QL	2	0.0008	0.983784	1	0	0	0	0
+12461173	Vivaldi coordinates	3	0.0008	0.996642	1	0	0	0	0
+13038870	80 Plus	1	0.0008	0.914344	1	0	0	0	0
+15948517	Narada multicast protocol	1	0.0008	0.914344	1	0	0	0	0
+16719424	Enhanced entity–relationship model	2	0.0008	0.983784	1	0	0	0	0
+18204753	Data Base Task Group	1	0.0008	0.914344	1	0	0	0	0
+18308626	Radio science subsystem	1	0.0008	0.914344	1	0	0	0	0
+20138960	SUMIT	2	0.0008	0.983784	1	0	0	0	0
+22533215	Packet Tracer	1	0.0008	0.914344	1	0	0	0	0
+25798041	QualNet	3	0.0008	0.996642	1	0	0	0	0
+32687587	Phoenix network coordinates	3	0.0008	0.996642	1	0	0	0	0
+35609244	Migration (virtualization)	1	0.0008	0.914344	1	0	0	0	0
+37612285	Alternation (formal language theory)	1	0.0008	0.914344	1	0	0	0	0
+41553887	Janet basis	1	0.0008	0.914344	1	0	0	0	0
+45075440	ScreenOS	1	0.0008	0.914344	1	0	0	0	0
+46512443	Extended reality	1	0.0008	0.914344	1	0	0	0	0
+52918006	IEEE Computer Science and Engineering Undergraduate Teaching Award	1	0.0008	0.914344	1	0	0	0	0
+52981231	Cognition enhanced Natural language Information Analysis Method	1	0.0008	0.914344	1	0	0	0	0
+54309575	Software safety classification	1	0.0008	0.914344	1	0	0	0	0
+54498795	National Information Network	1	0.0008	0.914344	1	0	0	0	0
+54592282	Minimum-Pairs Protocol	2	0.0008	0.983784	1	0	0	0	0
+72257559	Internet intervention	1	0.0008	0.914344	1	0	0	0	0
+73825961	Network Coordinate System	3	0.0008	0.996642	1	0	0	0	0
+74151415	Fresh variable	1	0.0008	0.914344	1	0	0	0	0
+78819724	Journal of Big Data	1	0.0008	0.914344	1	0	0	0	0
+2788522	Host model	2	0.0004	0.992663	1	0	0	0	0
+3047554	Kelly criterion	2	0.0004	0.992663	1	0	0	0	0
+3469399	SCSI Enclosure Services	2	0.0004	0.992663	1	0	0	0	0
+3475321	Motronic	2	0.0004	0.992663	1	0	0	0	0
+4896789	Log analysis	2	0.0004	0.992663	1	0	0	0	0
+5843539	Bisection bandwidth	2	0.0004	0.992663	1	0	0	0	0
+9991540	Observed information	2	0.0004	0.992663	1	0	0	0	0
+19523646	Tektronix hex format	2	0.0004	0.992663	1	0	0	0	0
+20210883	Quantum t-design	2	0.0004	0.992663	1	0	0	0	0
+24247569	Pacemaker failure	2	0.0004	0.992663	1	0	0	0	0
+25530924	RNDIS	2	0.0004	0.992663	1	0	0	0	0
+28873588	Pacemaker crosstalk	2	0.0004	0.992663	1	0	0	0	0
+34549363	Critical code studies	2	0.0004	0.992663	1	0	0	0	0
+39450160	Dell Networking Operating System	2	0.0004	0.992663	1	0	0	0	0
+49597315	Computer bureau	2	0.0004	0.992663	1	0	0	0	0
+53383534	Native Girls Code	2	0.0004	0.992663	1	0	0	0	0
+63654792	Medical Image Analysis (journal)	2	0.0004	0.992663	1	0	0	0	0
+73419606	Module SQL	2	0.0004	0.992663	1	0	0	0	0
+9008	Debit card	1	0.0000	1	1	0	0	0	0
+64333	Reed's law	1	0.0000	1	1	0	0	0	0
+313690	WinGate	1	0.0000	1	1	0	0	0	0
+418496	XSIL	1	0.0000	1	1	0	0	0	0
+418514	Binary Format Description language	1	0.0000	1	1	0	0	0	0
+568646	Simplified Instructional Computer	1	0.0000	1	1	0	0	0	0
+839260	Venus Express	1	0.0000	1	1	0	0	0	0
+937514	SURAnet	1	0.0000	1	1	0	0	0	0
+996678	MPU-401	1	0.0000	1	1	0	0	0	0
+1000634	NesC	1	0.0000	1	1	0	0	0	0
+1339640	Oversampling	1	0.0000	1	1	0	0	0	0
+1583648	Smart Battery System	1	0.0000	1	1	0	0	0	0
+1862060	SQR	1	0.0000	1	1	0	0	0	0
+2100845	Directory System Agent	1	0.0000	1	1	0	0	0	0
+2789076	Schwartz–Zippel lemma	1	0.0000	1	1	0	0	0	0
+3847169	Strings (Unix)	1	0.0000	1	1	0	0	0	0
+4951756	Interactive Pager	1	0.0000	1	1	0	0	0	0
+6148575	Diebold 10xx	1	0.0000	1	1	0	0	0	0
+6512314	META II	1	0.0000	1	1	0	0	0	0
+6816862	Ethernet over USB	1	0.0000	1	1	0	0	0	0
+6934687	Constant-weight code	1	0.0000	1	1	0	0	0	0
+8075592	EXPRESS (data modeling language)	1	0.0000	1	1	0	0	0	0
+8447449	Reciprocity (network science)	1	0.0000	1	1	0	0	0	0
+8983045	ISCSI Extensions for RDMA	1	0.0000	1	1	0	0	0	0
+9346488	Expression language	1	0.0000	1	1	0	0	0	0
+11643734	Fundamental modeling concepts	1	0.0000	1	1	0	0	0	0
+12887799	Biological pacemaker	1	0.0000	1	1	0	0	0	0
+13649912	Linear partial information	1	0.0000	1	1	0	0	0	0
+14240296	One-way quantum computer	1	0.0000	1	1	0	0	0	0
+15381468	Downloadable Sounds	1	0.0000	1	1	0	0	0	0
+16143231	SES-2 Enclosure Management	1	0.0000	1	1	0	0	0	0
+17368524	SAF-TE	1	0.0000	1	1	0	0	0	0
+19739736	Proebsting's paradox	1	0.0000	1	1	0	0	0	0
+19815283	Convergence (routing)	1	0.0000	1	1	0	0	0	0
+20355262	Temporal expressions	1	0.0000	1	1	0	0	0	0
+21577832	Embedded hypervisor	1	0.0000	1	1	0	0	0	0
+24952083	SoaML	1	0.0000	1	1	0	0	0	0
+27067225	TimeML	1	0.0000	1	1	0	0	0	0
+28153186	Open JTAG	1	0.0000	1	1	0	0	0	0
+30860415	Michele Mosca	1	0.0000	1	1	0	0	0	0
+31708940	Zyablov bound	1	0.0000	1	1	0	0	0	0
+32050924	WSSUS model	1	0.0000	1	1	0	0	0	0
+32843712	Udemy	1	0.0000	1	1	0	0	0	0
+33676779	Large-scale Complex IT Systems	1	0.0000	1	1	0	0	0	0
+34115448	Maximal information coefficient	1	0.0000	1	1	0	0	0	0
+34286697	Alert correlation	1	0.0000	1	1	0	0	0	0
+34992890	Franca IDL	1	0.0000	1	1	0	0	0	0
+37630506	List of smart TV platforms	1	0.0000	1	1	0	0	0	0
+38856771	Lego Mindstorms EV3	1	0.0000	1	1	0	0	0	0
+39815911	PowerEdge VRTX	1	0.0000	1	1	0	0	0	0
+40076829	SIGCSE Technical Symposium on Computer Science Education	1	0.0000	1	1	0	0	0	0
+40559984	Standard Test and Programming Language	1	0.0000	1	1	0	0	0	0
+40735869	Radio access technology	1	0.0000	1	1	0	0	0	0
+41789555	Server Base System Architecture	1	0.0000	1	1	0	0	0	0
+42167253	Ecomechatronics	1	0.0000	1	1	0	0	0	0
+42836571	Similarity (network science)	1	0.0000	1	1	0	0	0	0
+44079682	Cardiac Pacemakers, Inc.	1	0.0000	1	1	0	0	0	0
+44144744	TV gateway	1	0.0000	1	1	0	0	0	0
+44507974	List of SPARQL implementations	1	0.0000	1	1	0	0	0	0
+46515715	Swiss Network Operators Group	1	0.0000	1	1	0	0	0	0
+46885960	Economics of networks	1	0.0000	1	1	0	0	0	0
+46996238	Single-root input/output virtualization	1	0.0000	1	1	0	0	0	0
+47147130	Liouvillian function	1	0.0000	1	1	0	0	0	0
+47532691	Tillie the All-Time Teller	1	0.0000	1	1	0	0	0	0
+47937215	The Master Algorithm	1	0.0000	1	1	0	0	0	0
+52321029	Web@cademie	1	0.0000	1	1	0	0	0	0
+55700067	IPv4 shared address space	1	0.0000	1	1	0	0	0	0
+55789686	Human information interaction	1	0.0000	1	1	0	0	0	0
+56651332	ONAP	1	0.0000	1	1	0	0	0	0
+58588999	LGM-35 Sentinel	1	0.0000	1	1	0	0	0	0
+59871251	MIDI 2.0	1	0.0000	1	1	0	0	0	0
+61146406	Log-rank conjecture	1	0.0000	1	1	0	0	0	0
+61537795	Rugged smartphone	1	0.0000	1	1	0	0	0	0
+64398175	MsQuic	1	0.0000	1	1	0	0	0	0
+65639409	Bendix Electrojector	1	0.0000	1	1	0	0	0	0
+69191109	Interning (computer science)	1	0.0000	1	1	0	0	0	0
+70478590	Natarajan dimension	1	0.0000	1	1	0	0	0	0
+72218761	Software composition analysis	1	0.0000	1	1	0	0	0	0
+74977871	Nessum	1	0.0000	1	1	0	0	0	0
+82255159	Universal hypothesis testing	1	0.0000	1	1	0	0	0	0
+82959304	The Note Processor (software)	1	0.0000	1	1	0	0	0	0
+83217447	Abhik Roychoudhury	1	0.0000	1	1	0	0	0	0

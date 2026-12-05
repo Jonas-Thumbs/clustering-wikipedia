@@ -367,9 +367,17 @@ def log_bessel(order: float, k: np.ndarray) -> np.ndarray:
         return np.where(scaled > 1e-290, np.log(scaled) + k, approx)
 
 
-def vmf_mixture(x: np.ndarray, k: int, seed: int, iterations: int = 100) -> np.ndarray:
-    """Mixture of von Mises-Fisher distributions fitted by EM, concentration
-    per component (Banerjee et al. 2005), started from spherical k-means."""
+def vmf_log_joint(x: np.ndarray, weights: np.ndarray, centres: np.ndarray, kappa: np.ndarray) -> np.ndarray:
+    """log(weight_c * density_c(x_i)) of every unit row of x under every component."""
+    d = x.shape[1]
+    constant = (d / 2 - 1) * np.log(kappa) - d / 2 * np.log(2 * np.pi) - log_bessel(d / 2 - 1, kappa)
+    return np.log(weights) + constant + (x @ centres.T) * kappa
+
+
+def vmf_fit(x: np.ndarray, k: int, seed: int, iterations: int = 100):
+    """((weights, centres, concentrations), responsibilities) of a mixture of
+    von Mises-Fisher distributions fitted by EM, concentration per component
+    (Banerjee et al. 2005), started from spherical k-means."""
     labels, centres = spherical_kmeans(x, k, seed, starts=3)
     d = x.shape[1]
     responsibility = np.eye(k)[labels]
@@ -381,14 +389,19 @@ def vmf_mixture(x: np.ndarray, k: int, seed: int, iterations: int = 100) -> np.n
         centres = total / np.maximum(length, 1e-12)[:, None]
         r = np.clip(length / weight, 1e-8, 1 - 1e-6)
         kappa = r * (d - r * r) / (1 - r * r)
-        constant = (d / 2 - 1) * np.log(kappa) - d / 2 * np.log(2 * np.pi) - log_bessel(d / 2 - 1, kappa)
-        joint = np.log(weight / weight.sum()) + constant + (x @ centres.T) * kappa
+        parameters = (weight / weight.sum(), centres.copy(), kappa)
+        joint = vmf_log_joint(x, *parameters)
         norm = logsumexp(joint, axis=1)
         responsibility = np.exp(joint - norm[:, None])
         if norm.sum() - previous < 1e-6 * abs(norm.sum()):
             break
         previous = norm.sum()
-    return np.argmax(responsibility, axis=1)
+    return parameters, responsibility
+
+
+def vmf_mixture(x: np.ndarray, k: int, seed: int, iterations: int = 100) -> np.ndarray:
+    """The most responsible component of each row under vmf_fit."""
+    return np.argmax(vmf_fit(x, k, seed, iterations)[1], axis=1)
 
 
 def cluster_alternative(x: np.ndarray, algorithm: str, targets: list[int], seed: int) -> dict[int, np.ndarray]:

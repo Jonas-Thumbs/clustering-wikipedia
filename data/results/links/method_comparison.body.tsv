@@ -1,0 +1,6 @@
+corpus	source	leiden_resolution	leiden_communities_ge5	infomap_communities	infomap_communities_ge5	infomap_largest_share	infomap_repro_ami	infomap_converged	ami_at_selected	best_leiden_resolution	ami_at_best	nesting	nesting_shuffled
+arizona	body	1.0	11	85	58	0.1181	0.9636	1	0.6269	2.0	0.7023	0.9055	0.2523
+computer_science	body	0.75	10	88	69	0.1179	0.9753	1	0.5478	2.0	0.7278	0.9384	0.3568
+literature	body	1.25	18	93	52	0.1050	0.9679	1	0.7231	2.0	0.7709	0.9466	0.2354
+vital_level_3	body	1.0	4	3	3	0.8138	0.9885	1	0.3110	0.75	0.4149	0.4735	0.2955
+vital_level_4	body	1.25	10	33	26	0.4495	0.8389	1	0.4981	2.0	0.5537	0.5913	0.1947

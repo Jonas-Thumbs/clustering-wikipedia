@@ -55,6 +55,9 @@ python scripts/divergence/consensus_agreement.py              # the same on cons
 python scripts/divergence/divergence_index.py                 # Arizona; --source, --corpus
 python scripts/divergence/divergence_sensitivity.py           # how the rankings move with settings
 python scripts/divergence/divergence_statistics.py            # significance and factors, all corpora (~15 min)
+python scripts/methods/method_features.py --only minilm       # SBERT vectors of whole articles
+python scripts/divergence/full_article_significance.py        # significance with those vectors
+python scripts/divergence/text_side_variation.py              # text-side seeds, cluster counts, granularity
 ```
 
 The scripts in `scripts/divergence/` need the text pipeline's features and
@@ -63,7 +66,7 @@ clusters ([text_branch.md](text_branch.md)). Outputs live under
 
 Tests: `tests/test_sql_dump.py`, `tests/test_split_link_sources.py`,
 `tests/test_link_analysis.py`, `tests/test_link_communities.py`,
-`tests/test_compare_partitions.py`.
+`tests/test_compare_partitions.py`, `tests/test_results_analysis.py`.
 
 ### Graph construction
 
@@ -239,7 +242,7 @@ keep a link (mean of five):
 | computer_science | 0.99 | 0.95 | 0.90 | 0.84 | 0.67 |
 | literature | 0.96 | 0.86 | 0.83 | 0.75 | 0.63 |
 | vital_level_3 | 0.95 | 0.86 | 0.87 | 0.78 | 0.71 |
-| vital_level_4 | 0.87 | 0.79 | 0.70 | 0.65 | 0.51 |
+| vital_level_4 | 0.86 | 0.79 | 0.70 | 0.65 | 0.51 |
 
 Original communities (5+ articles) that stay stable, meaning a mean best
 Jaccard overlap of 0.75 or more (Hennig 2007; 0.5 or less is dissolved):
@@ -297,7 +300,7 @@ keeping its number of them, and is averaged over five rewirings.
 | computer_science | 3,444 / 1,657 | 65% / 21% | 0.63 / 0.63 | 78% / 70% | 24 / 21 of 26 |
 | literature | 3,411 / 8,359 | 33% / 14% | 0.51 / 0.58 | 65% / 47% | 14 / 25 of 32 |
 | vital_level_3 | 28,679 / 9,713 | 55% / 27% | 0.61 / 0.80 | 79% / 72% | 11 / 19 of 22 |
-| vital_level_4 | 12,425 / 5,653 | 52% / 11% | 0.51 / 0.65 | 64% / 48% | 21 / 32 of 42 |
+| vital_level_4 | 12,425 / 5,653 | 44% / 11% | 0.51 / 0.65 | 64% / 48% | 21 / 32 of 42 |
 
 - Navbox links are **not random**: they fall inside body communities far more
   often than rewired ones (p ≤ 0.001 everywhere), though less often than body
@@ -427,7 +430,7 @@ links, consensus builds at resolution 1.0, 1,185 linked articles, ranking the
   an arbitrary subset of those ties. It is not usable for ranking as it stands.
 - `ndi_percentile` has no such ties and a chance level that does not depend on
   degree, but see the sensitivity results below. List pages are
-  over-represented near its top (10 of the top 50, against 48 of 460 overall),
+  over-represented near its top (12 of the top 50, against 55 of 460 overall),
   and the very high-degree `Arizona` article ranks 15th.
 - **Primary index for per-article claims: `ndi_percentile`** (section 7.2).
   `ndi_partition` cannot separate individual articles: for one partition it is
@@ -545,11 +548,12 @@ participation and z are correlated, so read single coefficients with care.
 
 **Significant articles against the rest.** Articles with more links are easier
 to find significant, so the test shuffles the significant label only within 50
-degree bins (FDR across factors). With SBERT:
+degree bins (FDR across factors). With SBERT on title and lead:
 
 - Participation is higher among significant articles in computer science, Level
   3 and Level 4 (q ≤ 0.0014), not clearly in Arizona (q = 0.11) or literature
-  (q = 0.17).
+  (q = 0.17). This split between corpora does not carry over to every text
+  representation (`full_article_groups.tsv`).
 - Navbox-only share is not significantly higher among significant articles in
   any corpus.
 - Arizona's significant articles are more often list pages (56% against 17%
@@ -560,13 +564,14 @@ degree bins (FDR across factors). With SBERT:
 **Roles: an earlier result that does not hold.** With single Leiden runs at
 resolution 1.0, Guimera-Amaral *connector* roles were over-represented among
 significant articles in computer science, Level 3 and Level 4. With the
-consensus partitions they are not over-represented in any corpus (closest:
-Level 3, q = 0.11). In Level 4 it is now *kinless* articles (participation
-above 0.8) that are over-represented: 18 of the 44 significant, against 15%
-expected at their degrees (q < 0.001), while peripheral articles and connector
-hubs are under-represented. Roles are fixed cut-offs on participation, so which
-role carries the effect moves with the partition. **Report participation, not
-roles.**
+consensus partitions at the selected resolutions they are not over-represented
+in any corpus (closest: Level 3, q = 0.11), though at some other resolutions
+they are (`factor_resolution.tsv`). In Level 4 it is now *kinless* articles
+(participation above 0.8) that are over-represented: 18 of the 44 significant,
+against 15% expected at their degrees (q < 0.001), while peripheral articles
+and connector hubs are under-represented. Roles are fixed cut-offs on
+participation, so which role carries the effect moves with the partition.
+**Report participation, not roles.**
 
 **Across resolutions** (SBERT, the stored consensus partition at each).
 Participation coefficient in the regression; \* where significant articles also
@@ -590,10 +595,12 @@ the table); † where the coefficient's interval includes zero.
 **What the evidence supports.** Bridging position (links spread over several
 communities) is the community-based property most consistently tied to
 text-link divergence: positive in all 15 regressions at the selected
-resolutions and in every corpus from resolution 1.0 up, and clearly higher
-among significant articles in computer science, Level 3 and Level 4, though not
-in Arizona or literature. Betweenness, a related measure, is positive in 14 of
-15 regressions. Some association is expected, since an article linking into
+resolutions and in every corpus from resolution 1.0 up. With SBERT on title and
+lead it is also clearly higher among significant articles in computer science,
+Level 3 and Level 4, though not in Arizona or literature; other text
+representations do not divide the corpora in the same way
+(`full_article_groups.tsv`). Betweenness, a related measure, is positive in 14
+of 15 regressions. Some association is expected, since an article linking into
 several communities tends to link to more varied text. There is no sign that
 navbox-heavy neighbourhoods drive divergence of body links, and no consistent
 sign for hubs or ambiguous articles. These are associations, not causes.
@@ -609,10 +616,8 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
 
 ## 8. Open items
 
-- The significance test of 7.2 has not been run with SBERT vectors of the full
-  article (chunked), which would help settle its dependence on lead against
-  full text.
-- The agreement ranges of section 6 do not include text-side seed variation
-  (UMAP, k-means). [method_comparison.md](method_comparison.md) measures it
-  separately.
+- The intervals of section 6 do not include text-side seed variation. Intervals
+  and corpus differences that do are in
+  `data/results/agreement/text_seed_summary.tsv` and `text_seed_pairs.tsv`
+  (`text_side_variation.py`).
 - The overview's optional taxonomy audit and Wiki-CS check have not been done.

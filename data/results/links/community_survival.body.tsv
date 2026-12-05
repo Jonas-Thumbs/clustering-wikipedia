@@ -1,0 +1,54 @@
+corpus	community	size	top_articles	jaccard_removed_0.0	jaccard_removed_0.05	jaccard_removed_0.1	jaccard_removed_0.2	jaccard_removed_0.4
+arizona	10	209	Arizona; Ira Hayes; Arizona–Arizona State football rivalry	0.998	0.919	0.819	0.709	0.514
+arizona	1	178	Index of Arizona-related articles; Colorado River; Grand Canyon	0.990	0.870	0.857	0.760	0.555
+arizona	0	143	List of governors of Arizona; Arizona State Legislature; Arizona House of Representatives	1.000	0.947	0.935	0.849	0.718
+arizona	6	135	Pima County, Arizona; Maricopa County, Arizona; Yavapai County, Arizona	0.966	0.893	0.791	0.676	0.558
+arizona	5	105	Heard Museum; Arizona Women's Hall of Fame; Tuba City, Arizona	0.992	0.906	0.733	0.642	0.449
+arizona	9	101	Timeline of Arizona; Timeline of Phoenix, Arizona; Phoenix metropolitan area	0.996	0.945	0.840	0.783	0.646
+arizona	7	94	Nogales, Arizona; List of radio stations in Arizona; Douglas, Arizona	0.985	0.877	0.734	0.666	0.410
+arizona	8	82	Arizona Territory; Cochise; Elsatsoosu	0.974	0.857	0.807	0.734	0.502
+arizona	4	74	List of people from Arizona; List of people from Phoenix; List of people from Tucson, Arizona	1.000	0.953	0.805	0.759	0.563
+arizona	2	32	Steward Observatory; Kitt Peak National Observatory; Lowell Observatory	1.000	0.994	0.937	0.860	0.810
+arizona	3	20	Capital punishment in Arizona; Arizona Department of Corrections, Rehabilitation and Reentry; Arizona State Prison Complex – Florence	1.000	0.746	0.883	0.836	0.339
+computer_science	3	423	Computer science; List of computer science journals; List of computer science awards	1.000	0.987	0.954	0.867	0.595
+computer_science	2	251	Embedded system; Software; Computer hardware	1.000	0.964	0.942	0.879	0.723
+computer_science	4	203	Internet; Internet Protocol; Packet switching	1.000	0.933	0.896	0.821	0.687
+computer_science	1	174	Information theory; Entropy (information theory); Mutual information	1.000	0.986	0.962	0.945	0.828
+computer_science	0	163	String (computer science); SQL; Assembly language	0.961	0.924	0.869	0.828	0.641
+computer_science	5	45	Computer algebra; Gröbner basis; Resultant	0.996	0.982	0.977	0.977	0.891
+computer_science	9	19	MIMO; Spatial multiplexing; Multi-user MIMO	1.000	0.968	0.990	0.837	0.807
+computer_science	12	13	Women in computing; Black Girls Code; Girls Who Code	0.629	0.672	0.564	0.831	0.545
+computer_science	11	8	Bachelor of Information Technology; Bachelor of Computer Science; Bachelor of Science in Information Technology	1.000	0.978	0.848	0.906	0.418
+computer_science	14	6	Dell M1000e; Dell PowerConnect; FTOS	1.000	1.000	1.000	0.867	0.764
+literature	1	148	Literature; Glossary of literary terms; Literary theory	0.923	0.803	0.646	0.522	0.439
+literature	5	130	Romanticism; Satire; Gothic fiction	0.707	0.574	0.534	0.483	0.361
+literature	2	123	List of writing genres; Genre fiction; List of genres	0.994	0.904	0.832	0.784	0.624
+literature	3	102	Stock character; Villain; Archetype	0.960	0.829	0.756	0.700	0.601
+literature	4	91	Outline of literature; Aeneid; List of years in literature	0.969	0.732	0.680	0.544	0.381
+literature	7	86	Music industry; Rock music; Album era	0.984	0.975	0.975	0.927	0.872
+literature	8	64	History of books; Egyptian hieroglyphs; History of writing	0.994	0.950	0.909	0.862	0.746
+literature	9	47	List of top book lists; Modern Library's 100 Best Novels; Bokklubben World Library	0.957	0.900	0.801	0.793	0.502
+literature	0	37	Autobiography; Memoir; Travel literature	0.979	0.822	0.892	0.539	0.350
+literature	24	34	List of New Testament uncials; List of New Testament minuscules (1–1000); List of New Testament minuscules (1001–2000)	1.000	1.000	1.000	1.000	0.983
+literature	6	31	Proverb; Fable; Panchatantra	0.888	0.509	0.572	0.452	0.237
+literature	11	30	Literary genre; Apocalypse; Transgressive fiction	0.955	0.791	0.745	0.601	0.450
+literature	17	27	Self-portrait; Abjection; Cindy Sherman	1.000	0.949	0.961	0.951	0.748
+literature	12	25	Grey literature; Grey Literature International Steering Committee; Grey Literature Network Service	1.000	0.944	0.899	0.813	0.718
+literature	14	21	Qasida; Persian literature; Ghazal	0.973	0.955	0.660	0.490	0.743
+literature	13	18	Miscellany; Anonymous work; Stylometry	0.967	0.702	0.693	0.446	0.205
+literature	16	10	Natya Shastra; Rasa (aesthetics); Indian aesthetics	1.000	0.978	1.000	0.960	0.815
+literature	19	7	List of non-fiction works made into feature films; List of short fiction made into feature films; List of fiction works made into feature films (0–9, A–C)	1.000	0.975	1.000	1.000	1.000
+vital_level_3	1	291	World War II; India; Europe	0.982	0.924	0.926	0.866	0.795
+vital_level_3	0	257	Philosophy; Aristotle; Age of Enlightenment	0.979	0.940	0.927	0.894	0.784
+vital_level_3	3	256	Physics; History of science; Quantum mechanics	0.964	0.872	0.942	0.841	0.854
+vital_level_3	2	195	Bacteria; Animal; Fungus	0.955	0.926	0.917	0.868	0.857
+vital_level_4	2	247	Hydrogen; Electron; Iron	0.963	0.922	0.841	0.744	0.688
+vital_level_4	4	231	Species; World Health Organization; Animal	0.971	0.919	0.889	0.788	0.662
+vital_level_4	3	160	South America; North America; Mexico	0.878	0.757	0.718	0.602	0.408
+vital_level_4	5	150	China; Buddhism; Encyclopædia Britannica	0.934	0.856	0.807	0.727	0.567
+vital_level_4	0	146	Russia; Soviet Union; Europe	0.730	0.592	0.380	0.440	0.346
+vital_level_4	8	139	Eastern Orthodox Church; Religion; New Testament	0.625	0.706	0.358	0.420	0.354
+vital_level_4	1	131	World War II; YouTube; Academy Awards	0.717	0.714	0.600	0.603	0.407
+vital_level_4	6	121	Culture; Social science; Jean-Jacques Rousseau	0.521	0.475	0.353	0.455	0.320
+vital_level_4	7	92	Claude Monet; Pyotr Ilyich Tchaikovsky; Claude Debussy	0.738	0.773	0.647	0.732	0.495
+vital_level_4	9	78	Sub-Saharan Africa; West Africa; Ethiopia	0.942	0.832	0.821	0.674	0.592
