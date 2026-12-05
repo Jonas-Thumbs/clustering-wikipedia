@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Where Text and Links Disagree — Wikipedia Clustering</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="container">
     <!-- 1. Hero Header -->
     <header class="hero">
-      <div class="hero-eyebrow">CS 472/572 Unsupervised Machine Learning &middot; Northern Arizona University (Fall 2026)</div>
       <h1>Where Text and Links Disagree: Topological&ndash;Semantic Divergence in Cross-Domain Wikipedia Corpora</h1>
-      <p class="hero-subtitle" style="margin-bottom: 8px; font-weight: 600; color: var(--text);">
+      <p class="hero-subtitle" style="margin-bottom: 4px; font-weight: 600; color: var(--text);">
         Jonas Thumbs &amp; Skyler Guard
       </p>
-      <p class="hero-subtitle">
-        Comparing unsupervised text representations against hyperlink community structure across five Wikipedia domains.
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
+        Northern Arizona University &middot; Fall 2026
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/Jonas-Thumbs/clustering-wikipedia" target="_blank" rel="noopener">
+        <a class="btn btn-primary" href="https://github.com/Jonas-Thumbs/clustering-wikipedia" target="_blank"
+          rel="noopener">
           GitHub Repository
         </a>
         <a class="btn btn-secondary" href="./explorer/index.html" target="_blank" rel="noopener">
@@ -28,11 +30,17 @@
       </div>
 
       <div class="tldr-box">
-        <h2>TL;DR &mdash; Core Findings</h2>
+        <h2>What We Did (2-Minute Overview)</h2>
         <ul>
-          <li><strong>Moderate baseline agreement:</strong> Consensus AMI between text clusters and link communities ranges from <code>0.383</code> (Arizona) to <code>0.572</code> (Literature).</li>
-          <li><strong>Cross-branch gap exceeds most method choices:</strong> Switching between text and links (median AMI <code>0.25&ndash;0.47</code>) moves partitions farther than random seeds (<code>0.80&ndash;0.89</code>) or most single algorithm/embedding changes.</li>
-          <li><strong>Bridging drives divergence:</strong> Cross-community bridging (participation coefficient, positive in <code>15/15</code> fits; betweenness, positive in <code>14/15</code> fits) consistently predicts per-article divergence, whereas navbox share and hub degree do not.</li>
+          <li><strong>Built 5 Wikipedia datasets:</strong> Extracted ~1,000&ndash;1,600 articles across five domains
+            (Arizona, Computer Science, Literature, and two Vital Articles sets) and stripped wiki markup into clean
+            text.</li>
+          <li><strong>Grouped articles two ways:</strong> Clustered articles <em>by what they say</em> (TF-IDF &amp;
+            Sentence-BERT text embeddings) and <em>by how they link</em> (Leiden communities in the hyperlink graph).
+          </li>
+          <li><strong>Compared the two views:</strong> Measured how much the text-based and link-based groupings agree,
+            tested whether different clustering methods change the result, and looked at which articles sit between
+            different link groups.</li>
         </ul>
       </div>
     </header>
@@ -41,28 +49,31 @@
     <section id="explorer">
       <h2 class="section-title">Interactive Semantic Cluster Explorer</h2>
       <p>
-        Explore the 2D UMAP manifolds across corpora, comparing <strong>TF-IDF + TruncatedSVD (100-d)</strong> against
-        <strong>Sentence-BERT (384-d)</strong> and <strong>Spherical K-Means</strong> against <strong>HDBSCAN</strong>.
-        Hover over any point to inspect the article title, cluster assignment, and cleaned lead snippet.
+        Explore the 2D UMAP maps of the text clusters. Switch between corpora, text representations
+        (<strong>TF-IDF + SVD</strong> vs. <strong>Sentence-BERT</strong>), and clustering algorithms
+        (<strong>K-Means</strong> vs. <strong>HDBSCAN</strong>), and hover over any dot to read the article title and
+        summary.
       </p>
       <div class="explorer-frame-wrap">
         <div class="explorer-toolbar">
           <span>Embedded Interactive Explorer (<code>./explorer/index.html</code>)</span>
-          <a class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" href="./explorer/index.html" target="_blank" rel="noopener">
+          <a class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" href="./explorer/index.html"
+            target="_blank" rel="noopener">
             Fullscreen &nearr;
           </a>
         </div>
-        <iframe class="explorer-iframe" src="./explorer/index.html" title="Interactive Semantic Cluster Explorer" loading="lazy"></iframe>
+        <iframe class="explorer-iframe" src="./explorer/index.html" title="Interactive Semantic Cluster Explorer"
+          loading="lazy"></iframe>
       </div>
     </section>
 
     <!-- 3. Dataset & Five Wikipedia Corpora -->
     <section id="datasets">
-      <h2 class="section-title">Dataset &amp; Five Wikipedia Corpora</h2>
+      <h2 class="section-title">Five Wikipedia Corpora</h2>
       <p>
-        All corpora are extracted from the <code>enwiki 2026-09-01</code> SQL/XML dump.
-        They span distinct structural regimes: category-traversal corpora (<code>arizona</code>, <code>computer_science</code>, <code>literature</code>)
-        and curated encyclopedic cores (<code>vital_level_3</code> and <code>vital_level_4</code>, which share <code>154</code> articles).
+        All five datasets come from the <code>enwiki 2026-09-01</code> dump and cover contrasting structures:
+        three domain-specific category traversals and two broad encyclopedic cores (<code>vital_level_3</code> and
+        <code>vital_level_4</code>, which share <code>154</code> articles).
       </p>
       <div class="table-wrap">
         <table>
@@ -83,44 +94,60 @@
 
     <!-- 4. Dual-Branch Methodology -->
     <section id="methodology">
-      <h2 class="section-title">Dual-Branch Methodology</h2>
+      <h2 class="section-title">How It Works: Two Independent Branches</h2>
       <div class="two-col">
         <div class="pipeline-card">
-          <h3>Text Branch (Semantic)</h3>
+          <h3>Text Branch (What Articles Say)</h3>
           <ol>
-            <li><strong>4-Stage Cleaning:</strong> <code>mwparserfromhell</code> AST parsing strips templates, infoboxes, files, refs, and HTML into clean <code>lead_text</code> and <code>full_text</code>.</li>
-            <li><strong>Dual Representations:</strong>
-              <ul>
-                <li><code>all-MiniLM-L6-v2</code> SBERT (384-d, contextual embeddings).</li>
-                <li>TF-IDF (1&ndash;2 n-grams) + TruncatedSVD (100-d, LSA).</li>
-              </ul>
-            </li>
-            <li><strong>Subspace &amp; Clustering:</strong> Project to a 10-d UMAP subspace for fair comparison of Spherical K-Means and HDBSCAN (<code>leaf</code>), plus direct 2D UMAP for visualization.</li>
+            <li><strong>Clean text:</strong> Strip infoboxes, templates, files, and refs into clean
+              <code>lead_text</code> and <code>full_text</code>.</li>
+            <li><strong>Encode meaning:</strong> 384-d Sentence-BERT (<code>all-MiniLM-L6-v2</code>) and 100-d TF-IDF +
+              SVD.</li>
+            <li><strong>Cluster:</strong> Project to a 10-d UMAP subspace and run Spherical K-Means and HDBSCAN
+              (<code>leaf</code>).</li>
           </ol>
         </div>
 
         <div class="pipeline-card">
-          <h3>Link Branch (Topological)</h3>
+          <h3>Link Branch (How Articles Connect)</h3>
           <ol>
-            <li><strong>Link Source Separation:</strong> Separate literal prose <code>body</code> wikilinks from template/navigation-box (<code>nav</code>) links.</li>
-            <li><strong>Consensus Leiden:</strong> 50-run consensus Leiden community detection across resolution parameters <code>&gamma; &isin; [0.25, 2.0]</code>.</li>
-            <li><strong>Validation &amp; Null Models:</strong> Degree-preserving random-graph null models and Infomap comparison.</li>
+            <li><strong>Split link types:</strong> Separate prose <code>body</code> links from shared template/navbox
+              (<code>nav</code>) links.</li>
+            <li><strong>Detect communities:</strong> Run 50-seed consensus Leiden across resolutions
+              <code>&gamma; &isin; [0.25, 2.0]</code>.</li>
+            <li><strong>Validate:</strong> Compare against degree-preserving random null models and Infomap.</li>
           </ol>
           <div class="note-banner">
-            <strong>Key takeaway:</strong> Navbox templates artificially inflate hub degrees and merge topically distinct articles into shared cliques.
+            <strong>Why split navboxes?</strong> Navigation templates link dozens of articles together automatically,
+            inflating hub degrees and blurring real topical links.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Main Results & Analysis -->
-    <section id="results">
-      <h2 class="section-title">Main Results &amp; Analysis</h2>
+    <!-- 5. Findings & Results (Moved to End) -->
+    <section id="findings">
+      <h2 class="section-title">Key Findings &amp; Results</h2>
+
+      <div class="tldr-box" style="margin-bottom: 24px;">
+        <h2>Main Takeaways</h2>
+        <ul>
+          <li><strong>Moderate agreement:</strong> Text clusters and link communities agree only moderately across all
+            five corpora (consensus AMI <code>0.383</code> to <code>0.572</code>).</li>
+          <li><strong>Text vs. links is a bigger gap than algorithm choice:</strong> Switching between text and links
+            (median AMI <code>0.25&ndash;0.47</code>) changes groupings more than random seeds
+            (<code>0.80&ndash;0.89</code>) or most single method changes.</li>
+          <li><strong>Bridging articles diverge most:</strong> Articles that connect multiple link communities (high
+            participation coefficient in <code>15/15</code> fits, high betweenness in <code>14/15</code>) diverge
+            most&mdash;not raw hubs or navbox-heavy pages.</li>
+        </ul>
+      </div>
 
       <h3 class="subsection-title">5.1 Baseline Text&ndash;Link Agreement</h3>
       <p>
-        Across all five corpora, consensus Adjusted Mutual Information (AMI) between text clusters and link communities is moderate,
-        peaking in <code>literature</code> (<code>0.572</code>) and dropping lowest in <code>arizona</code> (<code>0.383</code>).
+        Agreement (Adjusted Mutual Information, where <code>1.0</code> is identical and <code>0.0</code> is chance) is
+        highest in
+        <code>literature</code> (<code>0.572</code>) and lowest in <code>arizona</code> (<code>0.383</code>).
       </p>
       <div class="table-wrap">
         <table>
@@ -136,16 +163,17 @@
         </table>
       </div>
 
-      <h3 class="subsection-title">5.2 Sensitivity to Method Choices</h3>
+      <h3 class="subsection-title">5.2 Does Changing the Algorithm Close the Gap?</h3>
       <p>
-        Does changing the clustering algorithm, embedding, or dimensionality reduction move partitions as much as switching between text and links?
-        At <code>K = 15</code> clusters on each corpus's body-link giant component, text vs. links (median AMI <code>0.25&ndash;0.47</code>)
-        exceeds random seed variation (<code>0.80&ndash;0.89</code>) and most single method changes.
+        No. At <code>K = 15</code> clusters on each corpus's body-link giant component, switching between text and links
+        (median AMI <code>0.25&ndash;0.47</code>) moves partitions farther than almost any single change on either side.
       </p>
       <figure>
-        <img src="assets/method_choices_k15.png" alt="One change of method against the text-link difference at 15 clusters" />
+        <img src="assets/method_choices_k15.png"
+          alt="One change of method against the text-link difference at 15 clusters" />
         <figcaption>
-          <strong>Method sensitivity at K = 15:</strong> Cross-branch agreement (text vs. links) compared against within-branch perturbations
+          <strong>Method sensitivity at K = 15:</strong> Cross-branch agreement (text vs. links) compared against
+          within-branch perturbations
           (seeds, clustering algorithms, dimensionality reductions, representations, and stochastic block models).
         </figcaption>
       </figure>
@@ -162,10 +190,12 @@
         </table>
       </div>
 
-      <h3 class="subsection-title">5.3 What Explains Divergence? (<code>ndi_percentile</code> &amp; Statistical Findings)</h3>
+      <h3 class="subsection-title">5.3 What Explains Article-Level Divergence?</h3>
       <p>
-        Per-article divergence is quantified via an exact one-sided randomization test with Benjamini&ndash;Hochberg FDR correction (<code>ndi_percentile</code>).
-        Multiple regression across corpora shows that <strong>bridging position</strong> in the link graph&mdash;not raw hub degree or navbox share&mdash;consistently predicts divergence.
+        Using an exact one-sided randomization test with FDR correction (<code>ndi_percentile</code>), multiple
+        regression shows
+        that <strong>cross-community bridging</strong> drives divergence, whereas navbox share and raw hub degree do
+        not.
       </p>
       <div class="table-wrap">
         <table>
@@ -181,9 +211,12 @@
       </div>
 
       <p>
-        <strong>Concrete Arizona examples:</strong> Articles such as <em>Arizona</em>, <em>Wulfenite</em>, <em>Nogales, Arizona</em>, and
-        <em>Theodore Roosevelt Lake Bridge</em> exhibit high divergence because they bridge distinct geographic, mineralogical, or infrastructure link communities
-        while their text aligns with a single topical cluster. Note that list pages and lead-only vs. full-text representations can also amplify apparent divergence.
+        <strong>Arizona examples:</strong> Articles like <em>Arizona</em>, <em>Wulfenite</em>, <em>Nogales,
+          Arizona</em>, and
+        <em>Theodore Roosevelt Lake Bridge</em> sit at the intersection of distinct geographic, mineralogical, or
+        infrastructure link communities
+        while their text aligns with a single topic. (Note: list pages and lead-only vs. full-text encodings can also
+        amplify divergence.)
       </p>
       <div class="table-wrap">
         <table>
@@ -204,9 +237,12 @@
       <h2 class="section-title">Limitations</h2>
       <div class="card">
         <ul style="padding-left: 20px; color: var(--text-secondary);">
-          <li><strong>Lead vs. Full Text:</strong> SBERT embeddings and the topic block model encode lead sections, whereas TF-IDF/SVD encodes cleaned full articles.</li>
-          <li><strong>Category-Traversal Sparsity:</strong> Category-derived corpora (especially <code>computer_science</code> and <code>literature</code>) contain 200+ isolated nodes in the link graph.</li>
-          <li><strong>Baseline Seeds:</strong> Baseline agreement uses fixed UMAP/K-Means seeds, whereas method-sensitivity sweeps explicitly measure seed variance.</li>
+          <li><strong>Lead vs. Full Text:</strong> SBERT and the topic block model encode lead sections, while
+            TF-IDF/SVD encodes cleaned full articles.</li>
+          <li><strong>Sparsity in Category Corpora:</strong> Category-derived graphs (especially
+            <code>computer_science</code> and <code>literature</code>) have 200+ isolated articles.</li>
+          <li><strong>Baseline Seeds:</strong> Baseline agreement uses fixed UMAP/K-Means seeds, while
+            method-sensitivity sweeps explicitly measure seed variance.</li>
         </ul>
       </div>
     </section>
@@ -280,4 +316,5 @@
     })();
   </script>
 </body>
+
 </html>
