@@ -82,7 +82,7 @@
               <th>Corpus</th>
               <th class="num">Articles</th>
               <th>Construction</th>
-              <th class="num">Edges (<code>both</code>)</th>
+              <th class="num">Edges (all links)</th>
               <th class="num">Density</th>
               <th class="num">Isolated</th>
             </tr>
@@ -137,9 +137,10 @@
           <li><strong>Text vs. links is a bigger gap than algorithm choice:</strong> Switching between text and links
             (median AMI <code>0.25&ndash;0.47</code>) changes groupings more than random seeds
             (<code>0.80&ndash;0.89</code>) or most single method changes.</li>
-          <li><strong>Bridging articles diverge most:</strong> Articles that connect multiple link communities (high
-            participation coefficient in <code>15/15</code> fits, high betweenness in <code>14/15</code>) diverge
-            most&mdash;not raw hubs or navbox-heavy pages.</li>
+          <li><strong>Bridging articles diverge more:</strong> Articles whose links spread across several link
+            communities (participation coefficient positive in <code>15/15</code> fits, betweenness in
+            <code>14/15</code>) diverge more. This is an association, not a cause, and the number of links and navbox
+            share show no such push.</li>
         </ul>
       </div>
 
@@ -155,8 +156,8 @@
             <tr>
               <th>Corpus</th>
               <th class="num">Consensus AMI</th>
-              <th>Link-Source Effect</th>
-              <th>Resolution Behaviour</th>
+              <th>AMI by Link Source</th>
+              <th>Chosen Resolution</th>
             </tr>
           </thead>
           <tbody id="baseline-tbody"></tbody>
@@ -193,9 +194,10 @@
       <h3 class="subsection-title">5.3 What Explains Article-Level Divergence?</h3>
       <p>
         Using an exact one-sided randomization test with FDR correction (<code>ndi_percentile</code>), multiple
-        regression shows
-        that <strong>cross-community bridging</strong> drives divergence, whereas navbox share and raw hub degree do
-        not.
+        rank regressions
+        on nine factors (five corpora by three text representations) show that <strong>cross-community
+          bridging</strong> goes with higher divergence in every fit, whereas navbox share and the number of links do
+        not push it up. These are associations, not causes.
       </p>
       <div class="table-wrap">
         <table>
@@ -211,20 +213,17 @@
       </div>
 
       <p>
-        <strong>Arizona examples:</strong> Articles like <em>Arizona</em>, <em>Wulfenite</em>, <em>Nogales,
-          Arizona</em>, and
-        <em>Theodore Roosevelt Lake Bridge</em> sit at the intersection of distinct geographic, mineralogical, or
-        infrastructure link communities
-        while their text aligns with a single topic. (Note: list pages and lead-only vs. full-text encodings can also
-        amplify divergence.)
+        <strong>Arizona examples:</strong> Only 18 of 1,185 tested Arizona articles are significantly divergent under
+        Sentence-BERT, and ten of them are list pages. Only <em>Arizona</em> is significant under all three text
+        representations, so the others are candidates to read, not firm findings.
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Article (Arizona)</th>
-              <th>Structural Pattern</th>
-              <th>Why Text &amp; Links Diverge</th>
+              <th>Links</th>
+              <th>Result</th>
             </tr>
           </thead>
           <tbody id="examples-tbody"></tbody>

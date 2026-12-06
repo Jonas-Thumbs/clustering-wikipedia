@@ -1,5 +1,4 @@
-// Modular results data store for the clustering-wikipedia project page.
-// Update numbers here to refresh tables and metrics without editing HTML structure.
+// Results shown on the project page. Values come from the tables in data/results/.
 
 window.PROJECT_RESULTS = {
   corpora: [
@@ -7,51 +6,46 @@ window.PROJECT_RESULTS = {
       id: "arizona",
       name: "Arizona",
       articles: "1,455",
-      construction: "Category traversal (geotagged & regional)",
+      construction: "Category traversal",
       edgesBoth: "11,341",
       densityBoth: "0.01072",
-      isolatedBoth: "203",
-      notes: "High template/navbox share; sparse regional subgraphs."
+      isolatedBoth: "203"
     },
     {
       id: "computer_science",
       name: "Computer Science",
       articles: "1,597",
-      construction: "Category / topic hierarchy",
+      construction: "Category traversal",
       edgesBoth: "5,101",
       densityBoth: "0.00400",
-      isolatedBoth: "214",
-      notes: "Lowest graph density; specialized technical subfields."
+      isolatedBoth: "214"
     },
     {
       id: "literature",
       name: "Literature",
       articles: "1,424",
-      construction: "Category / topic hierarchy",
+      construction: "Category traversal",
       edgesBoth: "11,770",
       densityBoth: "0.01162",
-      isolatedBoth: "272",
-      notes: "Authors, genres, and literary periods."
+      isolatedBoth: "272"
     },
     {
       id: "vital_level_3",
       name: "Vital Level 3",
       articles: "999",
-      construction: "Wikipedia Vital Articles (Level 3)",
+      construction: "Wikipedia Vital Articles, Level 3",
       edgesBoth: "38,392",
       densityBoth: "0.07701",
-      isolatedBoth: "0",
-      notes: "Densest core graph; broad foundational world knowledge."
+      isolatedBoth: "0"
     },
     {
       id: "vital_level_4",
       name: "Vital Level 4",
       articles: "1,500",
-      construction: "Wikipedia Vital Articles (Level 4 sample)",
-      edgesBoth: "12,350",
-      densityBoth: "0.01098",
-      isolatedBoth: "1",
-      notes: "Shares 154 articles with Vital Level 3."
+      construction: "Wikipedia Vital Articles, Level 4 (random sample; shares 154 articles with Level 3)",
+      edgesBoth: "18,078",
+      densityBoth: "0.01608",
+      isolatedBoth: "1"
     }
   ],
 
@@ -59,32 +53,32 @@ window.PROJECT_RESULTS = {
     {
       corpus: "Literature",
       consensusAmi: "0.572",
-      linkSourceEffect: "Body links align more cleanly with literary genres than navboxes",
-      resolutionNote: "Stable across γ ∈ [0.75, 1.25]"
+      linkSourceEffect: "Body 0.57 &middot; all links 0.49 &middot; navbox only 0.42",
+      resolutionNote: "&gamma; = 1.25 (modularity 0.53, random graphs 0.35). AMI 0.54 at &gamma; 0.5, 0.56 at 2.0"
     },
     {
       corpus: "Computer Science",
-      consensusAmi: "0.514",
-      linkSourceEffect: "Strong technical subfields; sparse body links",
-      resolutionNote: "Peak modularity 0.666 at γ = 0.75"
-    },
-    {
-      corpus: "Vital Level 4",
-      consensusAmi: "0.468",
-      linkSourceEffect: "Broad topical spread; moderate navbox inflation",
-      resolutionNote: "Peak modularity 0.437 at γ = 1.0"
+      consensusAmi: "0.489",
+      linkSourceEffect: "Body 0.49 &middot; all links 0.54 &middot; navbox only 0.46",
+      resolutionNote: "&gamma; = 0.75 (modularity 0.70, random graphs 0.45). AMI 0.47 at &gamma; 0.5, 0.53 at 2.0"
     },
     {
       corpus: "Vital Level 3",
-      consensusAmi: "0.441",
-      linkSourceEffect: "Dense cross-domain links reduce partition sharpness",
-      resolutionNote: "Peak modularity 0.337 at γ = 1.0"
+      consensusAmi: "0.465",
+      linkSourceEffect: "Body 0.47 &middot; all links 0.51 &middot; navbox only 0.46",
+      resolutionNote: "&gamma; = 1.0 (modularity 0.33, random graphs 0.11). AMI 0.25 at &gamma; 0.5, 0.66 at 2.0"
+    },
+    {
+      corpus: "Vital Level 4",
+      consensusAmi: "0.422",
+      linkSourceEffect: "Body 0.42 &middot; all links 0.52 &middot; navbox only 0.45",
+      resolutionNote: "&gamma; = 1.25 (modularity 0.38, random graphs 0.19). AMI 0.20 at &gamma; 0.5, 0.49 at 2.0"
     },
     {
       corpus: "Arizona",
       consensusAmi: "0.383",
-      linkSourceEffect: "Lowest agreement; geographic hubs & navboxes bridge disparate topics",
-      resolutionNote: "Peak modularity 0.436 at γ = 1.0"
+      linkSourceEffect: "Body 0.38 &middot; all links 0.33 &middot; navbox only 0.45",
+      resolutionNote: "&gamma; = 1.0 (modularity 0.48, random graphs 0.30). AMI 0.28 at &gamma; 0.5, 0.40 at 2.0"
     }
   ],
 
@@ -125,45 +119,45 @@ window.PROJECT_RESULTS = {
     {
       predictor: "Participation coefficient (bridging across link communities)",
       consistency: "Positive in 15 / 15 fits",
-      role: "Primary driver of high ndi_percentile"
+      role: "Articles whose links spread across several communities diverge more"
     },
     {
       predictor: "Betweenness centrality",
-      consistency: "Positive in 14 / 15 fits",
-      role: "Strong secondary bridging predictor"
+      consistency: "Positive in 14 / 15 fits (not significant in 1)",
+      role: "A related bridging measure, with the same direction"
     },
     {
       predictor: "Navbox link share",
-      consistency: "Inconsistent / non-significant",
-      role: "Does not consistently explain per-article divergence"
+      consistency: "Not significant in 12 / 15 fits; negative in 3",
+      role: "No consistent push toward divergence"
     },
     {
-      predictor: "Hub degree (total degree)",
-      consistency: "Inconsistent / non-significant",
-      role: "Raw popularity alone does not drive divergence without bridging"
+      predictor: "Number of links (log degree)",
+      consistency: "Negative in 9, positive in 3, not significant in 3",
+      role: "More links does not mean more divergence once the other factors are held fixed"
     }
   ],
 
   arizonaExamples: [
     {
       title: "Arizona",
-      pattern: "Central state-level hub",
-      note: "Bridges geographic, historical, and political link communities while text summarizes broad state overview."
+      pattern: "668 links; participation 0.84",
+      note: "Divergence 0.42 (median article 0.14), q &lt; 10<sup>-12</sup>. The only article significant under all three text representations."
     },
     {
-      title: "Wulfenite",
-      pattern: "Cross-domain mineral / state symbol",
-      note: "Text clusters with geology/minerals; links pull toward Arizona state symbols and regional mining."
+      title: "Heard Museum",
+      pattern: "42 links; participation 0.41",
+      note: "Divergence 0.57, q &lt; 10<sup>-12</sup>. Significant with Sentence-BERT only."
     },
     {
-      title: "Nogales, Arizona",
-      pattern: "Border town / cross-regional bridge",
-      note: "Links connect Mexican–American border infrastructure and Santa Cruz County communities."
+      title: "Arizona Highways",
+      pattern: "14 links; participation 0.69",
+      note: "Divergence 0.47, q = 0.012. Significant with Sentence-BERT only."
     },
     {
-      title: "Theodore Roosevelt Lake Bridge",
-      pattern: "Infrastructure / geography bridge",
-      note: "Text aligns with engineering/bridges; links tie into Gila County, Salt River, and dam networks."
+      title: "List of people from Arizona",
+      pattern: "List page; 42 links",
+      note: "Divergence 0.59, q &lt; 10<sup>-12</sup>. Significant with Sentence-BERT and TF-IDF on the lead. Ten of the 18 significant Arizona articles are list pages."
     }
   ]
 };
