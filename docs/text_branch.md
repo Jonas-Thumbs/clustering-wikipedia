@@ -89,8 +89,8 @@ python scripts/text/select_k.py                 # after the two extract scripts
 python scripts/text/run_highdim_clustering.py   # optional, after project_umap.py
 ```
 
-`scripts/interactive_explorer/` shows the clusters of four of the corpora (not
-`vital_level_4` yet) in a browser; see its
+`scripts/interactive_explorer/` shows the clusters of all five corpora in a
+browser; see its
 [README](../scripts/interactive_explorer/README.md).
 
 Output checks: `check_text_cleaning.py`, `check_features.py`,

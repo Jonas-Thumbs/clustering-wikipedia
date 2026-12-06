@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 import numpy as np
 
-CORPORA = ["arizona", "computer_science", "literature", "vital_level_3"]
+CORPORA = ["arizona", "computer_science", "literature", "vital_level_3", "vital_level_4"]
 
 ROOT_DIR = Path(__file__).parent.parent.parent
 PROJECTIONS_DIR = ROOT_DIR / "data" / "derived" / "projections"
@@ -289,7 +289,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <header>
     <div class="brand">
       <h1>Wikipedia Semantic Cluster Explorer</h1>
-      <span>Interactive UMAP 2D Manifolds with Article Inspection</span>
+      <span>Interactive UMAP 2D Manifolds with Article Inspection &middot; Excerpts from English Wikipedia (CC BY-SA 4.0)</span>
     </div>
 
     <div class="controls">
@@ -297,6 +297,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <label for="corpus-select">Corpus</label>
         <select id="corpus-select">
           <option value="vital_level_3">Vital Level 3 (999)</option>
+          <option value="vital_level_4">Vital Level 4 (1,500)</option>
           <option value="computer_science">Computer Science (1,597)</option>
           <option value="literature">Literature (1,424)</option>
           <option value="arizona">Arizona (1,455)</option>

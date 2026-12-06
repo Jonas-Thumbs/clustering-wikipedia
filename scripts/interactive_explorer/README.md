@@ -6,7 +6,7 @@ An interactive web-based visualization tool for exploring Wikipedia article clus
 
 ## Features
 
-- **Corpus Selection**: Switch dynamically between `Vital Level 3`, `Computer Science`, `Literature`, and `Arizona`.
+- **Corpus Selection**: Switch dynamically between `Vital Level 3`, `Vital Level 4`, `Computer Science`, `Literature`, and `Arizona`.
 - **Dual Representation**: Toggle between **TF-IDF + TruncatedSVD** (100-d LSA) and **Sentence-BERT** (384-d contextual embeddings).
 - **Dual Clustering Algorithms**: Compare **$K$-Means** (Spherical partition) against **HDBSCAN** (density-based with noise/outlier detection).
 - **Interactive Inspection**:
