@@ -46,7 +46,7 @@ scripts/divergence/            text-link agreement and per-article divergence
 scripts/methods/               sensitivity of the groupings to method choices
 scripts/figures/               export of the result tables and the figures
 scripts/lib/                   shared code
-scripts/interactive_explorer/  browser view of the text clusters, for presentation
+scripts/interactive_explorer/  browser views: the text clusters (site/explorer/) and all results (site/visuals/)
 tests/                         checks of the analysis code on inputs with known answers
 ```
 

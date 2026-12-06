@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results explorer — Where Text and Links Disagree</title>
+  <link rel="stylesheet" href="visuals.css" />
+</head>
+
+<body>
+  <header class="top">
+    <div>
+      <a class="back" href="../index.html">&larr; Project page</a>
+      <h1>Results explorer</h1>
+    </div>
+    <label class="ctl corpus" id="corpus-ctl"><span>Corpus</span><select id="corpus"></select></label>
+  </header>
+  <nav id="tabs" aria-label="Views"></nav>
+  <p id="blurb" class="blurb"></p>
+  <main id="view"></main>
+  <footer class="foot">
+    Article titles come from English Wikipedia (2026-09-01 dump), CC BY-SA 4.0. All values are read from
+    <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/data/results">data/results/</a>.
+  </footer>
+  <script src="data.js"></script>
+  <script src="core.js"></script>
+  <script src="scatter.js"></script>
+  <script src="charts.js"></script>
+  <script src="map.js"></script>
+  <script src="agreement.js"></script>
+  <script src="divergence.js"></script>
+  <script src="more.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+corpus	group	choice	n	median	low	high	text_vs_links
+arizona	Same method, new random seed	text	1	0.8747	0.8747	0.8747	0.2537
+arizona	Same method, new random seed	links	1	0.8919	0.8919	0.8919	0.2537
+arizona	One change on the text side	clustering algorithm	1	0.7468	0.7468	0.7468	0.2537
+arizona	One change on the text side	4 further algorithms	4	0.7209	0.6792	0.7801	0.2537
+arizona	One change on the text side	reduction	1	0.5780	0.5780	0.5780	0.2537
+arizona	One change on the text side	autoencoder reduction	1	0.5904	0.5904	0.5904	0.2537
+arizona	One change on the text side	diffusion-map reduction	1	0.5193	0.5193	0.5193	0.2537
+arizona	One change on the text side	random projection	1	0.2237	0.2237	0.2237	0.2537
+arizona	One change on the text side	PCA to 2 dimensions, not 10	1	0.3561	0.3561	0.3561	0.2537
+arizona	One change on the text side	tokenisation	1	0.5418	0.5418	0.5418	0.2537
+arizona	One change on the text side	BM25 term weights	1	0.6984	0.6984	0.6984	0.2537
+arizona	One change on the text side	phrase detection	1	0.6671	0.6671	0.6671	0.2537
+arizona	One change on the text side	representation	1	0.4920	0.4920	0.4920	0.2537
+arizona	One change on the text side	lead section or full article	1	0.4679	0.4679	0.4679	0.2537
+arizona	One change on the text side	LDA instead of NMF	1	0.2247	0.2247	0.2247	0.2537
+arizona	One change on the text side	LDA fitted again	1	0.4221	0.4221	0.4221	0.2537
+arizona	One change on the link side	clustering algorithm	1	0.8069	0.8069	0.8069	0.2537
+arizona	One change on the link side	4 further algorithms	4	0.7515	0.7080	0.8176	0.2537
+arizona	One change on the link side	block model instead of Leiden	1	0.3539	0.3539	0.3539	0.2537
+arizona	One change on the link side	reduction	1	0.6279	0.6279	0.6279	0.2537
+arizona	One change on the link side	autoencoder reduction	1	0.6249	0.6249	0.6249	0.2537
+arizona	One change on the link side	diffusion-map reduction	1	0.4239	0.4239	0.4239	0.2537
+arizona	One change on the link side	random projection	1	0.4639	0.4639	0.4639	0.2537
+arizona	One change on the link side	PCA to 2 dimensions, not 10	1	0.3573	0.3573	0.3573	0.2537
+arizona	One change on the link side	spectral or NetMF embedding	1	0.5883	0.5883	0.5883	0.2537
+arizona	One change on the link side	node2vec variants (3)	3	0.6173	0.6143	0.6255	0.2537
+arizona	One change on the link side	edge weighting	1	0.6543	0.6543	0.6543	0.2537
+arizona	One change on the link side	hub down-weighting (2)	2	0.6633	0.6418	0.6849	0.2537
+arizona	One change on the link side	add navigation-box links	1	0.4502	0.4502	0.4502	0.2537
+arizona	One change on the link side	directed links	1	0.3060	0.3060	0.3060	0.2537
+arizona	One change on the link side	bibliographic coupling	1	0.3985	0.3985	0.3985	0.2537
+arizona	One change on the link side	co-citation	1	0.3946	0.3946	0.3946	0.2537
+computer_science	Same method, new random seed	text	1	0.8859	0.8859	0.8859	0.3892
+computer_science	Same method, new random seed	links	1	0.8736	0.8736	0.8736	0.3892
+computer_science	One change on the text side	clustering algorithm	1	0.7453	0.7453	0.7453	0.3892
+computer_science	One change on the text side	4 further algorithms	4	0.7549	0.6996	0.7940	0.3892
+computer_science	One change on the text side	reduction	1	0.6591	0.6591	0.6591	0.3892
+computer_science	One change on the text side	autoencoder reduction	1	0.6600	0.6600	0.6600	0.3892
+computer_science	One change on the text side	diffusion-map reduction	1	0.5937	0.5937	0.5937	0.3892
+computer_science	One change on the text side	random projection	1	0.2533	0.2533	0.2533	0.3892
+computer_science	One change on the text side	PCA to 2 dimensions, not 10	1	0.4335	0.4335	0.4335	0.3892
+computer_science	One change on the text side	tokenisation	1	0.6408	0.6408	0.6408	0.3892
+computer_science	One change on the text side	BM25 term weights	1	0.7529	0.7529	0.7529	0.3892
+computer_science	One change on the text side	phrase detection	1	0.7466	0.7466	0.7466	0.3892
+computer_science	One change on the text side	representation	1	0.5622	0.5622	0.5622	0.3892
+computer_science	One change on the text side	lead section or full article	1	0.5712	0.5712	0.5712	0.3892
+computer_science	One change on the text side	LDA instead of NMF	1	0.2722	0.2722	0.2722	0.3892
+computer_science	One change on the text side	LDA fitted again	1	0.5241	0.5241	0.5241	0.3892
+computer_science	One change on the link side	clustering algorithm	1	0.7885	0.7885	0.7885	0.3892
+computer_science	One change on the link side	4 further algorithms	4	0.7246	0.6657	0.8308	0.3892
+computer_science	One change on the link side	block model instead of Leiden	1	0.5023	0.5023	0.5023	0.3892
+computer_science	One change on the link side	reduction	1	0.6021	0.6021	0.6021	0.3892
+computer_science	One change on the link side	autoencoder reduction	1	0.6327	0.6327	0.6327	0.3892
+computer_science	One change on the link side	diffusion-map reduction	1	0.3667	0.3667	0.3667	0.3892
+computer_science	One change on the link side	random projection	1	0.4810	0.4810	0.4810	0.3892
+computer_science	One change on the link side	PCA to 2 dimensions, not 10	1	0.4654	0.4654	0.4654	0.3892
+computer_science	One change on the link side	spectral or NetMF embedding	1	0.5727	0.5727	0.5727	0.3892
+computer_science	One change on the link side	node2vec variants (3)	3	0.6433	0.6330	0.6461	0.3892
+computer_science	One change on the link side	edge weighting	1	0.7473	0.7473	0.7473	0.3892
+computer_science	One change on the link side	hub down-weighting (2)	2	0.7112	0.6704	0.7520	0.3892
+computer_science	One change on the link side	add navigation-box links	1	0.6254	0.6254	0.6254	0.3892
+computer_science	One change on the link side	directed links	1	0.4281	0.4281	0.4281	0.3892
+computer_science	One change on the link side	bibliographic coupling	1	0.5249	0.5249	0.5249	0.3892
+computer_science	One change on the link side	co-citation	1	0.5414	0.5414	0.5414	0.3892
+literature	Same method, new random seed	text	1	0.8594	0.8594	0.8594	0.3211
+literature	Same method, new random seed	links	1	0.8843	0.8843	0.8843	0.3211
+literature	One change on the text side	clustering algorithm	1	0.6864	0.6864	0.6864	0.3211
+literature	One change on the text side	4 further algorithms	4	0.7225	0.6544	0.7748	0.3211
+literature	One change on the text side	reduction	1	0.5551	0.5551	0.5551	0.3211
+literature	One change on the text side	autoencoder reduction	1	0.5543	0.5543	0.5543	0.3211
+literature	One change on the text side	diffusion-map reduction	1	0.2939	0.2939	0.2939	0.3211
+literature	One change on the text side	random projection	1	0.1977	0.1977	0.1977	0.3211
+literature	One change on the text side	PCA to 2 dimensions, not 10	1	0.3020	0.3020	0.3020	0.3211
+literature	One change on the text side	tokenisation	1	0.4878	0.4878	0.4878	0.3211
+literature	One change on the text side	BM25 term weights	1	0.6752	0.6752	0.6752	0.3211
+literature	One change on the text side	phrase detection	1	0.6863	0.6863	0.6863	0.3211
+literature	One change on the text side	representation	1	0.4368	0.4368	0.4368	0.3211
+literature	One change on the text side	lead section or full article	1	0.4441	0.4441	0.4441	0.3211
+literature	One change on the text side	LDA instead of NMF	1	0.1802	0.1802	0.1802	0.3211
+literature	One change on the text side	LDA fitted again	1	0.3003	0.3003	0.3003	0.3211
+literature	One change on the link side	clustering algorithm	1	0.7997	0.7997	0.7997	0.3211
+literature	One change on the link side	4 further algorithms	4	0.7506	0.6807	0.8420	0.3211
+literature	One change on the link side	block model instead of Leiden	1	0.4835	0.4835	0.4835	0.3211
+literature	One change on the link side	reduction	1	0.6323	0.6323	0.6323	0.3211
+literature	One change on the link side	autoencoder reduction	1	0.6218	0.6218	0.6218	0.3211
+literature	One change on the link side	diffusion-map reduction	1	0.4076	0.4076	0.4076	0.3211
+literature	One change on the link side	random projection	1	0.4516	0.4516	0.4516	0.3211
+literature	One change on the link side	PCA to 2 dimensions, not 10	1	0.4217	0.4217	0.4217	0.3211
+literature	One change on the link side	spectral or NetMF embedding	1	0.5796	0.5796	0.5796	0.3211
+literature	One change on the link side	node2vec variants (3)	3	0.6098	0.5579	0.6120	0.3211
+literature	One change on the link side	edge weighting	1	0.6929	0.6929	0.6929	0.3211
+literature	One change on the link side	hub down-weighting (2)	2	0.6910	0.6599	0.7222	0.3211
+literature	One change on the link side	add navigation-box links	1	0.4591	0.4591	0.4591	0.3211
+literature	One change on the link side	directed links	1	0.2917	0.2917	0.2917	0.3211
+literature	One change on the link side	bibliographic coupling	1	0.4822	0.4822	0.4822	0.3211
+literature	One change on the link side	co-citation	1	0.4616	0.4616	0.4616	0.3211
+vital_level_3	Same method, new random seed	text	1	0.8875	0.8875	0.8875	0.4663
+vital_level_3	Same method, new random seed	links	1	0.8406	0.8406	0.8406	0.4663
+vital_level_3	One change on the text side	clustering algorithm	1	0.7556	0.7556	0.7556	0.4663
+vital_level_3	One change on the text side	4 further algorithms	4	0.7610	0.7158	0.7995	0.4663
+vital_level_3	One change on the text side	reduction	1	0.6284	0.6284	0.6284	0.4663
+vital_level_3	One change on the text side	autoencoder reduction	1	0.6511	0.6511	0.6511	0.4663
+vital_level_3	One change on the text side	diffusion-map reduction	1	0.5988	0.5988	0.5988	0.4663
+vital_level_3	One change on the text side	random projection	1	0.2622	0.2622	0.2622	0.4663
+vital_level_3	One change on the text side	PCA to 2 dimensions, not 10	1	0.3987	0.3987	0.3987	0.4663
+vital_level_3	One change on the text side	tokenisation	1	0.6102	0.6102	0.6102	0.4663
+vital_level_3	One change on the text side	BM25 term weights	1	0.7859	0.7859	0.7859	0.4663
+vital_level_3	One change on the text side	phrase detection	1	0.7898	0.7898	0.7898	0.4663
+vital_level_3	One change on the text side	representation	1	0.5578	0.5578	0.5578	0.4663
+vital_level_3	One change on the text side	lead section or full article	1	0.5759	0.5759	0.5759	0.4663
+vital_level_3	One change on the text side	LDA instead of NMF	1	0.3260	0.3260	0.3260	0.4663
+vital_level_3	One change on the text side	LDA fitted again	1	0.4719	0.4719	0.4719	0.4663
+vital_level_3	One change on the link side	clustering algorithm	1	0.7344	0.7344	0.7344	0.4663
+vital_level_3	One change on the link side	4 further algorithms	4	0.7603	0.6942	0.7821	0.4663
+vital_level_3	One change on the link side	block model instead of Leiden	1	0.5267	0.5267	0.5267	0.4663
+vital_level_3	One change on the link side	reduction	1	0.6227	0.6227	0.6227	0.4663
+vital_level_3	One change on the link side	autoencoder reduction	1	0.6212	0.6212	0.6212	0.4663
+vital_level_3	One change on the link side	diffusion-map reduction	1	0.4544	0.4544	0.4544	0.4663
+vital_level_3	One change on the link side	random projection	1	0.2763	0.2763	0.2763	0.4663
+vital_level_3	One change on the link side	PCA to 2 dimensions, not 10	1	0.3210	0.3210	0.3210	0.4663
+vital_level_3	One change on the link side	spectral or NetMF embedding	1	0.5655	0.5655	0.5655	0.4663
+vital_level_3	One change on the link side	node2vec variants (3)	3	0.6052	0.5889	0.6099	0.4663
+vital_level_3	One change on the link side	edge weighting	1	0.7688	0.7688	0.7688	0.4663
+vital_level_3	One change on the link side	hub down-weighting (2)	2	0.7460	0.7071	0.7848	0.4663
+vital_level_3	One change on the link side	add navigation-box links	1	0.5546	0.5546	0.5546	0.4663
+vital_level_3	One change on the link side	directed links	1	0.5788	0.5788	0.5788	0.4663
+vital_level_3	One change on the link side	bibliographic coupling	1	0.5286	0.5286	0.5286	0.4663
+vital_level_3	One change on the link side	co-citation	1	0.5363	0.5363	0.5363	0.4663
+vital_level_4	Same method, new random seed	text	1	0.8686	0.8686	0.8686	0.3474
+vital_level_4	Same method, new random seed	links	1	0.8022	0.8022	0.8022	0.3474
+vital_level_4	One change on the text side	clustering algorithm	1	0.7392	0.7392	0.7392	0.3474
+vital_level_4	One change on the text side	4 further algorithms	4	0.7413	0.7054	0.7802	0.3474
+vital_level_4	One change on the text side	reduction	1	0.5945	0.5945	0.5945	0.3474
+vital_level_4	One change on the text side	autoencoder reduction	1	0.6145	0.6145	0.6145	0.3474
+vital_level_4	One change on the text side	diffusion-map reduction	1	0.5241	0.5241	0.5241	0.3474
+vital_level_4	One change on the text side	random projection	1	0.2331	0.2331	0.2331	0.3474
+vital_level_4	One change on the text side	PCA to 2 dimensions, not 10	1	0.4278	0.4278	0.4278	0.3474
+vital_level_4	One change on the text side	tokenisation	1	0.5814	0.5814	0.5814	0.3474
+vital_level_4	One change on the text side	BM25 term weights	1	0.7468	0.7468	0.7468	0.3474
+vital_level_4	One change on the text side	phrase detection	1	0.7885	0.7885	0.7885	0.3474
+vital_level_4	One change on the text side	representation	1	0.5091	0.5091	0.5091	0.3474
+vital_level_4	One change on the text side	lead section or full article	1	0.5188	0.5188	0.5188	0.3474
+vital_level_4	One change on the text side	LDA instead of NMF	1	0.3169	0.3169	0.3169	0.3474
+vital_level_4	One change on the text side	LDA fitted again	1	0.4369	0.4369	0.4369	0.3474
+vital_level_4	One change on the link side	clustering algorithm	1	0.6056	0.6056	0.6056	0.3474
+vital_level_4	One change on the link side	4 further algorithms	4	0.6857	0.5870	0.7551	0.3474
+vital_level_4	One change on the link side	block model instead of Leiden	1	0.3220	0.3220	0.3220	0.3474
+vital_level_4	One change on the link side	reduction	1	0.5002	0.5002	0.5002	0.3474
+vital_level_4	One change on the link side	autoencoder reduction	1	0.5618	0.5618	0.5618	0.3474
+vital_level_4	One change on the link side	diffusion-map reduction	1	0.3487	0.3487	0.3487	0.3474
+vital_level_4	One change on the link side	random projection	1	0.2925	0.2925	0.2925	0.3474
+vital_level_4	One change on the link side	PCA to 2 dimensions, not 10	1	0.2812	0.2812	0.2812	0.3474
+vital_level_4	One change on the link side	spectral or NetMF embedding	1	0.4777	0.4777	0.4777	0.3474
+vital_level_4	One change on the link side	node2vec variants (3)	3	0.5341	0.5080	0.5378	0.3474
+vital_level_4	One change on the link side	edge weighting	1	0.5955	0.5955	0.5955	0.3474
+vital_level_4	One change on the link side	hub down-weighting (2)	2	0.5847	0.5294	0.6401	0.3474
+vital_level_4	One change on the link side	add navigation-box links	1	0.4505	0.4505	0.4505	0.3474
+vital_level_4	One change on the link side	directed links	1	0.3865	0.3865	0.3865	0.3474
+vital_level_4	One change on the link side	bibliographic coupling	1	0.2917	0.2917	0.2917	0.3474
+vital_level_4	One change on the link side	co-citation	1	0.3796	0.3796	0.3796	0.3474

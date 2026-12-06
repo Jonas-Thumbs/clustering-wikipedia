@@ -47,3 +47,18 @@ If you re-run feature extraction or update cluster assignments in `data/derived/
 .venv\Scripts\python scripts\interactive_explorer\build_explorer.py
 ```
 
+
+---
+
+## Results Explorer (`site/visuals/`)
+
+A second page covers the rest of the analysis: text and link maps with live agreement, the link network, agreement by resolution, link communities, per-article divergence, the text-by-link cross-tabulation, regression factors, method choices, corpus statistics and criteria for the number of clusters.
+
+It reads only the committed tables in `data/results/`. To rebuild after the analysis changes:
+
+```powershell
+.venv\Scripts\python scripts\figures\export_visual_tables.py
+.venv\Scripts\python scripts\interactive_explorer\build_visuals.py
+```
+
+The first writes the article map, body edges and method-choice tables to `data/results/` (it needs `data/derived/`); the second packs the result tables into `site/visuals/data.js`. Open `site/visuals/index.html` directly in a browser.
