@@ -52,31 +52,31 @@ window.PROJECT_RESULTS = {
   baselineAgreement: [
     {
       corpus: "Literature",
-      consensusAmi: "0.572",
+      consensusAmi: "0.572 &plusmn; 0.04",
       linkSourceEffect: "Body 0.57 &middot; all links 0.49 &middot; navbox only 0.42",
       resolutionNote: "&gamma; = 1.25 (modularity 0.53, random graphs 0.35). AMI 0.54 at &gamma; 0.5, 0.56 at 2.0"
     },
     {
       corpus: "Computer Science",
-      consensusAmi: "0.489",
+      consensusAmi: "0.489 &plusmn; 0.04",
       linkSourceEffect: "Body 0.49 &middot; all links 0.54 &middot; navbox only 0.46",
       resolutionNote: "&gamma; = 0.75 (modularity 0.70, random graphs 0.45). AMI 0.47 at &gamma; 0.5, 0.53 at 2.0"
     },
     {
       corpus: "Vital Level 3",
-      consensusAmi: "0.465",
+      consensusAmi: "0.465 &plusmn; 0.03",
       linkSourceEffect: "Body 0.47 &middot; all links 0.51 &middot; navbox only 0.46",
       resolutionNote: "&gamma; = 1.0 (modularity 0.33, random graphs 0.11). AMI 0.25 at &gamma; 0.5, 0.66 at 2.0"
     },
     {
       corpus: "Vital Level 4",
-      consensusAmi: "0.422",
+      consensusAmi: "0.422 &plusmn; 0.04",
       linkSourceEffect: "Body 0.42 &middot; all links 0.52 &middot; navbox only 0.45",
       resolutionNote: "&gamma; = 1.25 (modularity 0.38, random graphs 0.19). AMI 0.20 at &gamma; 0.5, 0.49 at 2.0"
     },
     {
       corpus: "Arizona",
-      consensusAmi: "0.383",
+      consensusAmi: "0.383 &plusmn; 0.03",
       linkSourceEffect: "Body 0.38 &middot; all links 0.33 &middot; navbox only 0.45",
       resolutionNote: "&gamma; = 1.0 (modularity 0.48, random graphs 0.30). AMI 0.28 at &gamma; 0.5, 0.40 at 2.0"
     }

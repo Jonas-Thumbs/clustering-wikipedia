@@ -2,6 +2,8 @@
 
 Topological-semantic divergence in cross-domain Wikipedia corpora.
 
+Project page: <https://jonas-thumbs.github.io/clustering-wikipedia/>
+
 Wikipedia articles can be grouped by what they say or by what they link to.
 This project builds both groupings for five corpora, measures how far they
 agree, and asks which articles and which properties account for the difference.

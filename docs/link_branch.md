@@ -190,7 +190,7 @@ At the selected resolution:
 
 | Corpus | Resolution | Communities with 5+ articles | Modularity: observed / random | AMI between single runs | AMI between two consensus builds | Median article stability | Articles below 0.5 |
 | :--- | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
-| arizona | 1.0 | 11 | 0.48 / 0.31 | 0.85 | 0.99 | 0.91 | 1% |
+| arizona | 1.0 | 11 | 0.48 / 0.30 | 0.85 | 0.99 | 0.91 | 1% |
 | computer_science | 0.75 | 10 | 0.70 / 0.45 | 0.94 | 1.00 | 0.98 | 0% |
 | literature | 1.25 | 18 | 0.53 / 0.35 | 0.79 | 0.97 | 0.88 | 11% |
 | vital_level_3 | 1.0 | 4 | 0.33 / 0.11 | 0.68 | 0.96 | 0.84 | 7% |

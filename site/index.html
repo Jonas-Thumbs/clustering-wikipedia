@@ -17,7 +17,8 @@
         Jonas Thumbs &amp; Skyler Guard
       </p>
       <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
-        Northern Arizona University &middot; Fall 2026
+        CS 472/572 Unsupervised Machine Learning &middot; Group 11 &middot; Northern Arizona University &middot; Fall
+        2026
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Jonas-Thumbs/clustering-wikipedia" target="_blank"
@@ -125,6 +126,28 @@
       </div>
     </section>
 
+    <section id="statistics">
+      <h2 class="section-title">Statistical Methods</h2>
+      <div class="card">
+        <ul style="padding-left: 20px; color: var(--text-secondary);">
+          <li><strong>Agreement:</strong> Adjusted mutual information (AMI), where <code>1.0</code> is identical and
+            <code>0.0</code> is chance. It is averaged over the four text clusterings and scored on the articles that
+            have a body link and are not HDBSCAN noise in any of them.</li>
+          <li><strong>Resolution:</strong> Chosen from the links alone. Leiden's modularity must beat 50
+            degree-preserving random rewirings of the graph (<code>p &le; 0.05</code>) and reach 90% of the largest
+            margin over them; among those settings we take the one where repeated runs agree most.</li>
+          <li><strong>Consensus:</strong> 50 Leiden runs are combined into a co-assignment matrix, pairs below 0.5 are
+            dropped, and the rest is reclustered until the runs agree.</li>
+          <li><strong>Uncertainty:</strong> Five independent consensus builds plus a delete-half jackknife over the
+            articles (200 halves). Differences between corpora use a normal approximation with Benjamini&ndash;Hochberg
+            correction over the 10 corpus pairs.</li>
+          <li><strong>Per-article divergence:</strong> For each link, the share of other articles that are closer in text
+            than the linked one, averaged over the article's links. An exact one-sided test compares each article's
+            score with links drawn at random, with Benjamini&ndash;Hochberg correction at 0.05.</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 5. Findings & Results -->
     <section id="findings">
       <h2 class="section-title">Key Findings &amp; Results</h2>
@@ -163,6 +186,13 @@
           <tbody id="baseline-tbody"></tbody>
         </table>
       </div>
+
+      <p class="table-note">
+        &plusmn; is a 95% interval from rebuilding the link communities and resampling the articles. It does not
+        include variation from the text-side random seeds, which widens it to about &plusmn;0.04&ndash;0.05
+        (<code>data/results/agreement/text_seed_summary.tsv</code>). Literature and computer science stay above Arizona
+        under that variation; the order of the other corpora is not firm.
+      </p>
 
       <h3 class="subsection-title">5.2 Does Changing the Algorithm Close the Gap?</h3>
       <p>
@@ -255,6 +285,22 @@
         <div class="repo-item"><code>scripts/divergence/</code><span>AMI, NDI &amp; regression tests</span></div>
         <div class="repo-item"><code>scripts/methods/</code><span>Method sensitivity &amp; SBM</span></div>
       </div>
+      <p class="footer-note">
+        Setup and run instructions are in the
+        <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/blob/main/README.md" target="_blank"
+          rel="noopener">README</a>; the result tables are in
+        <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/data/results" target="_blank"
+          rel="noopener"><code>data/results/</code></a> and the written methods in
+        <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/docs" target="_blank"
+          rel="noopener"><code>docs/</code></a>.
+      </p>
+      <p class="footer-note">
+        Article titles, introductions and links come from the English Wikipedia dump of 2026-09-01, available under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; the
+        explorer shows excerpts of article introductions. Code is released under the
+        <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/blob/main/LICENSE" target="_blank"
+          rel="noopener">MIT License</a>.
+      </p>
     </footer>
   </main>
 

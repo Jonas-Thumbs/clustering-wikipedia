@@ -330,6 +330,13 @@ code {
 }
 
 /* Footer */
+.table-note,
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+}
+
 footer {
   border-top: 1px solid var(--border);
   padding-top: 24px;
@@ -358,9 +365,19 @@ footer {
   color: var(--text);
 }
 
+.repo-item code,
 .repo-item span {
+  display: block;
+}
+
+.repo-item span {
+  margin-top: 4px;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
 }
 
 @media (max-width: 720px) {
