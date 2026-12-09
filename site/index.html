@@ -74,13 +74,13 @@
             three grown from category trees (Arizona, Computer Science, Literature) and two from Wikipedia's curated
             Vital Articles lists. They differ on purpose: some are tightly linked, some sparse.
           </p>
-          <figure class="frame" style="--h: 700px">
-            <div class="frame-bar"><span>Corpus overview</span><a
+          <details class="frame" style="--h: 700px">
+            <summary class="frame-bar"><span class="frame-title">Corpus overview</span><a
                 href="./visuals/index.html#tab=corpora&corpus=arizona" target="_blank" rel="noopener">Open full
-                &nearr;</a></div>
+                &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=corpora&corpus=arizona&embed=1" title="Corpus overview"
               loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>How the corpora were built</summary>
             <div class="detail">
@@ -124,13 +124,13 @@
             embeddings. UMAP compresses those, and K-means and HDBSCAN then group the articles into topic clusters. Each
             dot below is an article; colour is its text cluster.
           </p>
-          <figure class="frame" style="--h: 560px">
-            <div class="frame-bar"><span>Text clusters, Arizona (UMAP map)</span><a
+          <details class="frame" style="--h: 560px">
+            <summary class="frame-bar"><span class="frame-title">Text clusters, Arizona (UMAP map)</span><a
                 href="./visuals/index.html#tab=map&corpus=arizona&color=text" target="_blank" rel="noopener">Open full
-                &nearr;</a></div>
+                &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=map&corpus=arizona&color=text&embed=1" title="Map of text clusters"
               loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>How the text groupings are made</summary>
             <div class="detail">
@@ -196,13 +196,13 @@ labels_km_svd = km_svd.fit_predict(X_svd_10d_norm)</code></pre>
             graph, merging 50 runs into one stable partition. Here the same articles are laid out by their links, coloured
             by link community.
           </p>
-          <figure class="frame" style="--h: 560px">
-            <div class="frame-bar"><span>Link communities, Arizona (body-link network)</span><a
+          <details class="frame" style="--h: 560px">
+            <summary class="frame-bar"><span class="frame-title">Link communities, Arizona (body-link network)</span><a
                 href="./visuals/index.html#tab=network&corpus=arizona" target="_blank" rel="noopener">Open full
-                &nearr;</a></div>
+                &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=network&corpus=arizona&embed=1" title="Network of link communities"
               loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>How the link communities are found</summary>
             <div class="detail">
@@ -261,13 +261,13 @@ labels_km_svd = km_svd.fit_predict(X_svd_10d_norm)</code></pre>
           </p>
           <div class="bars" id="ami-bars" aria-label="Agreement between text clusters and link communities, by corpus">
           </div>
-          <figure class="frame" style="--h: 500px">
-            <div class="frame-bar"><span>The same articles, grouped by text (left) and by links (right)</span><a
+          <details class="frame" style="--h: 500px">
+            <summary class="frame-bar"><span class="frame-title">The same articles, grouped by text (left) and by links (right)</span><a
                 href="./visuals/index.html#tab=map&corpus=arizona&split=1" target="_blank" rel="noopener">Open full
-                &nearr;</a></div>
+                &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=map&corpus=arizona&split=1&embed=1"
               title="Side-by-side text and link maps" loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>How agreement is measured</summary>
             <div class="detail">
@@ -317,11 +317,11 @@ labels_km_svd = km_svd.fit_predict(X_svd_10d_norm)</code></pre>
             seed (median AMI 0.25&ndash;0.47 against 0.80&ndash;0.89) and farther than most single method changes, so
             the disagreement is not a tuning accident.
           </p>
-          <figure class="frame" style="--h: 600px">
-            <div class="frame-bar"><span>One change of method against the text-link difference, at 15 clusters</span><a
-                href="./visuals/index.html#tab=methods" target="_blank" rel="noopener">Open full &nearr;</a></div>
+          <details class="frame" style="--h: 600px">
+            <summary class="frame-bar"><span class="frame-title">One change of method against the text-link difference, at 15 clusters</span><a
+                href="./visuals/index.html#tab=methods" target="_blank" rel="noopener">Open full &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=methods&embed=1" title="Method choices" loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>The numbers behind this</summary>
             <div class="detail">
@@ -357,13 +357,13 @@ labels_km_svd = km_svd.fit_predict(X_svd_10d_norm)</code></pre>
             association, not a cause. In Arizona, 18 of 1,185 tested articles are significant, and ten of them are list
             pages; only the article <em>Arizona</em> is significant under all three text representations.
           </p>
-          <figure class="frame" style="--h: 640px">
-            <div class="frame-bar"><span>Divergence, Arizona</span><a
+          <details class="frame" style="--h: 640px">
+            <summary class="frame-bar"><span class="frame-title">Divergence, Arizona</span><a
                 href="./visuals/index.html#tab=divergence&corpus=arizona" target="_blank" rel="noopener">Open full
-                &nearr;</a></div>
+                &nearr;</a></summary>
             <iframe src="./visuals/index.html#tab=divergence&corpus=arizona&embed=1" title="Per-article divergence"
               loading="lazy"></iframe>
-          </figure>
+          </details>
           <details class="main">
             <summary>What goes with divergence, and examples</summary>
             <div class="detail">
