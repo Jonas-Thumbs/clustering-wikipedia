@@ -74,7 +74,7 @@ table.data th { position: sticky; top: 0; background: #f3f4f6; text-align: right
 table.data th:first-child, table.data td:first-child { text-align: left; }
 .axis text { fill: var(--ink2); font-size: 11px; }
 .axis-title { font-size: 12px !important; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 14px; }
 @media (max-width: 960px) {
   .map-grid { grid-template-columns: 1fr; }
   .stage.two { grid-template-columns: 1fr; }
@@ -122,9 +122,34 @@ td.dots i.yes { background: var(--sig, #f47230); border-color: #f47230; backgrou
 ul.cols { list-style: none; columns: 3 240px; font-size: 0.82rem; margin-top: 8px; }
 ul.cols li { display: flex; justify-content: space-between; gap: 8px; break-inside: avoid; padding: 1px 0; border-bottom: 1px solid var(--line); }
 ul.cols li span { color: var(--ink2); }
-@media (max-width: 960px) { .div-grid { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .div-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .methods-row { display: flex; gap: 0; align-items: flex-start; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; }
 .methods-cell h4 { font-size: 0.8rem; text-align: center; color: var(--ink); margin: 0 0 2px; }
 .methods-cell.first h4 { padding-left: 215px; text-align: center; }
+.embed .methods-cell.first h4 { padding-left: 190px; }
+.embed .methods-cell h4 { font-size: 0.72rem; }
 .vl-label { fill: var(--ink2); font-size: 10px; }
+
+/* Embedded in the project page: one view, no title, tabs or footer */
+.embed header.top h1, .embed .back, .embed #tabs, .embed .blurb, .embed .foot { display: none; }
+.embed header.top { justify-content: flex-end; padding: 8px 16px 0; background: transparent; }
+.embed #view { padding-top: 34px; }
+.embed:not(.show-controls) header.top, .embed:not(.show-controls) #view .controls { display: none; }
+.embed.show-controls header.top { padding-top: 38px; }
+.embed-opt { position: fixed; top: 8px; right: 12px; z-index: 5; font: inherit; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line2, #d1d5db); border-radius: 6px; background: var(--surface); color: var(--ink2); cursor: pointer; }
+.embed-opt:hover { color: var(--ink); }
+/* In an embed the map fills the frame; the side panel sits beside it, or is dropped for the two-map layout */
+.embed .map-grid { grid-template-columns: minmax(0, 1fr) 250px; }
+.embed .stage .surface { height: calc(100vh - 66px); }
+.embed .stage.two .surface { height: calc(100vh - 96px); }
+.embed .stage.two { grid-template-columns: 1fr 1fr; }
+.embed .side { max-height: calc(100vh - 66px); overflow-y: auto; }
+.embed .map-grid:has(.stage.two) { grid-template-columns: 1fr; }
+.embed .map-grid:has(.stage.two) .side { display: none; }
+.embed:not(.show-controls) #view .tiles { display: none; }
+.embed.show-controls header.top { padding-top: 38px; }
+@media (max-width: 640px) {
+  .embed .map-grid { grid-template-columns: 1fr; }
+  .embed .side { display: none; }
+}

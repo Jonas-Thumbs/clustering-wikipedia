@@ -5,316 +5,459 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Where Text and Links Disagree — Wikipedia Clustering</title>
+  <meta name="description"
+    content="A pipeline that groups Wikipedia articles by their text and by their links, measures where the two groupings disagree, and finds the articles responsible." />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="story.css" />
 </head>
 
 <body>
   <main class="container">
-    <!-- 1. Hero Header -->
+
+    <!-- Hero -->
     <header class="hero">
-      <h1>Where Text and Links Disagree: Topological&ndash;Semantic Divergence in Cross-Domain Wikipedia Corpora</h1>
-      <p class="hero-subtitle" style="margin-bottom: 4px; font-weight: 600; color: var(--text);">
-        Jonas Thumbs &amp; Skyler Guard
+      <p class="hero-eyebrow">CS 472/572 Unsupervised Machine Learning &middot; Group 11 &middot; Northern Arizona
+        University &middot; Fall 2026</p>
+      <h1>Where Text and Links Disagree</h1>
+      <p class="hero-subtitle">
+        We grouped the same Wikipedia articles two ways, by what they say and by what they link to, then measured where
+        the two groupings disagree, tested whether our own method choices explain it, and found the articles behind it.
       </p>
-      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
-        CS 472/572 Unsupervised Machine Learning &middot; Group 11 &middot; Northern Arizona University &middot; Fall
-        2026
-      </p>
+      <p class="byline">Jonas Thumbs &amp; Skyler Guard</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Jonas-Thumbs/clustering-wikipedia" target="_blank"
-          rel="noopener">
-          GitHub Repository
-        </a>
-        <a class="btn btn-secondary" href="./explorer/index.html" target="_blank" rel="noopener">
-          Launch Interactive Cluster Explorer
-        </a>
-        <a class="btn btn-secondary" href="./visuals/index.html" target="_blank" rel="noopener">
-          Explore All Results
-        </a>
+          rel="noopener">GitHub repository</a>
+        <a class="btn btn-secondary" href="./visuals/index.html" target="_blank" rel="noopener">Open the full results
+          explorer</a>
       </div>
-
-      <div class="tldr-box">
-        <h2>What We Did (2-Minute Overview)</h2>
-        <ul>
-          <li><strong>Built 5 Wikipedia datasets:</strong> Extracted ~1,000&ndash;1,600 articles across five domains
-            (Arizona, Computer Science, Literature, and two Vital Articles sets) and stripped wiki markup into clean
-            text.</li>
-          <li><strong>Grouped articles two ways:</strong> Clustered articles <em>by what they say</em> (TF-IDF &amp;
-            Sentence-BERT text embeddings) and <em>by how they link</em> (Leiden communities in the hyperlink graph).
-          </li>
-          <li><strong>Compared the two views:</strong> Measured how much the text-based and link-based groupings agree,
-            tested whether different clustering methods change the result, and looked at which articles sit between
-            different link groups.</li>
-        </ul>
-      </div>
+      <p class="built-with"><span>Built with</span> Python &middot; scikit-learn &middot; hand-written JavaScript</p>
     </header>
 
-    <!-- 2. Interactive Semantic Cluster Explorer -->
-    <section id="explorer">
-      <h2 class="section-title">Interactive Semantic Cluster Explorer</h2>
+    <!-- The question -->
+    <section id="question">
+      <h2 class="section-title">The question</h2>
       <p>
-        Explore the 2D UMAP maps of the text clusters. Switch between corpora, text representations
-        (<strong>TF-IDF + SVD</strong> vs. <strong>Sentence-BERT</strong>), and clustering algorithms
-        (<strong>K-Means</strong> vs. <strong>HDBSCAN</strong>), and hover over any dot to read the article title and
-        summary.
+        An encyclopedia can be organised by what its articles say or by how its editors connect them. Usually the two
+        agree: articles on similar topics link to each other. This project asks what it means when they do not. It is a
+        full pipeline, from a raw Wikipedia dump to a statistical comparison, with every step reproducible from the
+        repository.
       </p>
-      <div class="explorer-frame-wrap">
-        <div class="explorer-toolbar">
-          <span>Embedded Interactive Explorer (<code>./explorer/index.html</code>)</span>
-          <a class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;" href="./explorer/index.html"
-            target="_blank" rel="noopener">
-            Fullscreen &nearr;
-          </a>
+
+      <nav class="flow-wrap" aria-label="Pipeline overview">
+        <p class="flow-hint">The pipeline. Click a stage to jump to it and open its details.</p>
+        <ol class="flow">
+          <li class="n n1"><a href="#s1" data-step="s1"><b>1</b>Corpora<small>five collections from the Wikipedia
+                dump</small></a></li>
+          <li class="n n2"><a href="#s2" data-step="s2"><b>2</b>Text clusters<small>clean, embed, cluster</small></a>
+          </li>
+          <li class="n n3"><a href="#s3" data-step="s3"><b>3</b>Link communities<small>graph, Leiden
+                consensus</small></a></li>
+          <li class="n n4"><a href="#s4" data-step="s4"><b>4</b>Compare<small>how much do they agree?</small></a></li>
+          <li class="n n5"><a href="#s5" data-step="s5"><b>5</b>Stress-test<small>is it just our method?</small></a>
+          </li>
+          <li class="n n6"><a href="#s6" data-step="s6"><b>6</b>Divergent articles<small>which ones, and why</small></a>
+          </li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- The process -->
+    <section id="process">
+      <h2 class="section-title">What we did</h2>
+
+      <article class="step" id="s1">
+        <div class="rail"><span class="step-num">1</span></div>
+        <div class="body">
+          <h3>Build five corpora</h3>
+          <p>
+            From the September 2026 English Wikipedia dump we assembled five collections of roughly 1,000 to 1,600 articles:
+            three grown from category trees (Arizona, Computer Science, Literature) and two from Wikipedia's curated
+            Vital Articles lists. They differ on purpose: some are tightly linked, some sparse.
+          </p>
+          <figure class="frame" style="--h: 700px">
+            <div class="frame-bar"><span>Corpus overview</span><a
+                href="./visuals/index.html#tab=corpora&corpus=arizona" target="_blank" rel="noopener">Open full
+                &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=corpora&corpus=arizona&embed=1" title="Corpus overview"
+              loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>How the corpora were built</summary>
+            <div class="detail">
+              <ul>
+                <li><strong>Category corpora:</strong> a layer-by-layer walk through the category tree from seed
+                  categories up to a target size, with the last layer trimmed by adding whole categories in seeded
+                  random order.</li>
+                <li><strong>Vital Level 3:</strong> the 999 articles on the list. <strong>Level 4:</strong> a seeded
+                  random sample of 1,500 (it shares 154 articles with Level 3).</li>
+                <li>Lists are filtered to real articles (no redirects or other namespaces). Article text is read by
+                  jumping to only the compressed dump blocks that contain the wanted pages.</li>
+              </ul>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Corpus</th>
+                      <th class="num">Articles</th>
+                      <th>Construction</th>
+                      <th class="num">Links</th>
+                      <th class="num">Density</th>
+                      <th class="num">No link</th>
+                    </tr>
+                  </thead>
+                  <tbody id="corpora-tbody"></tbody>
+                </table>
+              </div>
+              <p class="src">Code: <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/scripts/corpus"
+                  target="_blank" rel="noopener"><code>scripts/corpus/</code></a></p>
+            </div>
+          </details>
         </div>
-        <iframe class="explorer-iframe" src="./explorer/index.html" title="Interactive Semantic Cluster Explorer"
-          loading="lazy"></iframe>
-      </div>
-    </section>
+      </article>
 
-    <!-- 2b. Results explorer -->
-    <section id="visuals">
-      <h2 class="section-title">Results Explorer</h2>
-      <p>
-        The explorer above shows the text clusters only. The
-        <a href="./visuals/index.html" target="_blank" rel="noopener">results explorer</a> covers the rest of the
-        analysis: the text and link maps with live agreement, the link network, agreement by resolution with intervals,
-        link communities and their stability, per-article divergence, the cross-tabulation of text clusters against
-        link communities, the factors behind divergence, the effect of method choices, the corpora, and the criteria
-        for the number of text clusters. Every chart has a table view, and every number is read from the committed
-        tables in <code>data/results/</code>.
-      </p>
-    </section>
-
-    <!-- 3. Dataset & Five Wikipedia Corpora -->
-    <section id="datasets">
-      <h2 class="section-title">Five Wikipedia Corpora</h2>
-      <p>
-        All five datasets come from the <code>enwiki 2026-09-01</code> dump and cover contrasting structures:
-        three domain-specific category traversals and two broad encyclopedic cores (<code>vital_level_3</code> and
-        <code>vital_level_4</code>, which share <code>154</code> articles).
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Corpus</th>
-              <th class="num">Articles</th>
-              <th>Construction</th>
-              <th class="num">Edges (all links)</th>
-              <th class="num">Density</th>
-              <th class="num">Isolated</th>
-            </tr>
-          </thead>
-          <tbody id="corpora-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. Dual-Branch Methodology -->
-    <section id="methodology">
-      <h2 class="section-title">How It Works: Two Independent Branches</h2>
-      <div class="two-col">
-        <div class="pipeline-card">
-          <h3>Text Branch (What Articles Say)</h3>
-          <ol>
-            <li><strong>Clean text:</strong> Strip infoboxes, templates, files, and refs into clean
-              <code>lead_text</code> and <code>full_text</code>.</li>
-            <li><strong>Encode meaning:</strong> 384-d Sentence-BERT (<code>all-MiniLM-L6-v2</code>) and 100-d TF-IDF +
-              SVD.</li>
-            <li><strong>Cluster:</strong> Project to a 10-d UMAP subspace and run Spherical K-Means and HDBSCAN
-              (<code>leaf</code>).</li>
-          </ol>
+      <article class="step" id="s2">
+        <div class="rail"><span class="step-num">2</span></div>
+        <div class="body">
+          <h3>Group articles by what they say</h3>
+          <p>
+            Each article's text is cleaned of markup and turned into numbers two ways, with TF-IDF and with Sentence-BERT
+            embeddings. UMAP compresses those, and K-means and HDBSCAN then group the articles into topic clusters. Each
+            dot below is an article; colour is its text cluster.
+          </p>
+          <figure class="frame" style="--h: 560px">
+            <div class="frame-bar"><span>Text clusters, Arizona (UMAP map)</span><a
+                href="./visuals/index.html#tab=map&corpus=arizona&color=text" target="_blank" rel="noopener">Open full
+                &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=map&corpus=arizona&color=text&embed=1" title="Map of text clusters"
+              loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>How the text groupings are made</summary>
+            <div class="detail">
+              <ul>
+                <li><strong>Cleaning:</strong> <code>mwparserfromhell</code> removes comments, references, tables,
+                  templates and file links, leaving a lead section and the full text.</li>
+                <li><strong>Two representations:</strong> TF-IDF over words and word pairs, reduced to 100 dimensions
+                  with truncated SVD (full text); and Sentence-BERT <code>all-MiniLM-L6-v2</code>, 384 dimensions
+                  (title and lead).</li>
+                <li><strong>Clustering:</strong> UMAP to 10 dimensions (cosine, 25 neighbours, fixed seed), then K-means
+                  (K = 15, or 12 for Vital Level 3) and HDBSCAN. That gives four text clusterings per corpus.</li>
+                <li><strong>The number of clusters is a choice, not a finding.</strong> BIC, ICL, held-out likelihood and
+                  prediction strength do not agree on one K; the explorer's <em>Cluster counts</em> view shows them.</li>
+              </ul>
+              <details class="code">
+                <summary>Code: cleaning</summary>
+                <pre><code>parsed = mwparserfromhell.parse(wikitext)
+# ...
+lead_clean = mwparserfromhell.parse(lead_raw).strip_code()
+# ...
+full_clean = parsed.strip_code()</code></pre>
+                <p class="src"><code>scripts/lib/text_cleaning.py</code></p>
+              </details>
+              <details class="code">
+                <summary>Code: Sentence-BERT embeddings</summary>
+                <pre><code>model = SentenceTransformer("all-MiniLM-L6-v2", device=device)
+# ...
+embeddings = model.encode(
+    texts_to_encode,            # "title. lead"
+    normalize_embeddings=True,
+    # ...
+)</code></pre>
+                <p class="src"><code>scripts/text/extract_sbert.py</code></p>
+              </details>
+              <details class="code">
+                <summary>Code: clustering</summary>
+                <pre><code>HDBSCAN_PARAMS = dict(
+    min_cluster_size=20,
+    min_samples=5,
+    metric="euclidean",
+    cluster_selection_method="leaf",
+)
+# ...
+km_svd = KMeans(n_clusters=k, random_state=42, n_init=10)
+labels_km_svd = km_svd.fit_predict(X_svd_10d_norm)</code></pre>
+                <p class="src"><code>scripts/text/run_clustering.py</code></p>
+              </details>
+              <p class="src">Code: <a
+                  href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/scripts/text" target="_blank"
+                  rel="noopener"><code>scripts/text/</code></a></p>
+            </div>
+          </details>
         </div>
+      </article>
 
-        <div class="pipeline-card">
-          <h3>Link Branch (How Articles Connect)</h3>
-          <ol>
-            <li><strong>Split link types:</strong> Separate prose <code>body</code> links from shared template/navbox
-              (<code>nav</code>) links.</li>
-            <li><strong>Detect communities:</strong> Run 50-seed consensus Leiden across resolutions
-              <code>&gamma; &isin; [0.25, 2.0]</code>.</li>
-            <li><strong>Validate:</strong> Compare against degree-preserving random null models and Infomap.</li>
-          </ol>
-          <div class="note-banner">
-            <strong>Why split navboxes?</strong> Navigation templates link dozens of articles together automatically,
-            inflating hub degrees and blurring real topical links.
+      <article class="step" id="s3">
+        <div class="rail"><span class="step-num">3</span></div>
+        <div class="body">
+          <h3>Group articles by how they link</h3>
+          <p>
+            Separately, we built each corpus's link graph and kept only links an editor typed in the article's prose,
+            because navigation boxes link dozens of articles automatically. Leiden community detection then groups the
+            graph, merging 50 runs into one stable partition. Here the same articles are laid out by their links, coloured
+            by link community.
+          </p>
+          <figure class="frame" style="--h: 560px">
+            <div class="frame-bar"><span>Link communities, Arizona (body-link network)</span><a
+                href="./visuals/index.html#tab=network&corpus=arizona" target="_blank" rel="noopener">Open full
+                &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=network&corpus=arizona&embed=1" title="Network of link communities"
+              loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>How the link communities are found</summary>
+            <div class="detail">
+              <ul>
+                <li><strong>Link types:</strong> a link counts as a body link if it is a literal <code>[[link]]</code>
+                  in the article's own wikitext. Everything else, mostly from templates, is kept apart as navbox
+                  links.</li>
+                <li><strong>Communities:</strong> Leiden (modularity) at seven resolutions from 0.25 to 2.0, 20 seeds
+                  each, then a consensus of 50 runs, built five independent times at the chosen resolution.</li>
+                <li><strong>Choosing the resolution from the links alone:</strong> modularity must beat degree-preserving
+                  random rewirings of the graph (p &le; 0.05) and reach 90% of the largest margin over them; among those
+                  settings we take the one where repeated runs agree most. The text clusters never influence the
+                  choice.</li>
+              </ul>
+              <details class="code">
+                <summary>Code: body links</summary>
+                <pre><code>def extract_body_links(wikitext: str, resolvable: dict[str, int]) -&gt; set[int]:
+    targets: set[int] = set()
+    for wl in wtp.parse(wikitext).wikilinks:
+        # .target, not .title: .title cuts at the first "#", which would
+        # also cut an entity such as &amp;#32;
+        page_id = resolvable.get(normalize_title(wl.target))
+        if page_id is not None:
+            targets.add(page_id)
+    return targets</code></pre>
+                <p class="src"><code>scripts/links/split_link_sources.py</code></p>
+              </details>
+              <details class="code">
+                <summary>Code: Leiden at each resolution</summary>
+                <pre><code>for r in RESOLUTIONS:
+    partition = la.find_partition(
+        g,
+        la.RBConfigurationVertexPartition,
+        resolution_parameter=r,
+        seed=SEED,
+        n_iterations=-1,
+    )</code></pre>
+                <p class="src"><code>scripts/links/detect_link_communities.py</code></p>
+              </details>
+              <p class="src">Code: <a
+                  href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/scripts/links" target="_blank"
+                  rel="noopener"><code>scripts/links/</code></a></p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step" id="s4">
+        <div class="rail"><span class="step-num">4</span></div>
+        <div class="body">
+          <h3>Compare the two groupings</h3>
+          <p>
+            We score how closely the text clusters and the link communities match with adjusted mutual information (AMI):
+            1.0 means identical, 0.0 means no better than chance. Across the five corpora the answer is the same:
+            moderate agreement.
+          </p>
+          <div class="bars" id="ami-bars" aria-label="Agreement between text clusters and link communities, by corpus">
           </div>
+          <figure class="frame" style="--h: 500px">
+            <div class="frame-bar"><span>The same articles, grouped by text (left) and by links (right)</span><a
+                href="./visuals/index.html#tab=map&corpus=arizona&split=1" target="_blank" rel="noopener">Open full
+                &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=map&corpus=arizona&split=1&embed=1"
+              title="Side-by-side text and link maps" loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>How agreement is measured</summary>
+            <div class="detail">
+              <ul>
+                <li>AMI is averaged over the four text clusterings and scored on the articles that have a body link and
+                  are not HDBSCAN noise in any of them.</li>
+                <li>The &plusmn; is a 95% interval from rebuilding the link communities and resampling the articles. It
+                  leaves out variation from the text-side random seeds, which widens it to about
+                  &plusmn;0.04&ndash;0.05. Literature and computer science stay above Arizona under that variation; the
+                  order of the other corpora is not firm.</li>
+              </ul>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Corpus</th>
+                      <th class="num">Consensus AMI</th>
+                      <th>AMI by link source</th>
+                      <th>Chosen resolution</th>
+                    </tr>
+                  </thead>
+                  <tbody id="baseline-tbody"></tbody>
+                </table>
+              </div>
+              <details class="code">
+                <summary>Code: the agreement measures</summary>
+                <pre><code>MEASURES = {
+    "nmi": normalized_mutual_info_score,
+    "ami": adjusted_mutual_info_score,
+    "ari": adjusted_rand_score,
+}</code></pre>
+                <p class="src"><code>scripts/divergence/compare_partitions.py</code></p>
+              </details>
+            </div>
+          </details>
         </div>
-      </div>
+      </article>
+
+      <article class="step" id="s5">
+        <div class="rail"><span class="step-num">5</span></div>
+        <div class="body">
+          <h3>Check whether it is just our method</h3>
+          <p>
+            Moderate agreement could simply mean we picked unlucky methods. So we changed one thing at a time (random
+            seed, clustering algorithm, dimensionality reduction, text representation, block models) and measured how
+            far each change moves the groupings. Switching between text and links moves them farther than a new random
+            seed (median AMI 0.25&ndash;0.47 against 0.80&ndash;0.89) and farther than most single method changes, so
+            the disagreement is not a tuning accident.
+          </p>
+          <figure class="frame" style="--h: 600px">
+            <div class="frame-bar"><span>One change of method against the text-link difference, at 15 clusters</span><a
+                href="./visuals/index.html#tab=methods" target="_blank" rel="noopener">Open full &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=methods&embed=1" title="Method choices" loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>The numbers behind this</summary>
+            <div class="detail">
+              <p>Median AMI at K = 15 on each corpus's body-link giant component, over the five corpora.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Comparison</th>
+                      <th>Median AMI range</th>
+                      <th>Reading</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sensitivity-tbody"></tbody>
+                </table>
+              </div>
+              <p class="src">Code: <a
+                  href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/scripts/methods"
+                  target="_blank" rel="noopener"><code>scripts/methods/</code></a></p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="step" id="s6">
+        <div class="rail"><span class="step-num">6</span></div>
+        <div class="body">
+          <h3>Find the articles that disagree</h3>
+          <p>
+            For each article we ask how much farther away in text its linked articles are than its nearest text
+            neighbours, a divergence score, and test it against random links with a multiple-testing correction. The
+            articles that diverge most tend to be bridges whose links spread across several link communities. That is an
+            association, not a cause. In Arizona, 18 of 1,185 tested articles are significant, and ten of them are list
+            pages; only the article <em>Arizona</em> is significant under all three text representations.
+          </p>
+          <figure class="frame" style="--h: 640px">
+            <div class="frame-bar"><span>Divergence, Arizona</span><a
+                href="./visuals/index.html#tab=divergence&corpus=arizona" target="_blank" rel="noopener">Open full
+                &nearr;</a></div>
+            <iframe src="./visuals/index.html#tab=divergence&corpus=arizona&embed=1" title="Per-article divergence"
+              loading="lazy"></iframe>
+          </figure>
+          <details class="main">
+            <summary>What goes with divergence, and examples</summary>
+            <div class="detail">
+              <p>Rank regressions on nine article properties, one per corpus and text representation (15 fits).</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Across the fits</th>
+                      <th>Reading</th>
+                    </tr>
+                  </thead>
+                  <tbody id="regression-tbody"></tbody>
+                </table>
+              </div>
+              <p>Articles in Arizona worth reading, as candidates rather than firm findings:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Article</th>
+                      <th>Links</th>
+                      <th>Result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="examples-tbody"></tbody>
+                </table>
+              </div>
+              <details class="code">
+                <summary>Code: the divergence score</summary>
+                <pre><code>order = others[np.argsort(-similarity[i, others], kind="stable")]
+# ...
+rank = np.empty(n)
+rank[order] = np.arange(n - 1)  # 0 = most similar other article
+percentile[i] = rank[linked].mean() / (n - 2)</code></pre>
+                <p class="src"><code>scripts/divergence/divergence_index.py</code></p>
+              </details>
+              <p class="src">Code: <a
+                  href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/scripts/divergence"
+                  target="_blank" rel="noopener"><code>scripts/divergence/</code></a></p>
+            </div>
+          </details>
+        </div>
+      </article>
     </section>
 
-    <section id="statistics">
-      <h2 class="section-title">Statistical Methods</h2>
-      <div class="card">
-        <ul style="padding-left: 20px; color: var(--text-secondary);">
-          <li><strong>Agreement:</strong> Adjusted mutual information (AMI), where <code>1.0</code> is identical and
-            <code>0.0</code> is chance. It is averaged over the four text clusterings and scored on the articles that
-            have a body link and are not HDBSCAN noise in any of them.</li>
-          <li><strong>Resolution:</strong> Chosen from the links alone. Leiden's modularity must beat 50
-            degree-preserving random rewirings of the graph (<code>p &le; 0.05</code>) and reach 90% of the largest
-            margin over them; among those settings we take the one where repeated runs agree most.</li>
-          <li><strong>Consensus:</strong> 50 Leiden runs are combined into a co-assignment matrix, pairs below 0.5 are
-            dropped, and the rest is reclustered until the runs agree.</li>
-          <li><strong>Uncertainty:</strong> Five independent consensus builds plus a delete-half jackknife over the
-            articles (200 halves). Differences between corpora use a normal approximation with Benjamini&ndash;Hochberg
-            correction over the 10 corpus pairs.</li>
-          <li><strong>Per-article divergence:</strong> For each link, the share of other articles that are closer in text
-            than the linked one, averaged over the article's links. An exact one-sided test compares each article's
-            score with links drawn at random, with Benjamini&ndash;Hochberg correction at 0.05.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 5. Findings & Results -->
-    <section id="findings">
-      <h2 class="section-title">Key Findings &amp; Results</h2>
-
-      <div class="tldr-box" style="margin-bottom: 24px;">
-        <h2>Main Takeaways</h2>
-        <ul>
-          <li><strong>Moderate agreement:</strong> Text clusters and link communities agree only moderately across all
-            five corpora (consensus AMI <code>0.383</code> to <code>0.572</code>).</li>
-          <li><strong>Text vs. links is a bigger gap than algorithm choice:</strong> Switching between text and links
-            (median AMI <code>0.25&ndash;0.47</code>) changes groupings more than random seeds
-            (<code>0.80&ndash;0.89</code>) or most single method changes.</li>
-          <li><strong>Bridging articles diverge more:</strong> Articles whose links spread across several link
-            communities (participation coefficient positive in <code>15/15</code> fits, betweenness in
-            <code>14/15</code>) diverge more. This is an association, not a cause, and the number of links and navbox
-            share show no such push.</li>
-        </ul>
-      </div>
-
-      <h3 class="subsection-title">5.1 Baseline Text&ndash;Link Agreement</h3>
-      <p>
-        Agreement (Adjusted Mutual Information, where <code>1.0</code> is identical and <code>0.0</code> is chance) is
-        highest in
-        <code>literature</code> (<code>0.572</code>) and lowest in <code>arizona</code> (<code>0.383</code>).
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Corpus</th>
-              <th class="num">Consensus AMI</th>
-              <th>AMI by Link Source</th>
-              <th>Chosen Resolution</th>
-            </tr>
-          </thead>
-          <tbody id="baseline-tbody"></tbody>
-        </table>
-      </div>
-
-      <p class="table-note">
-        &plusmn; is a 95% interval from rebuilding the link communities and resampling the articles. It does not
-        include variation from the text-side random seeds, which widens it to about &plusmn;0.04&ndash;0.05
-        (<code>data/results/agreement/text_seed_summary.tsv</code>). Literature and computer science stay above Arizona
-        under that variation; the order of the other corpora is not firm.
-      </p>
-
-      <h3 class="subsection-title">5.2 Does Changing the Algorithm Close the Gap?</h3>
-      <p>
-        No. At <code>K = 15</code> clusters on each corpus's body-link giant component, switching between text and links
-        (median AMI <code>0.25&ndash;0.47</code>) moves partitions farther than almost any single change on either side.
-      </p>
-      <figure>
-        <img src="assets/method_choices_k15.png"
-          alt="One change of method against the text-link difference at 15 clusters" />
-        <figcaption>
-          <strong>Method sensitivity at K = 15:</strong> Cross-branch agreement (text vs. links) compared against
-          within-branch perturbations
-          (seeds, clustering algorithms, dimensionality reductions, representations, and stochastic block models).
-        </figcaption>
-      </figure>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Comparison / Perturbation</th>
-              <th>Median AMI Range</th>
-              <th>Interpretation</th>
-            </tr>
-          </thead>
-          <tbody id="sensitivity-tbody"></tbody>
-        </table>
-      </div>
-
-      <h3 class="subsection-title">5.3 What Explains Article-Level Divergence?</h3>
-      <p>
-        Using an exact one-sided randomization test with FDR correction (<code>ndi_percentile</code>), multiple
-        rank regressions
-        on nine factors (five corpora by three text representations) show that <strong>cross-community
-          bridging</strong> goes with higher divergence in every fit, whereas navbox share and the number of links do
-        not push it up. These are associations, not causes.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Graph Predictor</th>
-              <th>Regression Consistency</th>
-              <th>Role</th>
-            </tr>
-          </thead>
-          <tbody id="regression-tbody"></tbody>
-        </table>
-      </div>
-
-      <p>
-        <strong>Arizona examples:</strong> Only 18 of 1,185 tested Arizona articles are significantly divergent under
-        Sentence-BERT, and ten of them are list pages. Only <em>Arizona</em> is significant under all three text
-        representations, so the others are candidates to read, not firm findings.
-      </p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Article (Arizona)</th>
-              <th>Links</th>
-              <th>Result</th>
-            </tr>
-          </thead>
-          <tbody id="examples-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 6. Limitations & Reproducibility Footer -->
-    <section id="limitations">
-      <h2 class="section-title">Limitations</h2>
-      <div class="card">
-        <ul style="padding-left: 20px; color: var(--text-secondary);">
-          <li><strong>Lead vs. Full Text:</strong> SBERT and the topic block model encode lead sections, while
-            TF-IDF/SVD encodes cleaned full articles.</li>
-          <li><strong>Sparsity in Category Corpora:</strong> Category-derived graphs (especially
-            <code>computer_science</code> and <code>literature</code>) have 200+ isolated articles.</li>
-          <li><strong>Baseline Seeds:</strong> Baseline agreement uses fixed UMAP/K-Means seeds, while
-            method-sensitivity sweeps explicitly measure seed variance.</li>
-        </ul>
-      </div>
+    <!-- Rigor and limits -->
+    <section id="care">
+      <h2 class="section-title">How we kept it honest</h2>
+      <ul class="plain">
+        <li><strong>Uncertainty is reported.</strong> Agreement comes with intervals from rebuilt communities and
+          resampled articles, and the extra variation from text-side seeds is stated separately.</li>
+        <li><strong>The link side never sees the text.</strong> The community resolution is chosen against random
+          rewirings of the graph alone, so the choice cannot be tuned toward higher agreement.</li>
+        <li><strong>Many tests, corrected.</strong> Corpus comparisons and per-article tests use Benjamini&ndash;Hochberg
+          correction.</li>
+        <li><strong>Checked and reproducible.</strong> Tests in <code>tests/</code> run the analysis code on inputs with
+          known answers, the result tables are committed, and the figures redraw from them.</li>
+      </ul>
+      <details class="main">
+        <summary>Limitations</summary>
+        <div class="detail">
+          <ul>
+            <li>Five corpora, two of which overlap, so comparisons between corpora are descriptive.</li>
+            <li>Sentence-BERT encodes the lead section while TF-IDF encodes the full article, so the two text views are
+              not like for like.</li>
+            <li>The category-built corpora (computer science and literature especially) have 200 or more articles with no
+              link, which limits what the link side can say about them.</li>
+            <li>Headline agreement uses fixed UMAP and K-means seeds; the method comparison measures seed variation
+              directly.</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <footer>
-      <strong>Repository Structure &amp; Reproducibility</strong>
-      <div class="repo-grid">
-        <div class="repo-item"><code>scripts/corpus/</code><span>Dump extraction &amp; sampling</span></div>
-        <div class="repo-item"><code>scripts/text/</code><span>Cleaning, SVD/SBERT, UMAP, clustering</span></div>
-        <div class="repo-item"><code>scripts/links/</code><span>Body/navbox split &amp; Leiden</span></div>
-        <div class="repo-item"><code>scripts/divergence/</code><span>AMI, NDI &amp; regression tests</span></div>
-        <div class="repo-item"><code>scripts/methods/</code><span>Method sensitivity &amp; SBM</span></div>
-      </div>
+      <p><strong>Jonas Thumbs &amp; Skyler Guard</strong> &middot; CS 472/572 Unsupervised Machine Learning, Northern
+        Arizona University, Fall 2026.</p>
       <p class="footer-note">
-        Setup and run instructions are in the
+        <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia" target="_blank" rel="noopener">Repository</a>
+        &middot;
         <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/blob/main/README.md" target="_blank"
-          rel="noopener">README</a>; the result tables are in
+          rel="noopener">README and setup</a> &middot;
         <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/data/results" target="_blank"
-          rel="noopener"><code>data/results/</code></a> and the written methods in
+          rel="noopener">Result tables</a> &middot;
         <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/tree/main/docs" target="_blank"
-          rel="noopener"><code>docs/</code></a>.
+          rel="noopener">Written methods</a> &middot;
+        <a href="./explorer/index.html" target="_blank" rel="noopener">Text-cluster explorer</a>
       </p>
       <p class="footer-note">
         Article titles, introductions and links come from the English Wikipedia dump of 2026-09-01, available under
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; the
-        explorer shows excerpts of article introductions. Code is released under the
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Code
+        is released under the
         <a href="https://github.com/Jonas-Thumbs/clustering-wikipedia/blob/main/LICENSE" target="_blank"
           rel="noopener">MIT License</a>.
       </p>
@@ -322,61 +465,7 @@
   </main>
 
   <script src="results.js"></script>
-  <script>
-    (function renderResults() {
-      const r = window.PROJECT_RESULTS;
-      if (!r) return;
-
-      const corporaBody = document.getElementById("corpora-tbody");
-      corporaBody.innerHTML = r.corpora.map(c => `
-        <tr>
-          <td><strong>${c.name}</strong><br><code>${c.id}</code></td>
-          <td class="num">${c.articles}</td>
-          <td>${c.construction}</td>
-          <td class="num">${c.edgesBoth}</td>
-          <td class="num">${c.densityBoth}</td>
-          <td class="num">${c.isolatedBoth}</td>
-        </tr>
-      `).join("");
-
-      const baselineBody = document.getElementById("baseline-tbody");
-      baselineBody.innerHTML = r.baselineAgreement.map(b => `
-        <tr>
-          <td><strong>${b.corpus}</strong></td>
-          <td class="num"><code>${b.consensusAmi}</code></td>
-          <td>${b.linkSourceEffect}</td>
-          <td>${b.resolutionNote}</td>
-        </tr>
-      `).join("");
-
-      const sensBody = document.getElementById("sensitivity-tbody");
-      sensBody.innerHTML = r.methodSensitivity.map(s => `
-        <tr>
-          <td><strong>${s.comparison}</strong></td>
-          <td><code>${s.amiRange}</code></td>
-          <td>${s.interpretation}</td>
-        </tr>
-      `).join("");
-
-      const regBody = document.getElementById("regression-tbody");
-      regBody.innerHTML = r.regressionPredictors.map(p => `
-        <tr>
-          <td><strong>${p.predictor}</strong></td>
-          <td><code>${p.consistency}</code></td>
-          <td>${p.role}</td>
-        </tr>
-      `).join("");
-
-      const exBody = document.getElementById("examples-tbody");
-      exBody.innerHTML = r.arizonaExamples.map(e => `
-        <tr>
-          <td><strong>${e.title}</strong></td>
-          <td>${e.pattern}</td>
-          <td>${e.note}</td>
-        </tr>
-      `).join("");
-    })();
-  </script>
+  <script src="story.js"></script>
 </body>
 
 </html>
