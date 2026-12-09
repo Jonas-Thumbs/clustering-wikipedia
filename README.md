@@ -117,9 +117,33 @@ python scripts/text/project_umap.py
 python scripts/text/run_clustering.py
 python scripts/text/plot_umap.py
 python scripts/text/select_k.py
+python scripts/text/run_highdim_clustering.py   # optional: HDBSCAN on the unreduced vectors
 ```
 
 **3. Link communities and divergence** ([details](docs/link_branch.md), section 2)
+
+The scripts from `compare_partitions.py` on need the features and clusters from step 2.
+Run times are in the details.
+
+```
+python scripts/links/build_link_graph.py
+python scripts/links/split_link_sources.py
+python scripts/links/audit_link_split.py
+python scripts/links/detect_link_communities.py --source body    # also: both, nav
+python scripts/links/leiden_stability.py
+python scripts/links/link_community_analysis.py
+python scripts/links/link_robustness.py
+python scripts/links/navbox_effect.py
+python scripts/links/consensus_builds.py
+python scripts/divergence/compare_partitions.py
+python scripts/divergence/consensus_agreement.py
+python scripts/divergence/divergence_index.py
+python scripts/divergence/divergence_sensitivity.py
+python scripts/divergence/divergence_statistics.py
+python scripts/methods/method_features.py --only minilm
+python scripts/divergence/full_article_significance.py
+python scripts/divergence/text_side_variation.py
+```
 
 **4. Method comparison** ([details](docs/method_comparison.md))
 
