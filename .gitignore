@@ -2,6 +2,7 @@
 # No trailing slash on data/raw: it may be a symlink.
 data/raw
 data/derived/
+data/derived.tar.xz*
 data/processed/category_index.db
 data/processed/category_index.part.db
 

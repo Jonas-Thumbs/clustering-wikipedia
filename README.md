@@ -51,7 +51,7 @@ tests/                         checks of the analysis code on inputs with known 
 ```
 
 `data/raw/` (the dump) and `data/derived/` (everything the scripts produce) are
-not committed.
+not committed; `data/derived/` is on Google Drive (see Reproducing).
 
 ## Figures
 
@@ -91,10 +91,27 @@ conda-forge environment with `graph-tool numpy scipy` is enough.
 
 ## Reproducing
 
-Run from the repository root with the environment active. The dump is tens of
-gigabytes, and the full sequence takes more than a day on eight cores.
+Run from the repository root with the environment active. The full sequence
+takes more than a day on eight cores.
 
 **1. Data**
+
+The dump is needed only to rebuild the corpora, the article text or the link
+graphs. Every output of the pipeline, including the article text, link graphs
+and title map taken from the dump, is on
+[Google Drive](https://drive.google.com/drive/folders/1tdgKxGpoI_XJfNCF8w8vJ-76OA7BGWOl)
+(267 MB download, 750 MB unpacked). To download and unpack it into
+`data/derived/`:
+
+```
+python scripts/corpus/download_derived.py
+```
+
+Every later step can then be rerun, alone or in sequence, except
+`build_link_graph.py`, which reads the dump; run `split_link_sources.py
+--cached-titles` in its place.
+
+To start from the dump instead (tens of gigabytes):
 
 ```
 bash   scripts/corpus/download_dump.sh
@@ -102,7 +119,7 @@ python scripts/corpus/extract_article_text.py
 ```
 
 The committed page-ID lists make rebuilding the corpora unnecessary. To rebuild
-them, run these from `scripts/corpus/`, in this order:
+them (needs the dump), run these from `scripts/corpus/`, in this order:
 `build_category_index.py`, `grow_category_corpus.py` (once per category corpus),
 `collect_vital_articles.py` (reads the live Wikipedia API),
 `filter_corpora.py` and `sample_vital_level_4.py`.
@@ -126,8 +143,8 @@ The scripts from `compare_partitions.py` on need the features and clusters from 
 Run times are in the details.
 
 ```
-python scripts/links/build_link_graph.py
-python scripts/links/split_link_sources.py
+python scripts/links/build_link_graph.py                         # from the dump only
+python scripts/links/split_link_sources.py                       # --cached-titles without the dump
 python scripts/links/audit_link_split.py
 python scripts/links/detect_link_communities.py --source body    # also: both, nav
 python scripts/links/leiden_stability.py
@@ -168,4 +185,6 @@ data.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE). The article text in the Drive data is from
+English Wikipedia (dump of 2026-09-01), by Wikipedia contributors, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
