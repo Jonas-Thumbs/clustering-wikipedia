@@ -112,8 +112,8 @@ python scripts/corpus/download_derived.py
 ```
 
 Every later step can then be rerun, alone or in sequence, except
-`build_link_graph.py`, which reads the dump; run `split_link_sources.py
---cached-titles` in its place.
+`build_link_graph.py`, which reads the dump; its output is in the download.
+Without the dump, `split_link_sources.py` uses the downloaded title map.
 
 To start from the dump instead (tens of gigabytes):
 
@@ -148,7 +148,7 @@ Run times are in the details.
 
 ```
 python scripts/links/build_link_graph.py                         # from the dump only
-python scripts/links/split_link_sources.py                       # --cached-titles without the dump
+python scripts/links/split_link_sources.py
 python scripts/links/audit_link_split.py
 python scripts/links/detect_link_communities.py --source body    # also: both, nav
 python scripts/links/leiden_stability.py

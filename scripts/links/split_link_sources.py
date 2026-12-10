@@ -9,10 +9,11 @@ by source.
   - nav: the remaining edges, which come from transcluded templates such as
     navboxes. pagelinks records the rendered page, so it includes these.
 
-Title resolution reads page.sql.gz and redirect.sql.gz from the dump, or, with
---cached-titles, the resolvable_titles.tsv written by an earlier run. Body
-links that are missing from {corpus}.edges.tsv are reported as mismatches and
-left out.
+Title resolution reads page.sql.gz and redirect.sql.gz from the dump. With
+--cached-titles, or when those files are absent, it reads the
+resolvable_titles.tsv written by an earlier run (also in the download from
+download_derived.py). Body links that are missing from {corpus}.edges.tsv are
+reported as mismatches and left out.
 
 Writes to data/derived/links/:
   - {corpus}.edges.body.tsv, {corpus}.edges.nav.tsv
@@ -120,6 +121,13 @@ def split(cached_titles: bool = False) -> None:
     log(f"union across all corpora: {len(all_ids):,} distinct page_ids")
 
     titles_path = LINKS_DIR / "resolvable_titles.tsv"
+    dump = [RAW / f"enwiki-{DUMP_DATE}-page.sql.gz", RAW / f"enwiki-{DUMP_DATE}-redirect.sql.gz"]
+    if not cached_titles and not all(p.exists() for p in dump):
+        if not titles_path.exists():
+            raise SystemExit(f"neither the dump files ({dump[0].name}, {dump[1].name}) "
+                             f"nor {titles_path} exist; see README.md, Reproducing")
+        log("dump not found; using the cached title map")
+        cached_titles = True
     if cached_titles:
         # only valid while the corpora and DUMP_DATE are unchanged
         resolvable = read_resolvable_titles(titles_path)
@@ -128,12 +136,7 @@ def split(cached_titles: bool = False) -> None:
                              "run without --cached-titles")
     else:
         log("resolving titles (page.sql.gz x2 + redirect.sql.gz, shared across all corpora)")
-        resolvable = build_resolvable_title_map(
-            all_ids,
-            RAW / f"enwiki-{DUMP_DATE}-page.sql.gz",
-            RAW / f"enwiki-{DUMP_DATE}-redirect.sql.gz",
-            log,
-        )
+        resolvable = build_resolvable_title_map(all_ids, *dump, log)
     log(f"combined resolvable titles (direct + one-hop redirect): {len(resolvable):,}")
 
     LINKS_DIR.mkdir(parents=True, exist_ok=True)
