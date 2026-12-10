@@ -1,0 +1,10 @@
+# graph-tool environment for the block models in scripts/methods/ (README.md, Setup).
+# Everything else uses requirements.txt.
+name: graph-tool
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - graph-tool=4.1
+  - numpy=2.5.5
+  - scipy=1.18.1

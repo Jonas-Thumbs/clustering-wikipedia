@@ -86,8 +86,12 @@ python3 -m venv .venv
 ```
 
 The block models in `scripts/methods/` also need
-[graph-tool](https://graph-tool.skewed.de), which pip cannot install. A separate
-conda-forge environment with `graph-tool numpy scipy` is enough.
+[graph-tool](https://graph-tool.skewed.de), which pip cannot install. It goes in a
+separate conda environment, `environment.yml`:
+
+```
+conda env create -f environment.yml
+```
 
 ## Reproducing
 
@@ -164,6 +168,21 @@ python scripts/divergence/text_side_variation.py
 
 **4. Method comparison** ([details](docs/method_comparison.md))
 
+After steps 2 and 3, with `OMP_NUM_THREADS=1`. `blockmodel_fit.py` runs in the
+graph-tool environment.
+
+```
+python scripts/methods/method_features.py
+python scripts/methods/method_partitions.py --workers 4
+python scripts/methods/method_comparison.py
+python scripts/methods/method_extensions.py --workers 4
+python scripts/methods/method_extension_comparison.py
+python scripts/methods/method_blockmodels.py export
+conda run -n graph-tool python scripts/methods/blockmodel_fit.py --workers 2
+python scripts/methods/method_blockmodels.py collect compare
+python scripts/methods/method_figure.py
+```
+
 **5. Result tables and figures**, after steps 2 to 4
 
 ```
@@ -179,7 +198,8 @@ python scripts/figures/result_figures.py
 for t in tests/test_*.py; do python "$t" || break; done
 ```
 
-`tests/test_blockmodel_fit.py` needs the graph-tool interpreter. The
+`tests/test_blockmodel_fit.py` runs in the graph-tool environment
+(`conda run -n graph-tool python tests/test_blockmodel_fit.py`). The
 `scripts/text/check_*.py` scripts check the text pipeline's outputs on the real
 data.
 
