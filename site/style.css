@@ -7,9 +7,9 @@
   --text: #111827;
   --text-secondary: #4b5563;
   --text-muted: #6b7280;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #eff6ff;
+  --accent: #003466;
+  --accent-hover: #002247;
+  --accent-soft: #eef3f8;
   --radius: 10px;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -44,20 +44,6 @@ body {
 .hero {
   text-align: center;
   margin-bottom: 40px;
-}
-
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid #bfdbfe;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  margin-bottom: 16px;
 }
 
 h1 {

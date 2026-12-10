@@ -90,9 +90,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       --border-dark: #cbd5e1;
       --text: #0f172a;
       --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent: #003466;
+      --accent-hover: #002247;
+      --accent-soft: rgba(0, 52, 102, 0.07);
       --noise-color: #94a3b8;
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
@@ -141,7 +141,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       transition: all 0.15s ease;
       box-shadow: var(--shadow-sm);
     }
-    select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 52, 102, 0.15); }
     .stats-badge {
       font-size: 0.8rem;
       font-weight: 600;
@@ -149,7 +149,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 9999px;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(0, 52, 102, 0.2);
     }
     main {
       flex: 1;
@@ -681,7 +681,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       // Visual crosshair
       if (showCrosshair && mousePos.x >= 0 && mousePos.y >= 0) {
         ctx.save();
-        ctx.strokeStyle = "rgba(37, 99, 235, 0.5)";
+        ctx.strokeStyle = "rgba(0, 52, 102, 0.5)";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
 

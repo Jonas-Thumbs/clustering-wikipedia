@@ -1,6 +1,6 @@
 :root {
   --bg: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --line: #e7e7e7; --line2: #c2c2c2;
-  --accent: #1d4ed8; --soft: #eff6ff;
+  --accent: #003466; --soft: #eef3f8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
