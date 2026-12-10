@@ -1,4 +1,4 @@
-"""Build web/index.html, a self-contained page showing each corpus's text
+"""Build site/explorer/index.html, a self-contained page showing each corpus's text
 clusters on the 2-d UMAP projections.
 
 Reads data/derived/{projections,clusters,cleaned}/ and embeds the data in the
@@ -18,7 +18,7 @@ ROOT_DIR = Path(__file__).parent.parent.parent
 PROJECTIONS_DIR = ROOT_DIR / "data" / "derived" / "projections"
 CLUSTERS_DIR = ROOT_DIR / "data" / "derived" / "clusters"
 CLEANED_DIR = ROOT_DIR / "data" / "derived" / "cleaned"
-OUT_DIR = Path(__file__).parent / "web"
+OUT_DIR = ROOT_DIR / "site" / "explorer"
 
 
 def build_dataset() -> dict:

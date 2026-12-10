@@ -1,7 +1,7 @@
 """Extract full article text (raw wikitext) for exactly the page_ids the
 5 corpora need, via random access into the local pages-articles-multistream
 dump -- using its companion index file to seek directly to the handful of
-~100-page blocks that contain our target page_ids, instead of decompressing
+~100-page blocks that contain the target page_ids, instead of decompressing
 the full ~27GB dump or hitting the live MediaWiki API ~7,000 times (the
 approach collect_vital_articles.py uses, which only makes sense for the
 ~30 list pages it reads, not thousands of full articles).
@@ -83,8 +83,8 @@ def load_corpora() -> dict[str, set[int]]:
 
 
 def find_target_offsets(target_ids: set[int]) -> dict[int, set[int]]:
-    """Scan the index once; return {byte_offset: {page_ids in that block
-    that we actually want}}, restricted to offsets containing >=1 target."""
+    """Scan the index once; return {byte_offset: {target page_ids in
+    that block}}, restricted to offsets containing >=1 target."""
     offsets: dict[int, set[int]] = {}
     n = 0
     with bz2.open(INDEX_PATH, "rt", encoding="utf-8", errors="replace") as f:

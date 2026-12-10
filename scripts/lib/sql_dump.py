@@ -3,10 +3,9 @@
 These dumps are MariaDB `mysqldump` output: boilerplate/DDL, then one or
 more `INSERT INTO `table` VALUES` blocks where each data row sits on its
 own line (`(field,field,...),` or `(field,field,...);` on the last row of
-a block). We stream line by line so we never hold more than one row's
-text in memory, and extract fields with a pre-compiled regex per table
-rather than a general-purpose tuple parser, since we only ever need a
-handful of columns out of each row.
+a block). Rows are streamed line by line, so at most one row's text is in
+memory, and only the needed columns are extracted, with one pre-compiled regex
+per table.
 """
 from __future__ import annotations
 

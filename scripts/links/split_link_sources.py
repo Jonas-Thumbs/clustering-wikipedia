@@ -1,59 +1,25 @@
-"""Splits each corpus's induced link edges (data/derived/links/
-{corpus}.edges.tsv, from build_link_graph.py) by SOURCE: literal
-wikilinks the editor wrote in the article's own wikitext ("body") vs.
-edges that are in that pagelinks-derived set but have no literal
-[[...]] for that target anywhere in the source article ("nav" --
-contributed by a transcluded template/navbox, infobox, or any other
-rendering-time link source this project doesn't parse).
+"""Split each corpus's link edges ({corpus}.edges.tsv, from build_link_graph.py)
+by source.
 
-Why this needs its own pass rather than just filtering build_link_graph's
-pagelinks data: the `pagelinks` table reflects the FULLY RENDERED page,
-which includes links injected by every template the article transcludes.
-Those links exist nowhere in the article's own raw wikitext (data/
-derived/text/{corpus}.articles.jsonl) -- only inside the Template: page
-being transcluded, which this project has never downloaded or parsed. So
-"body" is found here by parsing the article's OWN wikitext for literal
-[[Target]] / [[Target|Display]] markup (wikitextparser) and resolving
-each Target through the same title + one-hop-redirect resolution
-build_link_graph.py uses (lib/title_resolution.py); "nav" is then simply
-whatever's left in the already-built "both" edge set once every body edge
-that's actually present there is removed.
+  - body: links written in the article's own wikitext. Every literal
+    [[Target]] or [[Target|text]] is parsed with wikitextparser, including
+    ones passed as template parameters (|birth_place=[[Phoenix, Arizona]]),
+    and resolved to a page_id with the title and one-hop-redirect rules of
+    build_link_graph.py (lib/title_resolution.py).
+  - nav: the remaining edges, which come from transcluded templates such as
+    navboxes. pagelinks records the rendered page, so it includes these.
 
-This means "body" as computed here can include a link the editor wrote as
-a template PARAMETER value (e.g. |birth_place=[[Phoenix, Arizona]] inside
-an {{Infobox ...}} call) -- that literal [[...]] is present in the
-article's raw wikitext even though it sits inside a template call, and
-wikitextparser finds it the same as any other wikilink. That's a
-deliberate reading of "body": "written by this article's own editors,"
-not "textually outside of any template call" -- a bare {{Navbox}}
-invocation with no literal link inside it contributes nothing to body
-either way, which is the case we actually care about separating out.
+Title resolution reads page.sql.gz and redirect.sql.gz from the dump, or, with
+--cached-titles, the resolvable_titles.tsv written by an earlier run. Body
+links that are missing from {corpus}.edges.tsv are reported as mismatches and
+left out.
 
-No new dump tables needed beyond page.sql.gz + redirect.sql.gz (for title
-resolution): the article text is already local, and unlike
-build_link_graph.py this script never touches pagelinks.sql.gz or
-linktarget.sql.gz (7+ GB combined) again.
-
-Validation: every body edge is expected to already be a member of the
-"both" set -- a literal wikilink should always show up in the rendered
-page's links. Edges found via wikitext parsing but NOT in "both" are
-counted and reported as mismatches, not silently kept or dropped; a
-nonzero count is a real signal (e.g. title drift between the wikitext
-snapshot and the SQL tables, or a wikitextparser edge case) worth reading
-before trusting the split, not an expected steady state.
-
-Writes, per corpus, to data/derived/links/:
-  - {corpus}.edges.body.tsv   -- literal wikilinks only
-  - {corpus}.edges.nav.tsv    -- "both" minus "body" (template/navbox-
-    contributed links, by elimination)
-  {corpus}.edges.tsv (build_link_graph.py's output, "both"/unsplit) is
-  read but never modified.
-  - split_summary.tsv         -- per-corpus edge and mismatch counts
-  - split_mismatches.tsv      -- every wikitext edge missing from "both"
-  - resolvable_titles.tsv     -- the title -> page_id map used here, so
-    audit_link_split.py can reuse it without rescanning the dumps
-
-No randomness, no seed needed.
+Writes to data/derived/links/:
+  - {corpus}.edges.body.tsv, {corpus}.edges.nav.tsv
+  - split_summary.tsv     per-corpus edge and mismatch counts
+  - split_mismatches.tsv  every body link missing from {corpus}.edges.tsv
+  - resolvable_titles.tsv the title -> page_id map, reused by --cached-titles
+    and audit_link_split.py
 """
 from __future__ import annotations
 

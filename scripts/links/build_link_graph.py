@@ -4,7 +4,7 @@ in C, resolved from the real enwiki link structure (pagelinks + linktarget
 + page), not re-derived from wikitext -- this is what the project's
 link-community side of the comparison (vs. text clustering) runs on.
 
-Everything is filtered down to our ~7,000-article universe as early as
+Everything is filtered down to the ~7,000 corpus articles as early as
 possible in each pass, the same approach build_category_index.py uses for
 category titles, so none of the 5 full-dump scans needs to hold more than
 a small fraction of the table's rows in memory.
@@ -19,11 +19,11 @@ without it, every such link would silently fail to resolve and the
 induced subgraph would undercount edges in a way that's invisible later.
 
 Passes (all reading data/raw/enwiki-{DATE}-*.sql.gz):
-  1. page.sql.gz (ns=0, filtered to our target page_ids)
+  1. page.sql.gz (ns=0, filtered to the target page_ids)
        -> target_pageid_to_title, target_title_to_pageid
   2. redirect.sql.gz (filtered to rows whose destination title is one of
      ours) -> {rd_from: destination_title}, i.e. which OTHER page_ids are
-     redirects pointing at an article we care about
+     redirects pointing at a target article
   3. page.sql.gz again (filtered to those rd_from ids, to get THEIR
      titles -- redirect.sql.gz only gives ids, but pagelinks/linktarget
      address pages by title)
@@ -31,7 +31,7 @@ Passes (all reading data/raw/enwiki-{DATE}-*.sql.gz):
   4. linktarget.sql.gz (ns=0, filtered to titles resolvable by either of
      the above two maps) -> lt_id -> resolved target page_id
   5. pagelinks.sql.gz (the big one, ~7.1GB) -> for each row with
-     pl_from_namespace=0 and pl_from in our target set, resolve
+     pl_from_namespace=0 and pl_from in the target set, resolve
      pl_target_id through pass 4's map; if it resolves, record the edge
 
 Writes data/derived/links/{corpus}.edges.tsv (tab-separated
@@ -82,8 +82,8 @@ def build() -> None:
         target_ids |= ids
     log(f"union across all corpora: {len(target_ids):,} distinct page_ids")
 
-    # --- pass 1: page.sql.gz, our target articles' own titles -----------
-    log("pass 1/5: page.sql.gz (our target articles)")
+    # --- pass 1: page.sql.gz, the target articles' own titles -----------
+    log("pass 1/5: page.sql.gz (the target articles)")
     page_path = RAW / f"enwiki-{DUMP_DATE}-page.sql.gz"
     target_pageid_to_title: dict[int, str] = {}
     target_title_to_pageid: dict[str, int] = {}
@@ -104,8 +104,8 @@ def build() -> None:
         f"<redirect> pages)"
     )
 
-    # --- pass 2: redirect.sql.gz, filtered to our titles as destination -
-    log("pass 2/5: redirect.sql.gz (redirects pointing AT our target articles)")
+    # --- pass 2: redirect.sql.gz, filtered to target titles as destination -
+    log("pass 2/5: redirect.sql.gz (redirects pointing at the target articles)")
     rd_path = RAW / f"enwiki-{DUMP_DATE}-redirect.sql.gz"
     redirect_source_to_dest_title: dict[int, str] = {}
     n = 0
@@ -117,7 +117,7 @@ def build() -> None:
             log(f"  redirect rows seen: {n:,}")
     log(
         f"pass 2 done: {n:,} rows scanned, {len(redirect_source_to_dest_title):,} "
-        f"redirects point at one of our target articles"
+        f"redirects point at one of the target articles"
     )
 
     # --- pass 3: page.sql.gz again, titles of those redirect sources ----
@@ -172,7 +172,7 @@ def build() -> None:
                 edges.add((pl_from, resolved))
         if n % PROGRESS_EVERY == 0:
             log(f"  pagelinks rows seen: {n:,}  (edges found so far: {len(edges):,})")
-    log(f"pass 5 done: {n:,} rows scanned, {len(edges):,} distinct edges inside our universe")
+    log(f"pass 5 done: {n:,} rows scanned, {len(edges):,} distinct edges among the target articles")
 
     # --- write per-corpus induced subgraphs ------------------------------
     OUT_DIR.mkdir(parents=True, exist_ok=True)

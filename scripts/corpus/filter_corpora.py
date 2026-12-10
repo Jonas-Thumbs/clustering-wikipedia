@@ -1,24 +1,10 @@
-"""Filter the corpus page_id lists down to real, standalone articles --
-removing any member that is a non-article namespace (e.g. a Portal or
-Template directly filed under a category, which categorylinks happily
-lets through as a cl_type='page' membership same as any real article) or
-a redirect (a one-line "#REDIRECT [[...]]" stub with no real content to
-cluster on).
+"""Filter the corpus page_id lists down to standalone articles, removing
+members in other namespaces (e.g. a Portal filed under a category) and
+redirects.
 
-Why this is a separate pipeline stage: grow_category_corpus.py's BFS
-collects cl_type='page' category memberships as-is from
-category_index.db, which -- per its own docstring -- deliberately does
-NOT resolve member page_ids to a namespace/redirect status; that's real
-page-table information, out of scope for a category-graph index. This
-script is the "verified against the real page table" step that index was
-always designed to be followed by, as an explicit, rerunnable stage
-rather than a one-off manual fixup.
-
-Run this right after grow_category_corpus.py and before
-extract_article_text.py / build_link_graph.py, so neither of those ever
-sees a non-article or redirect page_id in the first place. Running it
-again later on already-filtered corpora is a safe no-op: nothing left to
-remove, 0 reported for every corpus.
+Run after grow_category_corpus.py and collect_vital_articles.py, and before
+extract_article_text.py and build_link_graph.py. Rerunning it on filtered
+lists removes nothing.
 
 Reads data/processed/*.page_ids.txt (the 5 corpora and, if present, the full
 Level 4 list that sample_vital_level_4.py draws from) and

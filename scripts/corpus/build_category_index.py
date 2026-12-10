@@ -1,4 +1,4 @@
-"""One-time ETL: build a category-graph index from the enwiki dump, used by
+"""Build a category-graph index from the enwiki dump, used by
 grow_category_corpus.py to walk a seed category outward (CS, Literature,
 Arizona) and collect real article IDs until a target corpus size is hit.
 
@@ -16,13 +16,9 @@ Writes data/processed/category_index.db (SQLite):
     (maintenance/tracking) categories are ever recorded as a child here,
     so traversal can never walk into one.
   - category_pages(category_title, page_id)   -- "page_id is a direct
-    (cl_type='page') member of category_title"; page_id is not yet resolved
-    to a title/namespace here, that happens when we actually collect text.
-
-This index is title-keyed and category-only; it doesn't know which
-page_ids are redirects or what namespace they're really in (categorylinks
-members are overwhelmingly namespace-0 articles, but that gets verified
-against the real page table during collection, not here).
+    (cl_type='page') member of category_title". Member namespaces and
+    redirects are not checked here; filter_corpora.py removes non-articles
+    from the collected corpora.
 
 No randomness in this script, so no seed is needed.
 """

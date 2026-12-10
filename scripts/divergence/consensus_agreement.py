@@ -28,7 +28,7 @@ Writes to data/derived/agreement/:
   - consensus_agreement.tsv          corpus x source x resolution x text
                                      method x evaluation set
   - consensus_agreement_summary.tsv  averaged over the four text methods, with
-                                     the earlier mean over single Leiden runs
+                                     the mean over single Leiden runs
                                      (agreement_summary.tsv) alongside
   - consensus_agreement_pairs.tsv    differences between corpora in AMI
                                      (_mean; body, selected resolution): normal

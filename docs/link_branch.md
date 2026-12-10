@@ -1,12 +1,12 @@
 # Link Branch: Graphs, Communities, Agreement and Divergence
 
-How the link side of the project is built, what it currently shows, and where
-it differs from the initial project overview. All numbers come from the
-enwiki 2026-09-01 dump (Vital Articles lists were read from the live API).
+How the link side of the project is built and what it shows. All numbers come
+from the enwiki 2026-09-01 dump (Vital Articles lists were read from the live
+API).
 
 ---
 
-## 1. Corpora, and two differences from the project overview
+## 1. Corpora
 
 | Corpus | Articles | Built from |
 | :--- | ---: | :--- |
@@ -18,22 +18,16 @@ enwiki 2026-09-01 dump (Vital Articles lists were read from the live API).
 
 ### 1.1 Level 4 includes Level 3 articles
 
-The overview says the Level 4 sample excludes Level 3 articles. It does not:
-`sample_vital_level_4.py` samples the whole Level 4 list, and **154 of the
-1,500** sampled articles are also in `vital_level_3`. The sample is being kept.
-Consequences:
-
-- The two Vital corpora are not independent. Do not count agreement between
-  their results as two separate pieces of evidence.
-- Wording such as "Level 4 with Level 3 excluded" must be corrected wherever
-  it is reused.
+`sample_vital_level_4.py` samples the whole Level 4 list, so **154 of the
+1,500** sampled articles are also in `vital_level_3`. The two Vital corpora are
+therefore not independent: agreement between their results is not two separate
+pieces of evidence.
 
 ### 1.2 Arizona is a category-traversal corpus
 
-The overview describes Arizona as geotagged articles unioned with a category
-traversal. The corpus used here is the category traversal only: **137** of its
-1,455 articles are among the 1,472 articles geotagged in Arizona. Describe
-`arizona` as a **category-traversal corpus**, not as geotagged.
+`arizona` is built by category traversal alone, not from geotagged articles:
+**137** of its 1,455 articles are among the 1,472 articles geotagged in
+Arizona.
 
 ---
 
@@ -62,7 +56,7 @@ python scripts/divergence/text_side_variation.py              # text-side seeds,
 
 The scripts in `scripts/divergence/` need the text pipeline's features and
 clusters ([text_branch.md](text_branch.md)). Outputs live under
-`data/derived/` (not committed).
+`data/derived/` (not committed; on Google Drive, see the README).
 
 Tests: `tests/test_sql_dump.py`, `tests/test_split_link_sources.py`,
 `tests/test_link_analysis.py`, `tests/test_link_communities.py`,
@@ -330,7 +324,7 @@ link partitions of 5.1, averaged over the four text methods. The text clusters
 are used as they are (a local run of the text pipeline). Body links, each corpus
 at its selected resolution:
 
-| Corpus | Resolution | Same articles for all methods | coverage | Each method's maximum set | Earlier mean of single runs (same articles) |
+| Corpus | Resolution | Same articles for all methods | coverage | Each method's maximum set | Mean of single runs (same articles) |
 | :--- | ---: | :--- | ---: | :--- | ---: |
 | literature | 1.25 | 0.572 ± 0.04 | 33% | 0.471 ± 0.03 | 0.567 |
 | computer_science | 0.75 | 0.489 ± 0.04 | 37% | 0.444 ± 0.02 | 0.492 |
@@ -390,7 +384,7 @@ resolution held at the body graph's selected value; coverage in parentheses:
 Also:
 
 - **Consensus barely moves the scores.** At the selected resolutions it is
-  within 0.013 of the earlier mean over single runs (within 0.04 at other
+  within 0.013 of the mean over single runs (within 0.04 at other
   resolutions). Resolution and link source matter far more.
 - **Quote the mean over builds.** In Level 4 builds range from 0.40 to 0.44 on
   the same articles, and the stored partition is the highest.
@@ -561,12 +555,12 @@ degree bins (FDR across factors). With SBERT on title and lead:
 - Degree matching is imperfect: log degree itself still differs in Arizona and
   Level 4, so treat the smaller matched differences there with caution.
 
-**Roles: an earlier result that does not hold.** With single Leiden runs at
-resolution 1.0, Guimera-Amaral *connector* roles were over-represented among
-significant articles in computer science, Level 3 and Level 4. With the
-consensus partitions at the selected resolutions they are not over-represented
-in any corpus (closest: Level 3, q = 0.11), though at some other resolutions
-they are (`factor_resolution.tsv`). In Level 4 it is now *kinless* articles
+**Roles depend on the partition.** With single Leiden runs at resolution 1.0,
+Guimera-Amaral *connector* roles are over-represented among significant articles
+in computer science, Level 3 and Level 4. With the consensus partitions at the
+selected resolutions they are not over-represented in any corpus (closest:
+Level 3, q = 0.11), though at some other resolutions they are
+(`factor_resolution.tsv`). In Level 4 it is instead *kinless* articles
 (participation above 0.8) that are over-represented: 18 of the 44 significant,
 against 15% expected at their degrees (q < 0.001), while peripheral articles
 and connector hubs are under-represented. Roles are fixed cut-offs on
@@ -620,4 +614,5 @@ Outputs: `data/derived/divergence/{corpus}.article_stats.tsv`,
   and corpus differences that do are in
   `data/results/agreement/text_seed_summary.tsv` and `text_seed_pairs.tsv`
   (`text_side_variation.py`).
-- The overview's optional taxonomy audit and Wiki-CS check have not been done.
+- Not done: a taxonomy audit of the category corpora and a check against the
+  Wiki-CS benchmark.

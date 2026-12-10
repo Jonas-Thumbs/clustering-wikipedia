@@ -1,38 +1,19 @@
-"""Collect Wikipedia's Vital Articles Level 3 and Level 4 lists via the
-live MediaWiki API, rather than reconstructing them from a multi-hour
-pagelinks.sql.gz scan of the local dump.
+"""Collect Wikipedia's Vital Articles Level 3 and Level 4 lists from the live
+MediaWiki API.
 
-Why the API instead of the local dump: the pages-articles-multistream
-dump excludes the Wikipedia namespace entirely (confirmed empty when
-searching its index for Vital_articles), so the list pages' content/links
-aren't available locally without downloading a much larger "all
-namespaces" dump just for ~30 utility pages. The MediaWiki API's
-generator=links resolves a list page's outgoing namespace-0 links
-directly to (pageid, title) pairs in a handful of paginated calls --
-seconds of wall time instead of a ~2.5-3 hour full scan of a 7.1GB table,
-and it resolves page_id for us directly, so no further local lookups are
-needed.
+The articles dump does not include the Wikipedia namespace, so the list pages
+are read through the API: generator=links resolves each list page's
+namespace-0 links directly to (page_id, title) pairs. The lists therefore
+reflect Wikipedia at collection time, not the dump date. They change slowly, and
+page_ids are stable, so they match the dump for nearly every article
+(filter_corpora.py drops the rest).
 
-This does mean these lists reflect Wikipedia's CURRENT state rather than
-the Sept 2026 dump snapshot exactly. Vital Articles lists change slowly
-(periodic curation, not rapid churn), so drift over the ~2-month gap
-should be minor; page_ids are stable identifiers assigned at creation, so
-they should still match the local dump for virtually every article.
-
-Source pages: by inspecting the real page table in this dump, the title
-structure has changed from the "one page per topic, every level" scheme
-originally assumed for this project:
-  - Level 3 is now a single consolidated page: Vital_articles/Level_3
-    (the old per-topic subpages are now just redirects to it)
-  - Level 4 still uses 11 real per-topic subpages; the same-depth decoys
-    (Removed -- a tracking list of articles removed from vital status;
-    Article_alerts / Article_alerts/Archive_1 -- WikiProject
-    notification pages; and the tiny root Vital_articles/Level_4 nav
-    page) are deliberately excluded below.
-`redirects=1` makes each lookup resilient to the source page itself
-having been renamed/redirected since the dump was taken.
-
-No randomness in this script, so no seed is needed.
+Source pages:
+  - Level 3: Wikipedia:Vital_articles/Level_3
+  - Level 4: its 11 per-topic subpages. Excluded: Removed (articles removed
+    from vital status), Article_alerts, Article_alerts/Archive_1 and the root
+    navigation page.
+`redirects=1` follows a source page that has been renamed.
 """
 from __future__ import annotations
 

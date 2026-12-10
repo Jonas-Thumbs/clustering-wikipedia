@@ -1,4 +1,4 @@
-"""Serve web/index.html on this machine and open it in the default browser."""
+"""Serve site/explorer/index.html on this machine and open it in the default browser."""
 from __future__ import annotations
 
 import http.server
@@ -7,7 +7,7 @@ import webbrowser
 from pathlib import Path
 
 PORT = 8050
-WEB_DIR = Path(__file__).parent / "web"
+WEB_DIR = Path(__file__).resolve().parents[2] / "site" / "explorer"
 
 
 class Server(socketserver.TCPServer):

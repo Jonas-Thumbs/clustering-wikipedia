@@ -15,18 +15,17 @@ below.
 
 - Text against links: 0.25 to 0.47.
 - The same method with a new random seed: 0.80 to 0.89.
-- In the original set of methods, no single change moved the clusters as far as
+- Among the base methods, no single change moves the clusters as far as
   switching between text and links (0 of 192 medians, over 8, 15 and 30
   clusters).
-- With the added methods that is no longer true of every change. 12 of 39 added
-  option-and-side combinations reach the text-link level in at least one corpus
-  and cluster count. The claim to make is "text and links differ more than most
-  method changes", not "than any".
-- No added method brings text and links consistently closer. The largest median
+- Among the extension methods, 12 of 39 option-and-side combinations reach the
+  text-link level in at least one corpus and cluster count. So text and links
+  differ more than most method changes, not more than any.
+- No extension method brings text and links consistently closer. The largest median
   gain over the method it replaces is 0.02 (directed links, higher in only 8 of
   15 cells).
 
-## Original methods
+## Base methods
 
 | One change | Text side | Link side |
 | :--- | :--- | :--- |
@@ -52,12 +51,12 @@ How clearly the gap shows differs by corpus. A text-text pair of groupings
 agrees more than a text-link pair 99% of the time in Arizona and 69% in Vital
 level 3; for link-link pairs, 99% in Arizona and 62% in Vital level 3.
 
-## Added methods
+## Extension methods
 
 Changes that stay well above the text-link level in every corpus (agreement with
 the methods they replace):
 
-| Added method | Agreement |
+| Extension method | Agreement |
 | :--- | :--- |
 | four further algorithms (GMM, spherical k-means, vMF mixture, spectral) | 0.59-0.84 |
 | BM25 term weights; phrase detection | 0.67-0.79 |
@@ -88,7 +87,7 @@ movement is in the vector versions (directed spectral vectors 0.28-0.52).
 A degree-corrected block model on links and the Gerlach et al. topic block model
 on lead sections put the same model family on both sides.
 
-- The two agree 0.13-0.31, less than Leiden agrees with the original text
+- The two agree 0.13-0.31, less than Leiden agrees with the base text
   clusters (0.27-0.50). This holds in all 30 fixed-count cells (8, 15 and 30
   clusters, directed and undirected, five corpora).
 - So using one model family on both sides did not close the gap.
@@ -112,7 +111,7 @@ each article's main community, the partitions are never balanced.
 - Not tried: lemmatisation and PaCMAP (new libraries), newer embedding models.
 - The dimension comparison leaves out NMF, LDA and node2vec. UMAP is not run at
   100 dimensions.
-- Added reductions and algorithms use two seeds.
+- Extension reductions and algorithms use two seeds.
 - Coupling and co-citation cannot place some articles (up to 10% and 34%);
   comparisons use the articles both partitions place.
 - Some `leidenalg` calls on the dense coupling and co-citation graphs never

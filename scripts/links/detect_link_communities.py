@@ -1,76 +1,31 @@
-"""Link-side preprocessing + community detection for all 5 corpora: turn
-each corpus's directed induced-subgraph edges into an undirected graph
-(lib/link_graph.py: symmetrized, self-loops dropped, isolated articles
-kept as zero-degree vertices) and partition it with Leiden.
+"""Leiden communities for all five corpora, swept over resolutions.
 
---source {both,body,nav} (default: both) selects which edge file to run
-on, per split_link_sources.py's three variants of data/derived/links/
-{corpus}.edges*.tsv:
-  - both: {corpus}.edges.tsv (build_link_graph.py's raw pagelinks-derived
-    output -- every rendered link, including template/navbox-contributed
-    ones)
-  - body: {corpus}.edges.body.tsv (literal wikilinks only, parsed from
-    each article's own wikitext)
-  - nav:  {corpus}.edges.nav.tsv (both minus body -- template/navbox-
-    contributed links, by elimination)
-Each source is its own complete, independent run over all 5 corpora;
-outputs are named after the source (see below) so running all three never
-overwrites another's results, and nothing here merges across sources --
-comparing them is a downstream analysis question, not this script's job.
+Each corpus's directed edges become an undirected graph (lib/link_graph.py:
+symmetrized, self-loops dropped, isolated articles kept as zero-degree
+vertices), partitioned with leidenalg's RBConfigurationVertexPartition, the
+resolution-parameterized form of modularity (Reichardt & Bornholdt 2006;
+resolution 1.0 is standard modularity, lower values give fewer, larger
+communities). n_iterations=-1 runs Leiden to convergence, which gives its
+well-connected-communities guarantee (Traag et al. 2019). Runs are seeded, so
+partitions are reproducible. The resolution used downstream is chosen in
+link_community_analysis.py.
 
-This is the link track half of the pipeline (Content Draft, section 4.1):
-    E2[Link pipeline] --> H[Body-text link graph, symmetrize]
-    H --> I[Leiden communities, resolution sweep]
-Agreement scoring against the text-side clusters (NMI/ARI/silhouette) is a
-later step once both tracks exist; this script only produces the link
-partitions and the graph statistics needed to sanity-check them.
+--source selects the edge file in data/derived/links/:
+  - both: {corpus}.edges.tsv, every rendered link (build_link_graph.py)
+  - body: {corpus}.edges.body.tsv, links written in the article's wikitext
+  - nav:  {corpus}.edges.nav.tsv, the rest (templates, navboxes)
+body and nav come from split_link_sources.py. Outputs are named after the
+source, so the three runs never overwrite each other.
 
-Leiden via leidenalg, RBConfigurationVertexPartition: this is the
-resolution-parameterized generalization of Newman-Girvan modularity
-(Reichardt & Bornholdt 2006), which is what "resolution sweep" in the
-project plan refers to -- at resolution_parameter=1.0 it IS standard
-modularity; values below 1 favor fewer/larger communities, values above 1
-favor more/smaller ones. n_iterations=-1 runs Leiden to convergence (no
-further improving move), which is what gives Leiden its "guaranteed
-well-connected communities" property (Traag et al. 2019) -- a fixed small
-iteration count would not.
+Writes, per source, to data/derived/links/:
+  - {corpus}.communities.{source}.tsv: one row per page_id, with degree,
+    betweenness and one community_res<R> column per resolution.
+  - community_sweep_summary.{source}.tsv: per corpus and resolution,
+    modularity, community count, singletons, largest-community share, graph
+    density and isolated articles.
 
-RESOLUTIONS is swept rather than fixed to 1.0 because the right
-granularity for comparing against text clusters isn't known yet (that
-comparison, and picking a single working resolution, happens in the
-agreement-analysis step downstream); this script's job is to generate the
-sweep, not to choose a winner from it.
-
-Seeded (SEED below) so Leiden's local-move order, and therefore the exact
-partition returned, is reproducible across runs/devices -- Leiden is
-deterministic given a seed, but not across different seeds/runs.
-
-Writes, per corpus, to data/derived/links/:
-  - {corpus}.communities.{source}.tsv: one row per page_id (including
-    isolated ones), with degree, betweenness (both resolution-
-    independent, so computed once per corpus), and one community_res<R>
-    column per swept resolution.
-  - community_sweep_summary.{source}.tsv (one file per source, all
-    corpora/resolutions): for each (corpus, resolution), modularity,
-    community-count, singleton count, largest-community share, and the
-    corpus's graph density/isolated-node count -- the latter two are
-    resolution-independent but repeated per row so the summary is self-
-    contained without a join. Density and isolated-node counts are
-    exactly what the project's own risk table calls for reporting under
-    "sparse link graphs."
-
-Participation coefficient (the third baseline measure named in the plan,
-alongside degree and betweenness) is deliberately NOT computed here: it's
-defined relative to a SPECIFIC community partition (how a node's edges
-split across communities), so computing it for 7 swept resolutions times
-5 corpora would be 35 largely-unused values. It belongs with the
-divergence-index step once a single working resolution has actually been
-chosen, not in this preprocessing/sweep stage.
-
-No wikitext/API access -- reads only data/processed/*.page_ids.txt and
-the already-local data/derived/links/{corpus}.edges*.tsv files (the
-"body"/"nav" variants additionally require split_link_sources.py to have
-already been run).
+Participation coefficients depend on a single partition and are computed in
+leiden_stability.py.
 """
 from __future__ import annotations
 

@@ -1,33 +1,17 @@
-"""Downsize Wikipedia's Vital Articles Level 4 list (10,012 articles --
-see collect_vital_articles.py) to roughly the same scale as the other
-corpora (~1,500 articles) via a single seeded uniform random sample over the
-whole list.
+"""Sample about 1,500 articles from Wikipedia's Vital Articles Level 4 list
+(10,012 articles, from collect_vital_articles.py), to match the size of the
+other corpora.
 
-Level 4 is already a flat, finished list curated by Wikipedia across 11
-topic sections (People, Biology_and_health_sciences, Geography, ...), not
-something assembled by this project's own traversal -- so unlike the
-category-growth trimming (grow_category_corpus.py), there's no tree
-whose branching factor could bias a flat sample. A single uniform draw
-over the full list naturally preserves each section's original share (a
-section with ~2x the articles keeps ~2x the representation in
-expectation), so no explicit stratified-by-section sampling is needed to
-get that -- it falls out of uniform sampling for free.
+Level 4 is a flat, curated list, so a single seeded uniform draw keeps each
+topic section's share in expectation; no stratification is needed.
 
-Level 3 articles are NOT excluded. Level 4 contains Level 3, and the sample
-is drawn from the whole Level 4 list, so 154 of the 1,500 sampled articles
-are also in the Level 3 corpus. The initial project overview said Level 3
-would be excluded; the project kept this sample and documents the overlap
-instead (docs/link_branch.md). Treat the two Vital corpora as overlapping,
-not independent.
+Level 3 articles are not excluded: Level 4 contains Level 3, so 154 of the
+1,500 sampled articles are also in the Level 3 corpus. The two Vital corpora
+overlap and are not independent (docs/link_branch.md, section 1.1).
 
-Seeded with its own hardcoded constant, per project convention (each
-pipeline stage gets its own fixed seed; no central config needed).
-
-Reads from vital_level_4_full.page_ids.txt (the full list, written by
-collect_vital_articles.py; run filter_corpora.py on it first) and writes the sample to vital_level_4.page_ids.txt -- deliberately never the
-other way around, so re-running this script (e.g. to try a different
-SEED) always re-samples from the true 10,012-article population, not
-from whatever was last written to the output path.
+Reads vital_level_4_full.page_ids.txt (run filter_corpora.py on it first) and
+writes vital_level_4.page_ids.txt. The input is never overwritten, so reruns
+always sample from the full list.
 """
 from __future__ import annotations
 
