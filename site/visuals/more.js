@@ -70,6 +70,7 @@
 
   /* ================= Methods ================= */
   V.register("methods", "Method choices", function (host) {
+    const compact = document.documentElement.classList.contains("embed"), colW = compact ? 106 : 210, labW = compact ? 190 : 215;
     const rows = V.table("methods/method_choices_k15");
     const first = rows.filter((r) => r.corpus === D.corpora[0].id);
     const layout = [];
@@ -77,9 +78,9 @@
       layout.push({ header: true, label: g });
       first.filter((r) => r.group === g).forEach((r) => layout.push({ label: r.choice, group: g, choice: r.choice }));
     }
-    const legend = V.h("div", { class: "chips static" }, V.h("span", { class: "chip" }, V.h("i", { style: { background: V.palette[0] } }), "● clusters agree more than text and links do"),
-      V.h("span", { class: "chip" }, V.h("i", { style: { background: V.palette[1], borderRadius: "2px", transform: "rotate(45deg)" } }), "◆ agree as little as text and links, or less"),
-      V.h("span", { class: "chip" }, V.h("i", { style: { background: V.ink, width: "3px", height: "12px", borderRadius: 0 } }), "line: text against links"));
+    const legend = V.h("div", { class: "chips static" }, V.h("span", { class: "chip" }, V.h("i", { style: { background: V.palette[0] } }), "clusters agree more than text and links do"),
+      V.h("span", { class: "chip" }, V.h("i", { style: { background: V.palette[1], borderRadius: "2px", transform: "rotate(45deg)" } }), "agree as little as text and links, or less"),
+      V.h("span", { class: "chip" }, V.h("i", { style: { background: V.ink, width: "3px", height: "12px", borderRadius: 0 } }), "text against links"));
     const row = V.h("div", { class: "methods-row" });
     host.append(V.h("p", { class: "lead" }, "At 15 clusters. Each point is the median AMI between two partitions that differ in only the named choice; a bar spans the lowest to the highest where several options were tried. The vertical line is the median AMI between the text and link clusters of the same corpus."), legend, row);
     D.corpora.forEach((c, ci) => {
@@ -94,8 +95,8 @@
         const low = r.median <= between;
         return { label: l.label, r, items: [{ x: r.median, lo: r.low, hi: r.high, color: low ? V.palette[1] : V.palette[0], diamond: low, name: l.label, r }] };
       });
-      V.rowChart(cell, { rows: items, xDomain: [0, 1], xTicks: [0, 0.25, 0.5, 0.75, 1], xFormat: (v) => (v === 0 ? "0" : v === 1 ? "1" : String(v).replace("0.", ".")), xLabel: "AMI", labelWidth: ci === 0 ? 215 : 0, rowHeight: 21,
-        vlines: [{ x: between, color: V.ink }], width: ci === 0 ? 215 + 210 : 210,
+      V.rowChart(cell, { rows: items, xDomain: [0, 1], xTicks: [0, 0.25, 0.5, 0.75, 1], xFormat: (v) => (v === 0 ? "0" : v === 1 ? "1" : String(v).replace("0.", ".")), xLabel: "AMI", labelWidth: ci === 0 ? labW : 0, rowHeight: 21,
+        vlines: [{ x: between, color: V.ink }], width: ci === 0 ? labW + colW : colW,
         tip: (it, rw) => `<b>${V.esc(it.name)}</b><br>median AMI ${V.f2(it.r.median)}${it.r.n > 1 ? ` (${V.f2(it.r.low)} to ${V.f2(it.r.high)}, ${it.r.n} pairs)` : ` (${it.r.n} pair)`}<br>text against links: ${V.f2(it.r.text_vs_links)}` });
     });
     host.append(V.h("p", { class: "muted small" }, "Table: data/results/methods/method_choices_k15.tsv."));

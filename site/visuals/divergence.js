@@ -54,7 +54,7 @@
       const { col, rad } = colours();
       const xs = x.filter((v, i) => include[i]), lo = Math.min(...xs), hi = Math.max(...xs), pad = (hi - lo) * 0.04 || 0.1;
       if (!scatter) {
-        scatter = new V.Scatter(plot, { axes: true, label: "Divergence against an article property", xTicks: [], yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1].map((v) => ({ v, label: v.toFixed(1) })), yLabel: "Divergence (percentile of links farther than text neighbours)",
+        scatter = new V.Scatter(plot, { axes: true, label: "Divergence against an article property", xTicks: [], yTicks: [0, 0.2, 0.4, 0.6, 0.8, 1].map((v) => ({ v, label: v.toFixed(1) })), yLabel: "Divergence percentile",
           onHover: (i, e) => { if (i >= 0 && e) V.tip.show(`<b>${V.esc(c.titles[i])}</b><br>Divergence ${V.f2(d().ndi[i])}, q ${V.sci(d().q[i])}${d().sig[i] === 1 ? " · significant" : ""}<br>${c.degree[i]} body links`, e.clientX, e.clientY); else V.tip.hide(); },
           onClick: (i) => { if (i >= 0) pick(i); } });
       }

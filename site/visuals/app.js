@@ -21,7 +21,21 @@
     V.tip.hide();
     tab.render(view);
   }
+  const embedded = document.documentElement.classList.contains("embed");
+  if (embedded) {
+    const toggle = V.h("button", { type: "button", class: "embed-opt", onclick: () => {
+      toggle.textContent = document.documentElement.classList.toggle("show-controls") ? "Hide options" : "Options";
+    } }, "Options");
+    document.body.append(toggle);
+  }
   V.go = function (tab, params) {
+    if (embedded) {
+      const q = new URLSearchParams(V.params);
+      q.delete("embed"); q.set("tab", tab);
+      Object.entries(params || {}).forEach(([k, v]) => q.set(k, v));
+      open(location.pathname + "#" + q.toString(), "_blank");
+      return;
+    }
     Object.entries(params || {}).forEach(([k, v]) => V.setp(k, v));
     if (params && params.corpus) corpusSel.value = params.corpus;
     show(tab);
