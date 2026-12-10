@@ -1,7 +1,7 @@
 /* Additions for the single-scroll project page. Builds on style.css. */
 
 .hero .byline { font-weight: 600; color: var(--text); margin-bottom: 18px; }
-.hero-eyebrow { max-width: 100%; text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; }
+.hero-logo { display: block; height: 22px; width: auto; margin: 0 auto 18px; opacity: 0.85; }
 .hero-subtitle { max-width: 700px; margin-left: auto; margin-right: auto; font-size: 1.06rem; }
 
 .built-with { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
